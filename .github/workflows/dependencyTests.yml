@@ -1,0 +1,61 @@
+# path-sync copy -n hunterhogan
+
+# === DO_NOT_EDIT: path-sync hunterhogan ===
+# This workflow is separate from "Python Tests", which starts the releases, so that a new advisory does not block a release.
+name: Dependency Tests
+
+on:
+  push:
+    branches: [main]
+    paths: [pyproject.toml, .github/workflows/dependencyTests.yml]
+  pull_request:
+    paths: [pyproject.toml, .github/workflows/dependencyTests.yml]
+  schedule:
+    - cron: '23 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  minimum-versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx install uv
+      - name: Select the lowest supported Python
+        shell: python
+        run: |
+          import os, pathlib, tomllib
+
+          dictionaryProject = tomllib.loads(pathlib.Path('pyproject.toml').read_text(encoding='utf-8'))['project']
+
+          with open(os.environ['GITHUB_ENV'], 'a') as appendStream:
+            appendStream.write(f"PYTHON_LOWEST={dictionaryProject['requires-python'].strip('>= ')}\n")
+      # Not `UV_PYTHON`: with it, `uv pip` uses that Python instead of `.venv`.
+      - run: uv venv --python "$PYTHON_LOWEST"
+      # Not `uv pip install --resolution lowest-direct dist/*.whl`: uv treats only the wheel as direct, and installs the newest dependencies.
+      - run: uv pip compile pyproject.toml --resolution lowest-direct --output-file "$RUNNER_TEMP/minimums.txt"
+      - run: uv pip install --requirements "$RUNNER_TEMP/minimums.txt" --editable . --group testing
+      - run: uv run --no-sync pytest
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx run uv audit --preview-features audit-command --no-default-groups
+
+  undeclared-imports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx install uv
+      - run: uv build --wheel
+      - run: python -m zipfile -e dist/*.whl "$RUNNER_TEMP/wheel"
+      - run: rm -rf "$RUNNER_TEMP"/wheel/*/tests
+      - run: uv venv
+      # deptry reads the metadata of the installed distributions to know which modules each one supplies.
+      - run: uv pip install dist/*.whl deptry
+      - run: uv run --no-sync deptry "$RUNNER_TEMP/wheel" --config pyproject.toml --ignore DEP002
+# === OK_EDIT: path-sync hunterhogan ===

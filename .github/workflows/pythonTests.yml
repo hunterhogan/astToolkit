@@ -61,4 +61,64 @@ jobs:
       - run: python -m pip install "pip>=25.1"
       - run: pip install -e . --group testing
       - run: pytest
+
+  test-wheel:
+    needs: get-project-info
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ fromJson(needs.get-project-info.outputs.tests-python-versions)[0] }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pipx run build --wheel
+      - run: python -m zipfile -e dist/*.whl "$RUNNER_TEMP/wheel"
+      - run: pip install dist/*.whl
+      # The wheel must contain each tracked file of its packages, except files that match a pattern in
+      # `[tool.wheelTest] filesExcluded`. Without extras, each module must import in a new process, except
+      # that each module in `[tool.wheelTest.modulesOptional]` must fail because it lacks the import name beside it.
+      - name: Test the wheel
+        shell: python
+        run: |
+          from concurrent.futures import ThreadPoolExecutor
+          from fnmatch import fnmatch
+          from functools import partial
+          from itertools import filterfalse
+          from operator import attrgetter, itemgetter, methodcaller
+          import json, os, pathlib, subprocess, sys, tomllib
+
+          pathWheel = pathlib.Path(os.environ['RUNNER_TEMP'], 'wheel')
+          wheelTest = tomllib.loads(pathlib.Path('pyproject.toml').read_text(encoding='utf-8'))['tool'].get('wheelTest', {})
+
+          def isMissing(filename):
+            return (filename and '/.' not in filename and not (pathWheel / filename).exists()
+              and not any(map(partial(fnmatch, filename), wheelTest.get('filesExcluded', []))))
+
+          def isModule(pathFilename):
+            return 'tests' not in pathFilename.parts and pathFilename.stem != '__main__'
+
+          def getModule(pathFilename):
+            return '.'.join(pathFilename.relative_to(pathWheel).with_suffix('').parts).removesuffix('.__init__')
+
+          def importModule(module):
+            process = subprocess.run([sys.executable, '-P', '-X', 'utf8', '-c', f'import {module}'], stderr=subprocess.PIPE, encoding='utf-8')
+            return process.returncode and (process.stderr.strip().rpartition('\n')[2] or f'exit code {process.returncode}')
+
+          listPackages = [*map(attrgetter('name'), filterfalse(methodcaller('match', '*.dist-info'), pathWheel.iterdir()))]
+          listMissing = [*filter(isMissing, subprocess.run(['git', 'ls-files', '-z', '--', *listPackages]
+            , check=True, stdout=subprocess.PIPE, encoding='utf-8').stdout.split('\0'))]
+
+          listModules = [*map(getModule, filter(isModule, pathWheel.rglob('*.py')))]
+          with ThreadPoolExecutor(os.cpu_count()) as executor:
+            lookupError = dict(filter(itemgetter(1), zip(listModules, executor.map(importModule, listModules))))
+
+          modulesOptional = wheelTest.get('modulesOptional', {})
+          lookupErrorExpected = dict(zip(modulesOptional, map("ModuleNotFoundError: No module named '{}'".format, modulesOptional.values())))
+
+          print(len(listModules), 'modules in', *listPackages)
+          print('Tracked files that the wheel lacks:', json.dumps(listMissing, indent=2))
+          print('Modules that do not import:', json.dumps(lookupError, indent=2))
+          print('Expected:', json.dumps(lookupErrorExpected, indent=2))
+          sys.exit(bool(listMissing) or lookupError != lookupErrorExpected)
 # === OK_EDIT: path-sync hunterhogan ===
