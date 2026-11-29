@@ -45,7 +45,7 @@ classifiers = [
   "Topic :: Software Development :: Libraries :: Python Modules",
   "Typing :: Typed",
 ]
-dependencies = ["hunterMakesPy>=0.10.0"]
+dependencies = ["hunterMakesPy>=0.10.3"]
 
 [project.urls]
 Donate = "https://www.patreon.com/integrated"

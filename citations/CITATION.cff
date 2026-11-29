@@ -7,7 +7,7 @@ authors:
   family-names: Hogan
   email: HunterHogan@pm.me
 cff-version: 1.2.0
-commit: 958ae98979d5c01b5da0a877266ce6e63c6a2e67
+commit: 3f3ff327e7b7cabd3bb7c08bab74c2a939c08f59
 date-released: '2026-11-28'
 identifiers:
 - type: url
