@@ -199,7 +199,7 @@ ignore = [
 preview = true
 select = ["ALL"]
 extend-select = ["missing-terminal-punctuation", "undocumented-param", "undocumented-public-init"]
-task-tags = ["DEVELOPMENT", "FailEarly", "NOTE", "SEMIOTICS", "TODO"]
+task-tags = ["DEVELOPMENT", "NOTE", "SEMIOTICS", "TODO"]
 # === OK_EDIT: path-sync hunterhogan ===
 
 # === DO_NOT_EDIT: path-sync hunterhogan ===
