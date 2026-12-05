@@ -1,7 +1,7 @@
 # path-sync copy -n hunterhogan
 [project]
 name = "astToolkit"
-version = "0.14.3"
+version = "0.14.4"
 description = "A powerfully composable, type-safe toolkit for Python abstract syntax tree (AST) manipulation, analysis, transformation, and code generation with a layered architecture designed for building sophisticated code processing assembly-lines."
 readme = "README.md"
 requires-python = ">=3.14"
