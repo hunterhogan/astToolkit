@@ -55,7 +55,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version-file: pyproject.toml
-      - run: pipx run build --wheel
+      # Not `pipx run build`: pipx's own Python would build a compiled wheel that this Python cannot install.
+      - run: pip wheel --no-deps --wheel-dir dist .
       - run: python -m zipfile -e dist/*.whl "$RUNNER_TEMP/wheel"
       - run: rm -rf "$RUNNER_TEMP"/wheel/*/tests
       # deptry reads the metadata of the installed distributions to know which modules each one supplies.
