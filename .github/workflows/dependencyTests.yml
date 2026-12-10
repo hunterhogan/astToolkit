@@ -23,7 +23,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: pipx install uv
       - name: Select the lowest supported Python
         shell: python
         run: |
@@ -33,12 +32,15 @@ jobs:
 
           with open(os.environ['GITHUB_ENV'], 'a') as appendStream:
             appendStream.write(f"PYTHON_LOWEST={dictionaryProject['requires-python'].strip('>= ')}\n")
-      # Not `UV_PYTHON`: with it, `uv pip` uses that Python instead of `.venv`.
-      - run: uv venv --python "$PYTHON_LOWEST"
-      # Not `uv pip install --resolution lowest-direct dist/*.whl`: uv treats only the wheel as direct, and installs the newest dependencies.
-      - run: uv pip compile pyproject.toml --resolution lowest-direct --output-file "$RUNNER_TEMP/minimums.txt"
-      - run: uv pip install --requirements "$RUNNER_TEMP/minimums.txt" --editable . --group testing
-      - run: uv run --no-sync pytest
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_LOWEST }}
+      # pip cannot resolve the lowest direct versions, so uv only writes the requirements file, and pip installs it.
+      # Not `--resolution lowest-direct dist/*.whl`: uv treats only the wheel as direct, and chooses the newest dependencies.
+      - run: pipx run uv pip compile pyproject.toml --resolution lowest-direct --python-version "$PYTHON_LOWEST" --output-file "$RUNNER_TEMP/minimums.txt"
+      - run: python -m pip install "pip>=25.1"
+      - run: pip install --requirement "$RUNNER_TEMP/minimums.txt" --editable . --group testing
+      - run: pytest
 
   audit:
     runs-on: ubuntu-latest
@@ -50,12 +52,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: pipx install uv
-      - run: uv build --wheel
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: pyproject.toml
+      - run: pipx run build --wheel
       - run: python -m zipfile -e dist/*.whl "$RUNNER_TEMP/wheel"
       - run: rm -rf "$RUNNER_TEMP"/wheel/*/tests
-      - run: uv venv
       # deptry reads the metadata of the installed distributions to know which modules each one supplies.
-      - run: uv pip install dist/*.whl deptry
-      - run: uv run --no-sync deptry "$RUNNER_TEMP/wheel" --config pyproject.toml --ignore DEP002
+      - run: pip install dist/*.whl deptry
+      - run: deptry "$RUNNER_TEMP/wheel" --config pyproject.toml --ignore DEP002
 # === OK_EDIT: path-sync hunterhogan ===
