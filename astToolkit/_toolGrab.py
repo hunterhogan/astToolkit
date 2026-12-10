@@ -1,4 +1,4 @@
-# ruff: noqa: B009, B010
+#ruff: file-ignore[get-attr-with-constant, set-attr-with-constant]
 """Automatically generated file, so changes may be overwritten."""
 from __future__ import annotations
 

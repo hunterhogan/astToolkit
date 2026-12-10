@@ -1,4 +1,4 @@
-# ruff: noqa: A002
+#ruff: file-ignore[builtin-argument-shadowing]
 """Automatically generated file, so changes may be overwritten."""
 from __future__ import annotations
 
@@ -2604,7 +2604,8 @@ class Make:
         return ast.MatchSequence(patterns=list(patterns) if patterns else [], **keywordArguments)
 
     @staticmethod
-    def MatchSingleton(value: bool | None, **keywordArguments: Unpack[ast_attributes_int]) -> ast.MatchSingleton: # noqa: FBT001
+    # ruff: ignore[boolean-type-hint-positional-argument]
+    def MatchSingleton(value: bool | None, **keywordArguments: Unpack[ast_attributes_int]) -> ast.MatchSingleton:
         """Make an `ast.MatchSingleton` (Match Singleton) for a singleton pattern.
 
         (AI generated docstring)
@@ -2775,8 +2776,10 @@ class Make:
 
         (AI generated docstring)
 
-        An `ast.Module` represents source compiled in `exec` mode. You can also store the module's `#
-        type: ignore` comments.
+        An `ast.Module` represents source compiled in `exec` mode. You can store the module's `# type:
+        ignore` directives in `type_ignores`. Pass the full module to `ast.unparse` to include those
+        directives in the generated source. See `Make.TypeIgnore` for supported statements and line
+        matching.
 
         Parameters
         ----------
@@ -3698,13 +3701,15 @@ class Make:
 
         (AI generated docstring)
 
-        Add an `ast.TypeIgnore` (this Type (`type`) error, Ignore it) to `Make.Module` to record an
-        ignore directive at a specific source line.
+        Pass the directive in `Make.Module(..., type_ignores=[...])` or append it to an existing
+        module's `type_ignores` list. To collect directives from existing source, parse it with
+        `ast.parse(..., type_comments=True)` [1].
 
         Parameters
         ----------
         lineno : int
-            (line _**n**umer**o**_ (_Latin_ "number")) One-based source line of the directive.
+            (line _**n**umer**o**_ (_Latin_ "number")) One-based source line of the directive. To emit
+            the directive, use the `lineno` of the statement it applies to.
         tag : str
             Text following `ignore`, such as `'[assignment]'`. Use `''` for an unqualified ignore.
 
@@ -3713,21 +3718,41 @@ class Make:
         typeIgnoreDirective : ast.TypeIgnore
             `AST` (Abstract Syntax Tree) object representing a type checker ignore comment.
 
+        Unparsing Type Ignores
+        ----------------------
+        CPython's `ast.unparse` reads directives from `ast.Module.type_ignores` and matches each
+        directive's `lineno` to the statement's starting `lineno` [2]. It emits them on `ast.Assign`,
+        `ast.FunctionDef`, `ast.AsyncFunctionDef`, `ast.For`, `ast.AsyncFor`, `ast.With`, and
+        `ast.AsyncWith`. A directive with no matching supported statement is dropped. This includes
+        standalone comments, comments on imports or annotated assignments, and comments on later lines
+        of a multiline statement.
+
+        Assign matching line numbers when building a tree. `ast.fix_missing_locations` fills missing
+        positions with inherited values. It leaves existing directive line numbers in place. If you
+        transform a tree, keep the directive's line number in sync with its statement. For generated
+        code, you can unparse and reparse the module to establish line numbers before adding new
+        directives. Add unsupported comments to the emitted text when you need to preserve them.
+
         Examples
         --------
-        Creates AST equivalent to # type: ignore (on line 42).
+        Attach a tagged directive to the generated `keyword` definition.
             ```python
             from astToolkit import Make
+            import ast
 
-            simpleIgnore = Make.TypeIgnore(42, '')
+            astModule = ast.parse('def keyword():\\n    pass\\n', type_comments=True)
+            astModule.type_ignores.append(Make.TypeIgnore(1, '[reportInconsistentOverload]'))
+            print(ast.unparse(astModule))
             ```
 
-        Creates AST equivalent to # type: ignore[assignment] (on line 15).
-            ```python
-            from astToolkit import Make
+        The output starts with `def keyword(): # type: ignore[reportInconsistentOverload]`.
 
-            taggedIgnore = Make.TypeIgnore(15, '[assignment]')
-            ```
+        References
+        ----------
+        [1] Python documentation, `ast.TypeIgnore`.
+            https://docs.python.org/3.14/library/ast.html#ast.TypeIgnore
+        [2] CPython source, `get_type_comment` and `visit_Module`.
+            https://github.com/python/cpython/blob/3.14/Lib/_ast_unparse.py#L158-L192
         """
         return ast.TypeIgnore(lineno=lineno, tag=tag)
 

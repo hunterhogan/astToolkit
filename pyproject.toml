@@ -97,12 +97,14 @@ enabled-ignores = ["pyrefly"]
 infer-with-first-use = false
 preset = "strict"
 python-platform = "all"
+site-packages-path = ["typings/"]  # https://github.com/pyrefly-org/pyrefly/issues/5939
 # === OK_EDIT: path-sync hunterhogan ===
 
 # === DO_NOT_EDIT: path-sync hunterhogan ===
 [tool.pyrefly.errors]
 bad-return = "warn"
 invalid-yield = "warn"
+unnecessary-type-conversion = false
 # === OK_EDIT: path-sync hunterhogan ===
 
 [tool.pytest]
