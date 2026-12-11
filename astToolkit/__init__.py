@@ -104,9 +104,6 @@ from astToolkit.theTypes import (
 	拦 as 拦, 文义 as 文义, 文件 as 文件, 木 as 木, 本 as 本, 比符 as 比符)
 
 # isort: split
-from astToolkit._theSSOT import packageSettings  # pyright: ignore[reportUnusedImport]
-
-# isort: split
 from astToolkit._kitNodeTours import NodeChanger as NodeChanger, NodeTourist as NodeTourist
 
 # isort: split
@@ -119,8 +116,3 @@ from astToolkit._toolMake import Make as Make
 # isort: split
 from astToolkit._toolIfThis import IfThis as IfThis
 from astToolkit._toolThen import Then as Then
-
-# isort: split
-from astToolkit.changeDef import extractClassDef, extractFunctionDef  # pyright: ignore[reportUnusedImport]
-from astToolkit.filesystem import parseLogicalPath2astModule, parsePathFilename2astModule  # pyright: ignore[reportUnusedImport]
-import astToolkit.changeDef  # pyright: ignore[reportUnusedImport]

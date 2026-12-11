@@ -1,7 +1,7 @@
 # path-sync copy -n hunterhogan
 [project]
 name = "astToolkit"
-version = "0.14.5"
+version = "0.15.0"
 description = "A powerfully composable, type-safe toolkit for Python abstract syntax tree (AST) manipulation, analysis, transformation, and code generation with a layered architecture designed for building sophisticated code processing assembly-lines."
 readme = "README.md"
 requires-python = ">=3.14"
@@ -45,7 +45,7 @@ classifiers = [
   "Topic :: Software Development :: Libraries :: Python Modules",
   "Typing :: Typed",
 ]
-dependencies = ["Z0Z_tools>=4.1.1", "hunterMakesPy>=0.10.3"]
+dependencies = ["Z0Z_tools>=4.1.2", "hunterMakesPy>=0.11.1"]
 
 [project.urls]
 Donate = "https://www.patreon.com/integrated"

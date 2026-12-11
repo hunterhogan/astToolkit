@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from astToolkit import Make
-from astToolkit.transformationTools import pythonCode2ast_expr, unjoinBinOP, unparseFindReplace
+from astToolkit.ohWow import pythonCode2ast_expr, unjoinBinOP, unparseFindReplace
 from copy import deepcopy
 from tests import assertComparable, assertEqualTo, messageTestFailure
 from typing import TYPE_CHECKING

@@ -11,8 +11,8 @@ commit: f222120917b333070ce292182b3c17a5b070de78
 date-released: '2026-12-11'
 identifiers:
 - type: url
-  value: https://github.com/hunterhogan/astToolkit/releases/tag/0.14.5
-  description: The URL for astToolkit 0.14.5.
+  value: https://github.com/hunterhogan/astToolkit/releases/tag/0.15.0
+  description: The URL for astToolkit 0.15.0.
 keywords:
 - abstract syntax tree
 - ast
@@ -37,9 +37,9 @@ keywords:
 license: CC-BY-NC-4.0
 message: Cite this software with the metadata in this file.
 repository: https://github.com/hunterhogan/astToolkit.git
-repository-artifact: https://pypi.org/project/asttoolkit/0.14.5/
-repository-code: https://github.com/hunterhogan/astToolkit/releases/tag/0.14.5
+repository-artifact: https://pypi.org/project/asttoolkit/0.15.0/
+repository-code: https://github.com/hunterhogan/astToolkit/releases/tag/0.15.0
 title: astToolkit
 type: software
 url: https://github.com/hunterhogan/astToolkit
-version: 0.14.5
+version: 0.15.0
