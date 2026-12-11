@@ -847,7 +847,7 @@ class Make:
         return ast.boolop()
 
     @staticmethod
-    def Break() -> ast.Break:
+    def Break(**keywordArguments: Unpack[ast_attributes]) -> ast.Break:
         """Make an `ast.Break` object for a `break` statement.
 
         (AI generated docstring)
@@ -859,7 +859,7 @@ class Make:
         breakStatement : ast.Break
             An `ast.Break` object representing a loop termination statement.
         """
-        return ast.Break()
+        return ast.Break(**keywordArguments)
 
     @staticmethod
     def Call(callee: ast.expr, listParameters: Sequence[ast.expr] | None=None, list_keyword: list[ast.keyword] | None=None, **keywordArguments: Unpack[ast_attributes]) -> ast.Call:
@@ -1067,7 +1067,7 @@ class Make:
         return ast.Constant(value=value, kind=kind, **keywordArguments)
 
     @staticmethod
-    def Continue() -> ast.Continue:
+    def Continue(**keywordArguments: Unpack[ast_attributes]) -> ast.Continue:
         """Make an `ast.Continue` object for a `continue` statement.
 
         (AI generated docstring)
@@ -1079,7 +1079,7 @@ class Make:
         continueStatement : ast.Continue
             An `ast.Continue` object representing a loop continuation statement.
         """
-        return ast.Continue()
+        return ast.Continue(**keywordArguments)
 
     @staticmethod
     def Del() -> ast.Del:
@@ -3094,7 +3094,7 @@ class Make:
         return ast.ParamSpec(name=name, default_value=default_value, **keywordArguments)
 
     @staticmethod
-    def Pass() -> ast.Pass:
+    def Pass(**keywordArguments: Unpack[ast_attributes]) -> ast.Pass:
         """Make an `ast.Pass` for a `pass` statement.
 
         (AI generated docstring)
@@ -3106,7 +3106,7 @@ class Make:
         passStatement : ast.Pass
             A `pass` statement.
         """
-        return ast.Pass()
+        return ast.Pass(**keywordArguments)
 
     @staticmethod
     def pattern(**keywordArguments: Unpack[ast_attributes_int]) -> ast.pattern:
