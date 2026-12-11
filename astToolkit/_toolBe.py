@@ -91,7 +91,9 @@ class Be:
         This `class` is associated with Python keywords `as`.
         It is a subclass of `ast.AST`.
 
-        Its AST fields are `name`, `asname`.
+        Its AST fields are
+        - `name : str`
+        - `asname : str | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.alias]:
@@ -129,7 +131,11 @@ class Be:
         This `class` is associated with Python delimiters ':, ='.
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `target`, `annotation`, `value`, `simple`.
+        Its AST fields are
+        - `target : ast.Name | ast.Attribute | ast.Subscript`
+        - `annotation : ast.expr`
+        - `value : ast.expr | None`
+        - `simple : int`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.AnnAssign]:
@@ -169,7 +175,10 @@ class Be:
 
         It is a subclass of `ast.AST`.
 
-        Its AST fields are `arg`, `annotation`, `type_comment`.
+        Its AST fields are
+        - `arg : str`
+        - `annotation : ast.expr | None`
+        - `type_comment : str | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.arg]:
@@ -203,8 +212,14 @@ class Be:
         This `class` is associated with Python delimiters ','.
         It is a subclass of `ast.AST`.
 
-        Its AST fields are `posonlyargs`, `args`, `vararg`, `kwonlyargs`, `kw_defaults`, `kwarg`,
-        `defaults`.
+        Its AST fields are
+        - `posonlyargs : list[ast.arg]`
+        - `args : list[ast.arg]`
+        - `vararg : ast.arg | None`
+        - `kwonlyargs : list[ast.arg]`
+        - `kw_defaults : Sequence[ast.expr | None]`
+        - `kwarg : ast.arg | None`
+        - `defaults : Sequence[ast.expr]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.arguments]:
@@ -266,7 +281,9 @@ class Be:
         This `class` is associated with Python keywords `assert`.
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `test`, `msg`.
+        Its AST fields are
+        - `test : ast.expr`
+        - `msg : ast.expr | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Assert]:
@@ -293,7 +310,10 @@ class Be:
         This `class` is associated with Python delimiters '='.
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `targets`, `value`, `type_comment`.
+        Its AST fields are
+        - `targets : Sequence[ast.expr]`
+        - `value : ast.expr`
+        - `type_comment : str | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Assign]:
@@ -337,7 +357,12 @@ class Be:
         This `class` is associated with Python keywords `async for` and Python delimiters ':'.
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `target`, `iter`, `body`, `orelse`, `type_comment`.
+        Its AST fields are
+        - `target : ast.expr`
+        - `iter : ast.expr`
+        - `body : Sequence[ast.stmt]`
+        - `orelse : Sequence[ast.stmt]`
+        - `type_comment : str | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.AsyncFor]:
@@ -385,8 +410,14 @@ class Be:
         This `class` is associated with Python keywords `async def` and Python delimiters ':'.
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `name`, `args`, `body`, `decorator_list`, `returns`, `type_comment`,
-        `type_params`.
+        Its AST fields are
+        - `name : str`
+        - `args : ast.arguments`
+        - `body : Sequence[ast.stmt]`
+        - `decorator_list : Sequence[ast.expr]`
+        - `returns : ast.expr | None`
+        - `type_comment : str | None`
+        - `type_params : Sequence[ast.type_param]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.AsyncFunctionDef]:
@@ -448,7 +479,10 @@ class Be:
         This `class` is associated with Python keywords `async with` and Python delimiters ':'.
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `items`, `body`, `type_comment`.
+        Its AST fields are
+        - `items : list[ast.withitem]`
+        - `body : Sequence[ast.stmt]`
+        - `type_comment : str | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.AsyncWith]:
@@ -482,7 +516,10 @@ class Be:
         This `class` is associated with Python delimiters '.'.
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `value`, `attr`, `ctx`.
+        Its AST fields are
+        - `value : ast.expr`
+        - `attr : str`
+        - `ctx : ast.expr_context`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Attribute]:
@@ -516,7 +553,10 @@ class Be:
         This `class` is associated with Python delimiters '+=, -=, *=, @=, /=, //=, %=, **=, |=, &=, ^=, <<=, >>='.
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `target`, `op`, `value`.
+        Its AST fields are
+        - `target : ast.Name | ast.Attribute | ast.Subscript`
+        - `op : ast.operator`
+        - `value : ast.expr`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.AugAssign]:
@@ -550,7 +590,7 @@ class Be:
         This `class` is associated with Python keywords `await`.
         It is a subclass of `ast.expr`.
 
-        Its AST field is `value`.
+        Its AST field is `value : ast.expr`.
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Await]:
@@ -569,7 +609,10 @@ class Be:
 
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `left`, `op`, `right`.
+        Its AST fields are
+        - `left : ast.expr`
+        - `op : ast.operator`
+        - `right : ast.expr`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.BinOp]:
@@ -635,7 +678,9 @@ class Be:
 
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `op`, `values`.
+        Its AST fields are
+        - `op : ast.boolop`
+        - `values : Sequence[ast.expr]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.BoolOp]:
@@ -683,7 +728,10 @@ class Be:
         This `class` is associated with Python delimiters '()'.
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `func`, `args`, `keywords`.
+        Its AST fields are
+        - `func : ast.expr`
+        - `args : Sequence[ast.expr]`
+        - `keywords : list[ast.keyword]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Call]:
@@ -717,7 +765,13 @@ class Be:
         This `class` is associated with Python keywords `class` and Python delimiters ':'.
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `name`, `bases`, `keywords`, `body`, `decorator_list`, `type_params`.
+        Its AST fields are
+        - `name : str`
+        - `bases : Sequence[ast.expr]`
+        - `keywords : list[ast.keyword]`
+        - `body : Sequence[ast.stmt]`
+        - `decorator_list : Sequence[ast.expr]`
+        - `type_params : Sequence[ast.type_param]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.ClassDef]:
@@ -781,7 +835,10 @@ class Be:
 
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `left`, `ops`, `comparators`.
+        Its AST fields are
+        - `left : ast.expr`
+        - `ops : Sequence[ast.cmpop]`
+        - `comparators : Sequence[ast.expr]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Compare]:
@@ -814,7 +871,11 @@ class Be:
 
         It is a subclass of `ast.AST`.
 
-        Its AST fields are `target`, `iter`, `ifs`, `is_async`.
+        Its AST fields are
+        - `target : ast.expr`
+        - `iter : ast.expr`
+        - `ifs : Sequence[ast.expr]`
+        - `is_async : int`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.comprehension]:
@@ -854,7 +915,9 @@ class Be:
 
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `value`, `kind`.
+        Its AST fields are
+        - `value : ast_ConstantValue`
+        - `kind : str | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Constant]:
@@ -902,7 +965,7 @@ class Be:
         This `class` is associated with Python keywords `del`.
         It is a subclass of `ast.stmt`.
 
-        Its AST field is `targets`.
+        Its AST field is `targets : Sequence[ast.expr]`.
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Delete]:
@@ -922,7 +985,9 @@ class Be:
         This `class` is associated with Python delimiters '{}'.
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `keys`, `values`.
+        Its AST fields are
+        - `keys : Sequence[ast.expr | None]`
+        - `values : Sequence[ast.expr]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Dict]:
@@ -949,7 +1014,10 @@ class Be:
         This `class` is associated with Python delimiters '{}'.
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `key`, `value`, `generators`.
+        Its AST fields are
+        - `key : ast.expr`
+        - `value : ast.expr`
+        - `generators : list[ast.comprehension]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.DictComp]:
@@ -1005,7 +1073,10 @@ class Be:
         This `class` is associated with Python keywords `except`.
         It is a subclass of `ast.excepthandler`.
 
-        Its AST fields are `type`, `name`, `body`.
+        Its AST fields are
+        - `type : ast.expr | None`
+        - `name : str | None`
+        - `body : Sequence[ast.stmt]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.ExceptHandler]:
@@ -1048,7 +1119,7 @@ class Be:
 
         It is a subclass of `ast.stmt`.
 
-        Its AST field is `value`.
+        Its AST field is `value : ast.expr`.
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Expr]:
@@ -1087,7 +1158,7 @@ class Be:
 
         It is a subclass of `ast.mod`.
 
-        Its AST field is `body`.
+        Its AST field is `body : ast.expr`.
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Expression]:
@@ -1118,7 +1189,12 @@ class Be:
         This `class` is associated with Python keywords `for` and Python delimiters ':'.
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `target`, `iter`, `body`, `orelse`, `type_comment`.
+        Its AST fields are
+        - `target : ast.expr`
+        - `iter : ast.expr`
+        - `body : Sequence[ast.stmt]`
+        - `orelse : Sequence[ast.stmt]`
+        - `type_comment : str | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.For]:
@@ -1166,7 +1242,10 @@ class Be:
         This `class` is associated with Python delimiters '{}'.
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `value`, `conversion`, `format_spec`.
+        Its AST fields are
+        - `value : ast.expr`
+        - `conversion : int`
+        - `format_spec : ast.expr | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.FormattedValue]:
@@ -1200,8 +1279,14 @@ class Be:
         This `class` is associated with Python keywords `def` and Python delimiters '()'.
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `name`, `args`, `body`, `decorator_list`, `returns`, `type_comment`,
-        `type_params`.
+        Its AST fields are
+        - `name : str`
+        - `args : ast.arguments`
+        - `body : Sequence[ast.stmt]`
+        - `decorator_list : Sequence[ast.expr]`
+        - `returns : ast.expr | None`
+        - `type_comment : str | None`
+        - `type_params : Sequence[ast.type_param]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.FunctionDef]:
@@ -1262,7 +1347,9 @@ class Be:
 
         It is a subclass of `ast.mod`.
 
-        Its AST fields are `argtypes`, `returns`.
+        Its AST fields are
+        - `argtypes : Sequence[ast.expr]`
+        - `returns : ast.expr`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.FunctionType]:
@@ -1288,7 +1375,9 @@ class Be:
 
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `elt`, `generators`.
+        Its AST fields are
+        - `elt : ast.expr`
+        - `generators : list[ast.comprehension]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.GeneratorExp]:
@@ -1315,7 +1404,7 @@ class Be:
         This `class` is associated with Python keywords `global`.
         It is a subclass of `ast.stmt`.
 
-        Its AST field is `names`.
+        Its AST field is `names : list[str]`.
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Global]:
@@ -1357,7 +1446,10 @@ class Be:
         This `class` is associated with Python keywords `if` and Python delimiters ':'.
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `test`, `body`, `orelse`.
+        Its AST fields are
+        - `test : ast.expr`
+        - `body : Sequence[ast.stmt]`
+        - `orelse : Sequence[ast.stmt]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.If]:
@@ -1391,7 +1483,10 @@ class Be:
         This `class` is associated with Python keywords `if`.
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `test`, `body`, `orelse`.
+        Its AST fields are
+        - `test : ast.expr`
+        - `body : ast.expr`
+        - `orelse : ast.expr`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.IfExp]:
@@ -1425,7 +1520,9 @@ class Be:
         This `class` is associated with Python keywords `import`.
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `names`, `is_lazy`.
+        Its AST fields are
+        - `names : list[ast.alias]`
+        - `is_lazy : bool | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Import]:
@@ -1453,7 +1550,11 @@ class Be:
         This `class` is associated with Python keywords `import`.
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `module`, `names`, `level`, `is_lazy`.
+        Its AST fields are
+        - `module : str | None`
+        - `names : list[ast.alias]`
+        - `level : int`
+        - `is_lazy : bool | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.ImportFrom]:
@@ -1505,7 +1606,7 @@ class Be:
 
         It is a subclass of `ast.mod`.
 
-        Its AST field is `body`.
+        Its AST field is `body : Sequence[ast.stmt]`.
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Interactive]:
@@ -1524,7 +1625,11 @@ class Be:
 
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `value`, `str`, `conversion`, `format_spec`.
+        Its AST fields are
+        - `value : ast.expr`
+        - `str : builtins.str`
+        - `conversion : int`
+        - `format_spec : ast.expr | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Interpolation]:
@@ -1597,7 +1702,7 @@ class Be:
 
         It is a subclass of `ast.expr`.
 
-        Its AST field is `values`.
+        Its AST field is `values : Sequence[ast.expr]`.
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.JoinedStr]:
@@ -1617,7 +1722,9 @@ class Be:
         This `class` is associated with Python delimiters '='.
         It is a subclass of `ast.AST`.
 
-        Its AST fields are `arg`, `value`.
+        Its AST fields are
+        - `arg : str | None`
+        - `value : ast.expr`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.keyword]:
@@ -1644,7 +1751,9 @@ class Be:
         This `class` is associated with Python keywords `lambda` and Python delimiters ':'.
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `args`, `body`.
+        Its AST fields are
+        - `args : ast.arguments`
+        - `body : ast.expr`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Lambda]:
@@ -1671,7 +1780,9 @@ class Be:
         This `class` is associated with Python delimiters '[]'.
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `elts`, `ctx`.
+        Its AST fields are
+        - `elts : Sequence[ast.expr]`
+        - `ctx : ast.expr_context`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.List]:
@@ -1698,7 +1809,9 @@ class Be:
         This `class` is associated with Python delimiters '[]'.
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `elt`, `generators`.
+        Its AST fields are
+        - `elt : ast.expr`
+        - `generators : list[ast.comprehension]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.ListComp]:
@@ -1768,7 +1881,9 @@ class Be:
         This `class` is associated with Python delimiters ':'.
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `subject`, `cases`.
+        Its AST fields are
+        - `subject : ast.expr`
+        - `cases : list[ast.match_case]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Match]:
@@ -1795,7 +1910,10 @@ class Be:
         This `class` is associated with Python delimiters ':'.
         It is a subclass of `ast.AST`.
 
-        Its AST fields are `pattern`, `guard`, `body`.
+        Its AST fields are
+        - `pattern : ast.pattern`
+        - `guard : ast.expr | None`
+        - `body : Sequence[ast.stmt]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.match_case]:
@@ -1829,7 +1947,9 @@ class Be:
         This `class` is associated with Python delimiters ':'.
         It is a subclass of `ast.pattern`.
 
-        Its AST fields are `pattern`, `name`.
+        Its AST fields are
+        - `pattern : ast.pattern | None`
+        - `name : str | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.MatchAs]:
@@ -1856,7 +1976,11 @@ class Be:
         This `class` is associated with Python delimiters ':'.
         It is a subclass of `ast.pattern`.
 
-        Its AST fields are `cls`, `patterns`, `kwd_attrs`, `kwd_patterns`.
+        Its AST fields are
+        - `cls : ast.expr`
+        - `patterns : Sequence[ast.pattern]`
+        - `kwd_attrs : list[str]`
+        - `kwd_patterns : Sequence[ast.pattern]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.MatchClass]:
@@ -1897,7 +2021,10 @@ class Be:
         This `class` is associated with Python delimiters ':'.
         It is a subclass of `ast.pattern`.
 
-        Its AST fields are `keys`, `patterns`, `rest`.
+        Its AST fields are
+        - `keys : Sequence[ast.expr]`
+        - `patterns : Sequence[ast.pattern]`
+        - `rest : str | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.MatchMapping]:
@@ -1931,7 +2058,7 @@ class Be:
         This `class` is associated with Python delimiters ':' and Python operators '|'.
         It is a subclass of `ast.pattern`.
 
-        Its AST field is `patterns`.
+        Its AST field is `patterns : Sequence[ast.pattern]`.
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.MatchOr]:
@@ -1951,7 +2078,7 @@ class Be:
         This `class` is associated with Python delimiters ':'.
         It is a subclass of `ast.pattern`.
 
-        Its AST field is `patterns`.
+        Its AST field is `patterns : Sequence[ast.pattern]`.
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.MatchSequence]:
@@ -1971,7 +2098,7 @@ class Be:
         This `class` is associated with Python delimiters ':'.
         It is a subclass of `ast.pattern`.
 
-        Its AST field is `value`.
+        Its AST field is `value : bool | None`.
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.MatchSingleton]:
@@ -1991,7 +2118,7 @@ class Be:
         This `class` is associated with Python delimiters ':' and Python operators '*'.
         It is a subclass of `ast.pattern`.
 
-        Its AST field is `name`.
+        Its AST field is `name : str | None`.
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.MatchStar]:
@@ -2011,7 +2138,7 @@ class Be:
         This `class` is associated with Python delimiters ':'.
         It is a subclass of `ast.pattern`.
 
-        Its AST field is `value`.
+        Its AST field is `value : ast.expr`.
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.MatchValue]:
@@ -2062,7 +2189,9 @@ class Be:
 
         It is a subclass of `ast.mod`.
 
-        Its AST fields are `body`, `type_ignores`.
+        Its AST fields are
+        - `body : Sequence[ast.stmt]`
+        - `type_ignores : list[ast.TypeIgnore]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Module]:
@@ -2099,7 +2228,9 @@ class Be:
 
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `id`, `ctx`.
+        Its AST fields are
+        - `id : str`
+        - `ctx : ast.expr_context`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Name]:
@@ -2126,7 +2257,9 @@ class Be:
         This `class` is associated with Python operators ':='.
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `target`, `value`.
+        Its AST fields are
+        - `target : ast.Name`
+        - `value : ast.expr`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.NamedExpr]:
@@ -2153,7 +2286,7 @@ class Be:
         This `class` is associated with Python keywords `nonlocal`.
         It is a subclass of `ast.stmt`.
 
-        Its AST field is `names`.
+        Its AST field is `names : list[str]`.
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Nonlocal]:
@@ -2227,7 +2360,9 @@ class Be:
         This `class` is associated with Python delimiters '[]'.
         It is a subclass of `ast.type_param`.
 
-        Its AST fields are `name`, `default_value`.
+        Its AST fields are
+        - `name : str`
+        - `default_value : ast.expr | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.ParamSpec]:
@@ -2286,7 +2421,9 @@ class Be:
         This `class` is associated with Python keywords `raise`.
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `exc`, `cause`.
+        Its AST fields are
+        - `exc : ast.expr | None`
+        - `cause : ast.expr | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Raise]:
@@ -2313,7 +2450,7 @@ class Be:
         This `class` is associated with Python keywords `return`.
         It is a subclass of `ast.stmt`.
 
-        Its AST field is `value`.
+        Its AST field is `value : ast.expr | None`.
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Return]:
@@ -2344,7 +2481,7 @@ class Be:
         This `class` is associated with Python delimiters '{}'.
         It is a subclass of `ast.expr`.
 
-        Its AST field is `elts`.
+        Its AST field is `elts : Sequence[ast.expr]`.
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Set]:
@@ -2364,7 +2501,9 @@ class Be:
         This `class` is associated with Python delimiters '{}'.
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `elt`, `generators`.
+        Its AST fields are
+        - `elt : ast.expr`
+        - `generators : list[ast.comprehension]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.SetComp]:
@@ -2391,7 +2530,10 @@ class Be:
         This `class` is associated with Python delimiters '[], :'.
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `lower`, `upper`, `step`.
+        Its AST fields are
+        - `lower : ast.expr | None`
+        - `upper : ast.expr | None`
+        - `step : ast.expr | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Slice]:
@@ -2425,7 +2567,9 @@ class Be:
         This `class` is associated with Python operators '*'.
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `value`, `ctx`.
+        Its AST fields are
+        - `value : ast.expr`
+        - `ctx : ast.expr_context`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Starred]:
@@ -2483,7 +2627,10 @@ class Be:
         This `class` is associated with Python delimiters '[]'.
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `value`, `slice`, `ctx`.
+        Its AST fields are
+        - `value : ast.expr`
+        - `slice : ast.expr`
+        - `ctx : ast.expr_context`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Subscript]:
@@ -2516,7 +2663,7 @@ class Be:
 
         It is a subclass of `ast.expr`.
 
-        Its AST field is `values`.
+        Its AST field is `values : Sequence[ast.expr]`.
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.TemplateStr]:
@@ -2536,7 +2683,11 @@ class Be:
         This `class` is associated with Python keywords `try`, `except` and Python delimiters ':'.
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `body`, `handlers`, `orelse`, `finalbody`.
+        Its AST fields are
+        - `body : Sequence[ast.stmt]`
+        - `handlers : list[ast.ExceptHandler]`
+        - `orelse : Sequence[ast.stmt]`
+        - `finalbody : Sequence[ast.stmt]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Try]:
@@ -2577,7 +2728,11 @@ class Be:
         This `class` is associated with Python keywords `try`, `except*` and Python delimiters ':'.
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `body`, `handlers`, `orelse`, `finalbody`.
+        Its AST fields are
+        - `body : Sequence[ast.stmt]`
+        - `handlers : list[ast.ExceptHandler]`
+        - `orelse : Sequence[ast.stmt]`
+        - `finalbody : Sequence[ast.stmt]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.TryStar]:
@@ -2618,7 +2773,9 @@ class Be:
         This `class` is associated with Python delimiters '()'.
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `elts`, `ctx`.
+        Its AST fields are
+        - `elts : Sequence[ast.expr]`
+        - `ctx : ast.expr_context`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Tuple]:
@@ -2664,7 +2821,10 @@ class Be:
 
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `name`, `type_params`, `value`.
+        Its AST fields are
+        - `name : ast.Name`
+        - `type_params : Sequence[ast.type_param]`
+        - `value : ast.expr`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.TypeAlias]:
@@ -2698,7 +2858,9 @@ class Be:
         This `class` is associated with Python delimiters ':'.
         It is a subclass of `ast.type_ignore`.
 
-        Its AST fields are `lineno`, `tag`.
+        Its AST fields are
+        - `lineno : int`
+        - `tag : str`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.TypeIgnore]:
@@ -2724,7 +2886,10 @@ class Be:
 
         It is a subclass of `ast.type_param`.
 
-        Its AST fields are `name`, `bound`, `default_value`.
+        Its AST fields are
+        - `name : str`
+        - `bound : ast.expr | None`
+        - `default_value : ast.expr | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.TypeVar]:
@@ -2758,7 +2923,9 @@ class Be:
         This `class` is associated with Python operators '*'.
         It is a subclass of `ast.type_param`.
 
-        Its AST fields are `name`, `default_value`.
+        Its AST fields are
+        - `name : str`
+        - `default_value : ast.expr | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.TypeVarTuple]:
@@ -2795,7 +2962,9 @@ class Be:
 
         It is a subclass of `ast.expr`.
 
-        Its AST fields are `op`, `operand`.
+        Its AST fields are
+        - `op : ast.unaryop`
+        - `operand : ast.expr`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.UnaryOp]:
@@ -2843,7 +3012,10 @@ class Be:
         This `class` is associated with Python keywords `while`.
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `test`, `body`, `orelse`.
+        Its AST fields are
+        - `test : ast.expr`
+        - `body : Sequence[ast.stmt]`
+        - `orelse : Sequence[ast.stmt]`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.While]:
@@ -2877,7 +3049,10 @@ class Be:
         This `class` is associated with Python keywords `with` and Python delimiters ':'.
         It is a subclass of `ast.stmt`.
 
-        Its AST fields are `items`, `body`, `type_comment`.
+        Its AST fields are
+        - `items : list[ast.withitem]`
+        - `body : Sequence[ast.stmt]`
+        - `type_comment : str | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.With]:
@@ -2911,7 +3086,9 @@ class Be:
         This `class` is associated with Python keywords `as`.
         It is a subclass of `ast.AST`.
 
-        Its AST fields are `context_expr`, `optional_vars`.
+        Its AST fields are
+        - `context_expr : ast.expr`
+        - `optional_vars : ast.expr | None`
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.withitem]:
@@ -2938,7 +3115,7 @@ class Be:
         This `class` is associated with Python keywords `yield`.
         It is a subclass of `ast.expr`.
 
-        Its AST field is `value`.
+        Its AST field is `value : ast.expr | None`.
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.Yield]:
@@ -2958,7 +3135,7 @@ class Be:
         This `class` is associated with Python keywords `yield from`.
         It is a subclass of `ast.expr`.
 
-        Its AST field is `value`.
+        Its AST field is `value : ast.expr`.
         """
 
         def __call__(self, node: ast.AST) -> TypeIs[ast.YieldFrom]:
