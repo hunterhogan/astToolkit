@@ -196,7 +196,7 @@ def write_astModule(astModule: ast.Module, pathFilename: PathLike[Any] | PurePat
 	"""
 	ast.fix_missing_locations(astModule)
 	pythonSource: str = ast.unparse(astModule)
-	if identifierPackage and not settings:
+	if identifierPackage and settings is None:
 		settings = {'autoflake': settings_autoflakeDEFAULT}
-		settings['autoflake']['additional_imports'].append(identifierPackage)  # ty:ignore[unresolved-attribute]
+		settings['autoflake']['additional_imports'].append(identifierPackage)
 	return writePython(pythonSource, pathFilename, settings)

@@ -1,4 +1,4 @@
-#ruff: file-ignore[builtin-argument-shadowing]
+#ruff: file-ignore[builtin-parameter-shadowing]
 """Automatically generated file, so changes may be overwritten."""
 from __future__ import annotations
 
@@ -118,10 +118,10 @@ class Make:
         return expressionsJoined
 
     class Add(ast.Add):
-        """Make an `ast.Add` operator for `+`.
+        """Make an `ast.Add` () operator for `+`.
 
-        This subclass of `ast.Add` adds `join()`, which combines expressions into nested `ast.BinOp`
-        (***Bin***ary ***Op***eration) operations.
+        This subclass of `ast.Add` () adds `join()`, which combines expressions into nested
+        `ast.BinOp` (***Bin***ary ***Op***eration) operations.
         """
 
         @classmethod

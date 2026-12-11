@@ -1,7 +1,7 @@
 # path-sync copy -n hunterhogan
 [project]
 name = "astToolkit"
-version = "0.14.4"
+version = "0.14.5"
 description = "A powerfully composable, type-safe toolkit for Python abstract syntax tree (AST) manipulation, analysis, transformation, and code generation with a layered architecture designed for building sophisticated code processing assembly-lines."
 readme = "README.md"
 requires-python = ">=3.14"
@@ -140,17 +140,17 @@ ignore = [
   "explicit-f-string-type-conversion",
   "non-pep695-type-alias",
   "redundant-numeric-union",
-  "static-join-to-f-string",
+  "unnecessary-str-join",
   "unnecessary-literal-dict",
   "useless-import-alias",
   # ====== correctness =======
   "unused-variable",
   # ====== formatting ========
   "bad-quotes-inline-string",
-  "blank-lines-after-function-or-class",
-  "blank-lines-top-level",
+  "missing-blank-lines-after-top-level-definition",
+  "missing-blank-lines-before-top-level-definition",
   "docstring-tab-indentation",
-  "incorrect-blank-line-after-class",
+  "incorrect-blank-line-after-class-docstring",
   "line-too-long",
   "missing-newline-at-end-of-file",
   "missing-trailing-comma",
@@ -161,28 +161,28 @@ ignore = [
   "any-type",
   "blanket-noqa",
   "docstring-in-stub",
-  "docstring-missing-exception",
-  "docstring-missing-returns",
-  "docstring-missing-yields",
-  "if-else-block-instead-of-if-exp",
-  "incorrect-section-order",
+  "undocumented-raised-exception",
+  "missing-docstring-returns-section",
+  "missing-docstring-yields-section",
+  "if-else-assignment-to-same-variable",
+  "incorrect-docstring-section-order",
   "magic-value-comparison",
   "missing-copyright-notice",
-  "missing-trailing-period",
+  "docstring-summary-without-period",
   "non-ascii-import-name",
   "non-ascii-name",
-  "non-imperative-mood",
-  "redefined-loop-name",
-  "superfluous-else-continue",
-  "superfluous-else-return",
-  "too-many-arguments",
+  "non-imperative-docstring-summary",
+  "redefined-for-or-with-target",
+  "unnecessary-else-after-continue",
+  "unnecessary-else-after-return",
+  "too-many-parameters",
   "too-many-branches",
   "too-many-locals",
   "too-many-nested-blocks",
-  "too-many-positional-arguments",
+  "too-many-positional-parameters",
   "too-many-public-methods",
   "too-many-statements",
-  "typed-argument-default-in-stub",
+  "complex-default-for-annotated-parameter-in-stub",
   "yoda-conditions",
   # ====== restriction =======
   "complex-structure",
@@ -200,7 +200,7 @@ ignore = [
 ]
 preview = true
 select = ["ALL"]
-extend-select = ["missing-terminal-punctuation", "undocumented-param", "undocumented-public-init"]
+extend-select = ["docstring-summary-without-terminal-punctuation", "undocumented-parameter", "undocumented-public-init"]
 task-tags = ["DEVELOPMENT", "NOTE", "SEMIOTICS", "TODO"]
 # === OK_EDIT: path-sync hunterhogan ===
 

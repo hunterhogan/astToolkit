@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 import ast
+import sys
 
-def dump(node: ast.AST, annotate_fields: bool=True, include_attributes: bool=False, *, color: bool=False, indent: int | str | None=None, show_empty: bool=False) -> str:
+def dump(node: ast.AST, annotate_fields: bool=True, include_attributes: bool=False, *, indent: int | str | None=None, show_empty: bool=False, color: bool=False) -> str:
     """
     Return a formatted dump of the tree in node.  This is mainly useful for
     debugging purposes.
@@ -26,7 +27,10 @@ def dump(node: ast.AST, annotate_fields: bool=True, include_attributes: bool=Fal
     will be omitted from the output for better readability.
     """
     from _colorize import get_theme
-    t = get_theme(force_color=color, force_no_color=not color).ast
+    if sys.version_info >= (3, 15):
+        t = get_theme(force_color=color, force_no_color=not color).ast
+    else:
+        t = type('ThemeNoColor', (), {'__getattribute__': lambda self, name: ''})()
 
     def _format(node, level=0):
         if indent is not None:

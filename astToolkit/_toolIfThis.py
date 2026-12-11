@@ -230,7 +230,7 @@ class IfThis:
 			Predicate returning `True` if the node is an `ast.Assign` and its first target matches `targets0Predicate`.
 		"""
 		def workhorse(node: ast.AST) -> TypeIs[ast.Assign]:
-			return Be.Assign(node) and targets0Predicate(node.targets[0])
+			return Be.Assign(node) and targets0Predicate(node.targets[0])  # pyrefly: ignore[missing-attribute] https://github.com/pyrefly-org/pyrefly/issues/5809
 		return workhorse
 
 	@staticmethod
@@ -567,8 +567,8 @@ class IfThis:
 		"""
 		def workhorse(node: ast.AST) -> TypeIs[ast.UnaryOp]:
 			return (Be.UnaryOp(node)
-					and Be.Not(node.op)
-					and IfThis.isAttributeNamespaceIdentifier(namespace, identifier)(node.operand))
+					and Be.Not(node.op)  # pyrefly: ignore[missing-attribute] https://github.com/pyrefly-org/pyrefly/issues/5809
+					and IfThis.isAttributeNamespaceIdentifier(namespace, identifier)(node.operand))  # pyrefly: ignore[missing-attribute] https://github.com/pyrefly-org/pyrefly/issues/5809
 		return workhorse
 
 	@staticmethod
