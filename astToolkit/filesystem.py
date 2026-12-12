@@ -23,10 +23,11 @@ Classes
 
 from __future__ import annotations
 
-from hunterMakesPy.kitFilesystem import settings_autoflakeDEFAULT, writePython
+from hunterMakesPy.kitFilesystem import writePython
 from inspect import getsource as inspect_getsource
 from pathlib import Path
-from typing import overload, TYPE_CHECKING, TypedDict, Unpack
+from typing import Literal, overload, TYPE_CHECKING
+from typing_extensions import TypedDict
 import ast
 import importlib
 
@@ -35,10 +36,10 @@ if TYPE_CHECKING:
 	from os import PathLike
 	from pathlib import PurePath
 	from types import ModuleType
-	from typing import Any, Literal
+	from typing import Any, Unpack
 	import io
 
-class Parameters_astParse(TypedDict, total=False):
+class Parameters_astParse(TypedDict, total=False, closed=True):
 	"""Specify parser options for producing an `ast.Module` (Module).
 
 	(AI generated docstring)
@@ -148,16 +149,17 @@ def parseLogicalPath2astModule(logicalPath: identifierDotAttribute, package: str
 	return ast.parse(sourcePython, **keywordArguments)
 
 @overload
-def write_astModule(astModule: ast.Module, pathFilename: PathLike[Any] | PurePath, settings: dict[str, dict[str, Any]] | None = None, identifierPackage: str = '') -> Path: ...
+def write_astModule(astModule: ast.Module, pathFilename: PathLike[Any] | PurePath, *, keepImportsUnused: bool = False) -> Path: ...
 @overload
-def write_astModule(astModule: ast.Module, pathFilename: io.TextIOBase, settings: dict[str, dict[str, Any]] | None = None, identifierPackage: str = '') ->  io.TextIOBase: ...
-def write_astModule(astModule: ast.Module, pathFilename: PathLike[Any] | PurePath | io.TextIOBase, settings: dict[str, dict[str, Any]] | None = None, identifierPackage: str = '') -> Path | io.TextIOBase:
+def write_astModule(astModule: ast.Module, pathFilename: io.TextIOBase, *, keepImportsUnused: bool = False) -> io.TextIOBase: ...
+def write_astModule(astModule: ast.Module, pathFilename: PathLike[Any] | PurePath | io.TextIOBase, *, keepImportsUnused: bool = False) -> Path | io.TextIOBase:
 	"""Write an `ast.Module` (Module) as formatted Python source to a file or text stream.
 
 	(AI generated docstring)
 
-	You can write generated or transformed source with unused imports removed by `autoflake`
-	and import statements organized by `isort`. The `settings` entries configure these tools.
+	You can write generated or transformed source in a consistent format.
+	`hunterMakesPy.kitFilesystem.writePython` removes unused imports, formats the source with `ruff`,
+	and sorts imports with `isort`.
 
 	Parameters
 	----------
@@ -165,13 +167,9 @@ def write_astModule(astModule: ast.Module, pathFilename: PathLike[Any] | PurePat
 		(Module) The source tree to convert and write.
 	pathFilename : PathLike[Any] | PurePath | io.TextIOBase
 		The destination file path or open text stream.
-	settings : dict[str, dict[str, Any]] | None = None
-		Formatter settings keyed by tool name. The `'autoflake'` and `'isort'` entries each
-		replace that tool's defaults. Missing entries use the defaults from `hunterMakesPy`.
-		`None` and an empty `dict` use defaults, with the package adjustment described below.
-	identifierPackage : str = ''
-		A package name to add to the `autoflake` additional-imports list when `settings` is
-		`None` or empty. A nonempty `settings` mapping disables this adjustment.
+	keepImportsUnused : bool = False
+		Whether to keep every import. Use `True` for a module that imports an object only so that
+		something else can find the object, such as a pytest fixture.
 
 	Returns
 	-------
@@ -182,21 +180,14 @@ def write_astModule(astModule: ast.Module, pathFilename: PathLike[Any] | PurePat
 	--------
 	`parsePathFilename2astModule`
 		Read a Python source file into an AST module.
-	`astToolkit.containers.IngredientsModule`
-		Assemble module sections and imports before writing source.
+	`hunterMakesPy.kitFilesystem.writePython`
+		Learn which unused imports remain.
 
 	Source and Destination Changes
 	------------------------------
 	Missing source locations are filled in on `astModule` in place. An existing destination
 	file is overwritten; text streams receive text at their current position.
-
-	When `identifierPackage` applies, the package name is appended to the shared
-	`settings_autoflakeDEFAULT['additional_imports']` list from `hunterMakesPy`. The name
-	therefore remains in that default list for later writes in the same process.
 	"""
 	ast.fix_missing_locations(astModule)
 	pythonSource: str = ast.unparse(astModule)
-	if identifierPackage and settings is None:
-		settings = {'autoflake': settings_autoflakeDEFAULT}
-		settings['autoflake']['additional_imports'].append(identifierPackage)
-	return writePython(pythonSource, pathFilename, settings)
+	return writePython(pythonSource, pathFilename, keepImportsUnused=keepImportsUnused)

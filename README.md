@@ -125,7 +125,7 @@ Utility functions have focused module homes:
 | [`astToolkit.ohWow`](astToolkit/ohWow.py) | `pythonCode2ast_expr`, `unjoinBinOP`, `unparseFindReplace` |
 
 - **Definitions:** extract a named function or class, index definitions by name, inline supported local function calls, or remove unused parameters.
-- **Files:** parse a source file without importing it, parse an importable module's source, or write an `ast.Module` as formatted Python. `parseLogicalPath2astModule` imports the module; `write_astModule` removes unused imports and organizes imports.
+- **Files:** parse a source file without importing it, parse an importable module's source, or write an `ast.Module` as formatted Python. `parseLogicalPath2astModule` imports the module; `write_astModule` removes unused imports, formats the source with Ruff, and sorts imports.
 - **Expressions:** parse expression text, collect binary-operation operands, or replace nodes by matching their unparsed text.
 
 Import these functions from their modules, for example:

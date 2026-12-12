@@ -1,7 +1,6 @@
 from __future__ import annotations
 
-from copy import copy, deepcopy, replace
-from hunterMakesPy.kitFilesystem import settings_autoflakeDEFAULT
+from copy import deepcopy, replace
 from typing import TYPE_CHECKING
 import pytest
 
@@ -31,9 +30,3 @@ def FunctionDef(request: pytest.FixtureRequest) -> ast.FunctionDef:
 def pathFilename(tmp_path: Path) -> Path:
 	"""An absolute path to a Python file that does not yet exist, in a directory that this fixture owns."""
 	return tmp_path / 'module.py'
-
-@pytest.fixture
-def additional_importsDEFAULT(monkeypatch: pytest.MonkeyPatch) -> list[str]:
-	"""A copy of `settings_autoflakeDEFAULT['additional_imports']` that replaces the original until the test ends."""
-	monkeypatch.setitem(settings_autoflakeDEFAULT, 'additional_imports', copy(settings_autoflakeDEFAULT['additional_imports']))
-	return settings_autoflakeDEFAULT['additional_imports']  # pyright: ignore[reportReturnType] # ty: ignore[invalid-explicit-return]
