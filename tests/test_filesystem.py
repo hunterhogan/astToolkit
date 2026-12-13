@@ -3,7 +3,8 @@ parses the file at the module's spec origin with `ast.parse`, the parser that it
 
 Expected text from `write_astModule` is hand-derived from its docstring and the docstring of `hunterMakesPy.kitFilesystem.writePython`:
 `ruff` removes every unused import unless `keepImportsUnused`, and indents with tabs both here and in a directory without Ruff settings,
-and `isort` sorts imports alphabetically with one line after them."""
+and `isort` sorts imports alphabetically with one line after them and, through `hunterMakesPy.kitFilesystem.settings_isortDEFAULT`,
+adds `from __future__ import annotations` to source that keeps at least one import."""
 from __future__ import annotations
 
 from astToolkit import Make
@@ -36,11 +37,11 @@ markParametrizeWrite_astModule: pytest.MarkDecorator = pytest.mark.parametrize('
 	pytest.param(Make.Module([Make.FunctionDef(name='north', body=[Make.Return(Make.Constant(610))])]), False
 		, 'def north():\n\treturn 610\n', id='importsNone-False')
 	, pytest.param(ast.parse('import sys\nimport ast\n\ndef north():\n    return (ast, sys)'), False
-		, 'import ast\nimport sys\n\ndef north():\n\treturn (ast, sys)\n', id='importsUnsorted-False')
+		, 'from __future__ import annotations\n\nimport ast\nimport sys\n\ndef north():\n\treturn (ast, sys)\n', id='importsUnsorted-False')
 	, pytest.param(ast.parse('import os\nimport north\n\ndef south():\n    return 610'), False
 		, 'def south():\n\treturn 610\n', id='importsUnused-False')
 	, pytest.param(ast.parse('import os\nimport north\n\ndef south():\n    return 610'), True
-		, 'import north\nimport os\n\ndef south():\n\treturn 610\n', id='importsUnused-True')
+		, 'from __future__ import annotations\n\nimport north\nimport os\n\ndef south():\n\treturn 610\n', id='importsUnused-True')
 ], indirect=['astModule'])
 
 @markParametrizeWrite_astModule
