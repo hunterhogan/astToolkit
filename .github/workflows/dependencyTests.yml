@@ -19,28 +19,107 @@ permissions:
 
 jobs:
 
-  minimum-versions:
+  sections:
     runs-on: ubuntu-latest
+    outputs:
+      sections: ${{ steps.sections.outputs.sections }}
     steps:
       - uses: actions/checkout@v7
-      - name: Select the lowest supported Python
+      - id: sections
+        shell: python
+        run: |
+          import json, os, pathlib, tomllib
+
+          dictionaryPyproject = tomllib.loads(pathlib.Path('pyproject.toml').read_text(encoding='utf-8'))
+          listSections = ['', *map('--extra {}'.format, dictionaryPyproject['project'].get('optional-dependencies', {}))
+            , *map('--group {}'.format, dictionaryPyproject.get('dependency-groups', {}))]
+
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as appendStream:
+            appendStream.write(f'sections={json.dumps(listSections)}\n')
+
+  # Each section has its own job, because a requirement of one section can hide a minimum of another that is too low.
+  minimum-versions:
+    needs: sections
+    name: minimum-versions ${{ matrix.section }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        section: ${{ fromJson(needs.sections.outputs.sections) }}
+    env:
+      SECTION: ${{ matrix.section }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Read the requirements and the lowest supported Python
         shell: python
         run: |
           import os, pathlib, tomllib
 
-          dictionaryProject = tomllib.loads(pathlib.Path('pyproject.toml').read_text(encoding='utf-8'))['project']
+          dictionaryPyproject = tomllib.loads(pathlib.Path('pyproject.toml').read_text(encoding='utf-8'))
+          dictionaryProject = dictionaryPyproject['project']
+          dictionaryGroup = (dictionaryPyproject.get('tool', {}).get('uv', {}).get('dependency-groups', {})
+            .get(os.environ['SECTION'].removeprefix('--group '), {}))
+
+          pathTemporary = pathlib.Path(os.environ['RUNNER_TEMP'])
+          pathTemporary.joinpath('build.in').write_text('\n'.join(dictionaryPyproject['build-system']['requires']))
+          # A group can contain an extra of its own project, which uv would otherwise get from PyPI.
+          pathTemporary.joinpath('overrides.txt').write_text(f"{dictionaryProject['name']} @ {pathlib.Path.cwd().as_uri()}")
 
           with open(os.environ['GITHUB_ENV'], 'a') as appendStream:
-            appendStream.write(f"PYTHON_LOWEST={dictionaryProject['requires-python'].strip('>= ')}\n")
+            appendStream.write(f"PROJECT={dictionaryProject['name']}\n")
+            appendStream.write(f"PYTHON_LOWEST={dictionaryGroup.get('requires-python', dictionaryProject['requires-python']).strip('>= ')}\n")
+            appendStream.write(f"TESTING={'--group testing' * ('testing' in dictionaryPyproject.get('dependency-groups', {}))}\n")
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ env.PYTHON_LOWEST }}
-      # pip cannot resolve the lowest direct versions, so uv only writes the requirements file, and pip installs it.
+      # pip cannot resolve the lowest direct versions, so uv only writes the requirements files, and pip installs them.
       # Not `--resolution lowest-direct dist/*.whl`: uv treats only the wheel as direct, and chooses the newest dependencies.
-      - run: pipx run uv pip compile pyproject.toml --resolution lowest-direct --python-version "$PYTHON_LOWEST" --output-file "$RUNNER_TEMP/minimums.txt"
-      - run: python -m pip install "pip>=25.1"
-      - run: pip install --requirement "$RUNNER_TEMP/minimums.txt" --editable . --group testing
-      - run: pytest
+      - run: >-
+          pipx run uv pip compile pyproject.toml $SECTION --resolution lowest-direct --python-version "$PYTHON_LOWEST"
+          --overrides "$RUNNER_TEMP/overrides.txt" --no-emit-package "$PROJECT" --output-file "$RUNNER_TEMP/minimums.txt"
+      - run: >-
+          pipx run uv pip compile "$RUNNER_TEMP/build.in" --resolution lowest-direct --python-version "$PYTHON_LOWEST"
+          --output-file "$RUNNER_TEMP/buildMinimums.txt"
+      - run: python -m pip install "pip>=25.3"
+      # The minimum build requirements build only this project. Its dependencies can need newer ones.
+      - run: pip install --no-deps --build-constraint "$RUNNER_TEMP/buildMinimums.txt" --editable .
+      - run: pip install --requirement "$RUNNER_TEMP/minimums.txt" $TESTING
+      - run: pip check
+      - if: hashFiles('**/test_*.py') != ''
+        run: pytest
+
+  # A commit by `GITHUB_TOKEN` starts no workflow, so the job starts this one again to test the new minimums.
+  raise-minimums:
+    needs: minimum-versions
+    if: failure() && needs.minimum-versions.result == 'failure' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    concurrency: raise-minimums-${{ github.ref }}
+    permissions:
+      actions: write
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '>=3.13'
+      - run: pip install packaging tomlkit urllib3 uv
+      - id: raise
+        continue-on-error: true
+        run: python .github/scripts/raiseMinimums.py
+      # The `sha` of the file makes GitHub refuse the commit if `pyproject.toml` changed during the search.
+      - name: Commit the new minimums
+        run: |
+          git diff --quiet pyproject.toml && exit 0
+          pipx run tombi format pyproject.toml
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/pyproject.toml" --silent -f branch="$GITHUB_REF_NAME" \
+            -f sha="$(git rev-parse HEAD:pyproject.toml)" -f content="$(base64 --wrap=0 pyproject.toml)" \
+            -f message="$(printf 'Raise the minimum versions that fail the dependency tests\n\n'; git diff --unified=0 pyproject.toml | grep '^[-+] ')"
+          gh workflow run dependencyTests.yml --ref "$GITHUB_REF_NAME"
+      - if: steps.raise.outcome == 'failure'
+        run: exit 1
 
   audit:
     runs-on: ubuntu-latest

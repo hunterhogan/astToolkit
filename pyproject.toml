@@ -54,7 +54,7 @@ Issues = "https://github.com/hunterhogan/astToolkit/issues"
 Repository = "https://github.com/hunterhogan/astToolkit.git"
 
 [dependency-groups]
-testing = ["hypothesis", "pytest>=9.0", "pytest-cov", "pytest-xdist"]
+testing = ["hypothesis>=6.140.3", "pytest>=9.0", "pytest-cov>=7.0.0", "pytest-xdist>=3.8.0"]
 
 [build-system]
 requires = ["setuptools>=77.0.3"]

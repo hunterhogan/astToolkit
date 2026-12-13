@@ -72,7 +72,8 @@ jobs:
           python-version: ${{ fromJson(needs.get-project-info.outputs.tests-python-versions)[0] }}
           cache: pip
           cache-dependency-path: pyproject.toml
-      - run: pipx run build --wheel
+      # Not `pipx run build`: pipx's own Python would build a compiled wheel that this Python cannot install.
+      - run: pip wheel --no-deps --wheel-dir dist .
       - run: python -m zipfile -e dist/*.whl "$RUNNER_TEMP/wheel"
       - run: pip install dist/*.whl
       # The wheel must contain each tracked file of its packages, except files that match a pattern in
