@@ -159,7 +159,8 @@ def write_astModule(astModule: ast.Module, pathFilename: PathLike[Any] | PurePat
 
 	You can write generated or transformed source in a consistent format.
 	`hunterMakesPy.kitFilesystem.writePython` removes unused imports, formats the source with `ruff`,
-	and sorts imports with `isort`.
+	and sorts imports with `isort`. If any import remains, `isort` also adds
+	`from __future__ import annotations` (see `hunterMakesPy.kitFilesystem.settings_isortDEFAULT`).
 
 	Parameters
 	----------
