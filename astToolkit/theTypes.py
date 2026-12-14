@@ -1,4 +1,5 @@
 """Automatically generated file, so changes may be overwritten."""
+
 from __future__ import annotations
 
 from types import EllipsisType
@@ -46,19 +47,20 @@ type astASTattributes = ast.AST | ast_ConstantValue | list[ast.AST] | list[ast.A
 "`type_param` `TypeVar` (Type ***Var***iable) bound to `ast.type_param`.\n\n(AI generated docstring)\n\nThe ideograph '形' (xíng) means 'type parameter'. Its decimal unicode is 24418. This `covariant` `TypeVar` is bound to\n`ast.type_param`, representing type parameters in generic classes and functions, and its subclasses, `ast.ParamSpec`,\n`ast.TypeVar`, and `ast.TypeVarTuple`.\n"
 
 class _attributes(TypedDict, total=False):
-    lineno: int
-    col_offset: int
+	lineno: int
+	col_offset: int
 
 class ast_attributes(_attributes, total=False):
-    end_lineno: int | None
-    end_col_offset: int | None
+	end_lineno: int | None
+	end_col_offset: int | None
 
 class ast_attributes_int(_attributes, total=False):
-    end_lineno: int
-    end_col_offset: int
+	end_lineno: int
+	end_col_offset: int
 
 class ast_attributes_type_comment(ast_attributes, total=False):
-    type_comment: str | None
+	type_comment: str | None
+
 type hasDOTannotation = hasDOTannotation_expr | hasDOTannotation_exprOrNone
 type hasDOTannotation_expr = ast.AnnAssign
 type hasDOTannotation_exprOrNone = ast.arg
@@ -75,7 +77,23 @@ type hasDOTattr = ast.Attribute
 type hasDOTbases = ast.ClassDef
 type hasDOTbody = hasDOTbody_expr | hasDOTbody_list_stmt
 type hasDOTbody_expr = ast.Expression | ast.IfExp | ast.Lambda
-type hasDOTbody_list_stmt = ast.AsyncFor | ast.AsyncFunctionDef | ast.AsyncWith | ast.ClassDef | ast.ExceptHandler | ast.For | ast.FunctionDef | ast.If | ast.Interactive | ast.match_case | ast.Module | ast.Try | ast.TryStar | ast.While | ast.With
+type hasDOTbody_list_stmt = (
+	ast.AsyncFor
+	| ast.AsyncFunctionDef
+	| ast.AsyncWith
+	| ast.ClassDef
+	| ast.ExceptHandler
+	| ast.For
+	| ast.FunctionDef
+	| ast.If
+	| ast.Interactive
+	| ast.match_case
+	| ast.Module
+	| ast.Try
+	| ast.TryStar
+	| ast.While
+	| ast.With
+)
 type hasDOTbound = ast.TypeVar
 type hasDOTcases = ast.Match
 type hasDOTcause = ast.Raise
@@ -100,7 +118,7 @@ type hasDOTid = ast.Name
 type hasDOTifs = ast.comprehension
 type hasDOTis_async = ast.comprehension
 if sys.version_info >= (3, 15):
-    type hasDOTis_lazy = ast.Import | ast.ImportFrom
+	type hasDOTis_lazy = ast.Import | ast.ImportFrom
 type hasDOTitems = ast.AsyncWith | ast.With
 type hasDOTiter = ast.AsyncFor | ast.comprehension | ast.For
 type hasDOTkey = ast.DictComp
@@ -167,7 +185,23 @@ type hasDOTupper = ast.Slice
 type hasDOTvalue = hasDOTvalue_ast_ConstantValue | hasDOTvalue_boolOrNone | hasDOTvalue_expr | hasDOTvalue_exprOrNone
 type hasDOTvalue_ast_ConstantValue = ast.Constant
 type hasDOTvalue_boolOrNone = ast.MatchSingleton
-type hasDOTvalue_expr = ast.Assign | ast.Attribute | ast.AugAssign | ast.Await | ast.DictComp | ast.Expr | ast.FormattedValue | ast.Interpolation | ast.keyword | ast.MatchValue | ast.NamedExpr | ast.Starred | ast.Subscript | ast.TypeAlias | ast.YieldFrom
+type hasDOTvalue_expr = (
+	ast.Assign
+	| ast.Attribute
+	| ast.AugAssign
+	| ast.Await
+	| ast.DictComp
+	| ast.Expr
+	| ast.FormattedValue
+	| ast.Interpolation
+	| ast.keyword
+	| ast.MatchValue
+	| ast.NamedExpr
+	| ast.Starred
+	| ast.Subscript
+	| ast.TypeAlias
+	| ast.YieldFrom
+)
 type hasDOTvalue_exprOrNone = ast.AnnAssign | ast.Return | ast.Yield
 type hasDOTvalues = ast.BoolOp | ast.Dict | ast.JoinedStr | ast.TemplateStr
 type hasDOTvararg = ast.arguments
