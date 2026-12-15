@@ -26,7 +26,7 @@ from __future__ import annotations
 from hunterMakesPy.kitFilesystem import writePython
 from inspect import getsource as inspect_getsource
 from pathlib import Path
-from typing import Literal, overload, TYPE_CHECKING
+from typing import overload, TYPE_CHECKING
 from typing_extensions import TypedDict
 import ast
 import importlib
@@ -36,7 +36,7 @@ if TYPE_CHECKING:
 	from os import PathLike
 	from pathlib import PurePath
 	from types import ModuleType
-	from typing import Any, Unpack
+	from typing import Any, Literal, Unpack
 	import io
 
 class Parameters_astParse(TypedDict, total=False, closed=True):

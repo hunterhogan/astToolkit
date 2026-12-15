@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from operator import call
 from typing import overload, TYPE_CHECKING
 import ast
 import sys
@@ -96,7 +97,7 @@ class Make:
 
 		(AI generated docstring)
 
-		Operator classes such as `Make.Add` use this method to join expressions into left-associated
+		Operator factories such as `Make.Add` use this method to join expressions into left-associated
 		`ast.BinOp` (***Bin***ary ***Op***eration) operations.
 
 		Parameters
@@ -122,12 +123,15 @@ class Make:
 			expressionsJoined = ast.BinOp(left=expressionsJoined, op=ast_operator(), right=expression, **keywordArguments)
 		return expressionsJoined
 
-	class Add(ast.Add):
+	@call
+	class Add:
 		"""Make an `ast.Add` () operator for `+`.
 
-		This subclass of `ast.Add` () adds `join()`, which combines expressions into nested
-		`ast.BinOp` (***Bin***ary ***Op***eration) operations.
+		`Make.Add.join()` combines expressions into nested `ast.BinOp` (***Bin***ary ***Op***eration)
+		operations.
 		"""
+
+		__call__ = ast.Add
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
@@ -166,7 +170,7 @@ class Make:
 				Make.BitOr.join([Make.Name('Crosby'), Make.Name('Stills'), Make.Name('Nash')])
 				```
 			"""
-			return Make._operatorJoinMethod(cls, expressions, **keywordArguments)
+			return Make._operatorJoinMethod(cls.__call__, expressions, **keywordArguments)
 
 	@staticmethod
 	def alias(dotModule: str, asName: str | None = None, **keywordArguments: Unpack[ast_attributes]) -> ast.alias:
@@ -195,12 +199,14 @@ class Make:
 		"""
 		return ast.alias(name=dotModule, asname=asName, **keywordArguments)
 
-	class And(ast.And):
+	@call
+	class And:
 		"""Make an `ast.And` operator for `and`.
 
-		This subclass of `ast.And` adds `join()`, which combines expressions into one `ast.BoolOp`
-		(***Bool***ean ***Op***eration).
+		`Make.And.join()` combines expressions into one `ast.BoolOp` (***Bool***ean ***Op***eration).
 		"""
+
+		__call__ = ast.And
 
 		@classmethod
 		def join(cls, expressions: Sequence[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
@@ -236,7 +242,7 @@ class Make:
 				Make.And.join([Make.Name('Lions'), Make.Name('tigers'), Make.Name('bears')])
 				```
 			"""
-			return Make._boolopJoinMethod(cls, expressions, **keywordArguments)
+			return Make._boolopJoinMethod(cls.__call__, expressions, **keywordArguments)
 
 	@staticmethod
 	def AnnAssign(
@@ -720,12 +726,15 @@ class Make:
 		"""
 		return ast.BinOp(left=left, op=op, right=right, **keywordArguments)
 
-	class BitAnd(ast.BitAnd):
+	@call
+	class BitAnd:
 		"""Make an `ast.BitAnd` (***Bit***wise And) operator for `&`.
 
-		This subclass of `ast.BitAnd` (***Bit***wise And) adds `join()`, which combines expressions
-		into nested `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+		`Make.BitAnd.join()` combines expressions into nested `ast.BinOp` (***Bin***ary
+		***Op***eration) operations.
 		"""
+
+		__call__ = ast.BitAnd
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
@@ -764,14 +773,17 @@ class Make:
 				Make.BitOr.join([Make.Name('Crosby'), Make.Name('Stills'), Make.Name('Nash')])
 				```
 			"""
-			return Make._operatorJoinMethod(cls, expressions, **keywordArguments)
+			return Make._operatorJoinMethod(cls.__call__, expressions, **keywordArguments)
 
-	class BitOr(ast.BitOr):
+	@call
+	class BitOr:
 		"""Make an `ast.BitOr` (***Bit***wise Or) operator for `|`.
 
-		This subclass of `ast.BitOr` (***Bit***wise Or) adds `join()`, which combines expressions into
-		nested `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+		`Make.BitOr.join()` combines expressions into nested `ast.BinOp` (***Bin***ary
+		***Op***eration) operations.
 		"""
+
+		__call__ = ast.BitOr
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
@@ -810,14 +822,17 @@ class Make:
 				Make.BitOr.join([Make.Name('Crosby'), Make.Name('Stills'), Make.Name('Nash')])
 				```
 			"""
-			return Make._operatorJoinMethod(cls, expressions, **keywordArguments)
+			return Make._operatorJoinMethod(cls.__call__, expressions, **keywordArguments)
 
-	class BitXor(ast.BitXor):
+	@call
+	class BitXor:
 		"""Make an `ast.BitXor` (***Bit***wise e***X***clusive Or) operator for `^`.
 
-		This subclass of `ast.BitXor` (***Bit***wise e***X***clusive Or) adds `join()`, which combines
-		expressions into nested `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+		`Make.BitXor.join()` combines expressions into nested `ast.BinOp` (***Bin***ary
+		***Op***eration) operations.
 		"""
+
+		__call__ = ast.BitXor
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
@@ -856,7 +871,7 @@ class Make:
 				Make.BitOr.join([Make.Name('Crosby'), Make.Name('Stills'), Make.Name('Nash')])
 				```
 			"""
-			return Make._operatorJoinMethod(cls, expressions, **keywordArguments)
+			return Make._operatorJoinMethod(cls.__call__, expressions, **keywordArguments)
 
 	@staticmethod
 	def BoolOp(op: ast.boolop, values: Sequence[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.BoolOp:
@@ -1299,12 +1314,15 @@ class Make:
 		"""
 		return ast.DictComp(key=key, value=value, generators=generators, **keywordArguments)
 
-	class Div(ast.Div):
+	@call
+	class Div:
 		"""Make an `ast.Div` (***Div***ision) operator for `/`.
 
-		This subclass of `ast.Div` (***Div***ision) adds `join()`, which combines expressions into
-		nested `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+		`Make.Div.join()` combines expressions into nested `ast.BinOp` (***Bin***ary ***Op***eration)
+		operations.
 		"""
+
+		__call__ = ast.Div
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
@@ -1343,7 +1361,7 @@ class Make:
 				Make.BitOr.join([Make.Name('Crosby'), Make.Name('Stills'), Make.Name('Nash')])
 				```
 			"""
-			return Make._operatorJoinMethod(cls, expressions, **keywordArguments)
+			return Make._operatorJoinMethod(cls.__call__, expressions, **keywordArguments)
 
 	@staticmethod
 	def Eq() -> ast.Eq:
@@ -1503,12 +1521,15 @@ class Make:
 		"""
 		return ast.Expression(body=body)
 
-	class FloorDiv(ast.FloorDiv):
+	@call
+	class FloorDiv:
 		"""Make an `ast.FloorDiv` (Floor ***Div***ision) operator for `//`.
 
-		This subclass of `ast.FloorDiv` (Floor ***Div***ision) adds `join()`, which combines
-		expressions into nested `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+		`Make.FloorDiv.join()` combines expressions into nested `ast.BinOp` (***Bin***ary
+		***Op***eration) operations.
 		"""
+
+		__call__ = ast.FloorDiv
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
@@ -1547,7 +1568,7 @@ class Make:
 				Make.BitOr.join([Make.Name('Crosby'), Make.Name('Stills'), Make.Name('Nash')])
 				```
 			"""
-			return Make._operatorJoinMethod(cls, expressions, **keywordArguments)
+			return Make._operatorJoinMethod(cls.__call__, expressions, **keywordArguments)
 
 	@staticmethod
 	def For(
@@ -2497,12 +2518,15 @@ class Make:
 		"""
 		return ast.Load()
 
-	class LShift(ast.LShift):
+	@call
+	class LShift:
 		"""Make an `ast.LShift` (***L***eft Shift) operator for `<<`.
 
-		This subclass of `ast.LShift` (***L***eft Shift) adds `join()`, which combines expressions
-		into nested `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+		`Make.LShift.join()` combines expressions into nested `ast.BinOp` (***Bin***ary
+		***Op***eration) operations.
 		"""
+
+		__call__ = ast.LShift
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
@@ -2541,7 +2565,7 @@ class Make:
 				Make.BitOr.join([Make.Name('Crosby'), Make.Name('Stills'), Make.Name('Nash')])
 				```
 			"""
-			return Make._operatorJoinMethod(cls, expressions, **keywordArguments)
+			return Make._operatorJoinMethod(cls.__call__, expressions, **keywordArguments)
 
 	@staticmethod
 	def Lt() -> ast.Lt:
@@ -2852,12 +2876,15 @@ class Make:
 		"""
 		return ast.MatchValue(value=value, **keywordArguments)
 
-	class MatMult(ast.MatMult):
+	@call
+	class MatMult:
 		"""Make an `ast.MatMult` (***Mat***rix ***Mult***iplication) operator for `@`.
 
-		This subclass of `ast.MatMult` (***Mat***rix ***Mult***iplication) adds `join()`, which
-		combines expressions into nested `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+		`Make.MatMult.join()` combines expressions into nested `ast.BinOp` (***Bin***ary
+		***Op***eration) operations.
 		"""
+
+		__call__ = ast.MatMult
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
@@ -2896,14 +2923,17 @@ class Make:
 				Make.BitOr.join([Make.Name('Crosby'), Make.Name('Stills'), Make.Name('Nash')])
 				```
 			"""
-			return Make._operatorJoinMethod(cls, expressions, **keywordArguments)
+			return Make._operatorJoinMethod(cls.__call__, expressions, **keywordArguments)
 
-	class Mod(ast.Mod):
+	@call
+	class Mod:
 		"""Make an `ast.Mod` (***Mod***ulo) operator for `%`.
 
-		This subclass of `ast.Mod` (***Mod***ulo) adds `join()`, which combines expressions into
-		nested `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+		`Make.Mod.join()` combines expressions into nested `ast.BinOp` (***Bin***ary ***Op***eration)
+		operations.
 		"""
+
+		__call__ = ast.Mod
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
@@ -2942,7 +2972,7 @@ class Make:
 				Make.BitOr.join([Make.Name('Crosby'), Make.Name('Stills'), Make.Name('Nash')])
 				```
 			"""
-			return Make._operatorJoinMethod(cls, expressions, **keywordArguments)
+			return Make._operatorJoinMethod(cls.__call__, expressions, **keywordArguments)
 
 	@staticmethod
 	def mod() -> ast.mod:
@@ -2994,12 +3024,15 @@ class Make:
 		"""
 		return ast.Module(body=list(body), type_ignores=type_ignores or [])
 
-	class Mult(ast.Mult):
+	@call
+	class Mult:
 		"""Make an `ast.Mult` (***Mult***iplication) operator for `*`.
 
-		This subclass of `ast.Mult` (***Mult***iplication) adds `join()`, which combines expressions
-		into nested `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+		`Make.Mult.join()` combines expressions into nested `ast.BinOp` (***Bin***ary ***Op***eration)
+		operations.
 		"""
+
+		__call__ = ast.Mult
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
@@ -3038,7 +3071,7 @@ class Make:
 				Make.BitOr.join([Make.Name('Crosby'), Make.Name('Stills'), Make.Name('Nash')])
 				```
 			"""
-			return Make._operatorJoinMethod(cls, expressions, **keywordArguments)
+			return Make._operatorJoinMethod(cls.__call__, expressions, **keywordArguments)
 
 	@staticmethod
 	def Name(id: str, context: ast.expr_context | None = None, **keywordArguments: Unpack[ast_attributes]) -> ast.Name:
@@ -3202,12 +3235,14 @@ class Make:
 		"""
 		return ast.operator()
 
-	class Or(ast.Or):
+	@call
+	class Or:
 		"""Make an `ast.Or` operator for `or`.
 
-		This subclass of `ast.Or` adds `join()`, which combines expressions into one `ast.BoolOp`
-		(***Bool***ean ***Op***eration).
+		`Make.Or.join()` combines expressions into one `ast.BoolOp` (***Bool***ean ***Op***eration).
 		"""
+
+		__call__ = ast.Or
 
 		@classmethod
 		def join(cls, expressions: Sequence[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
@@ -3243,7 +3278,7 @@ class Make:
 				Make.And.join([Make.Name('Lions'), Make.Name('tigers'), Make.Name('bears')])
 				```
 			"""
-			return Make._boolopJoinMethod(cls, expressions, **keywordArguments)
+			return Make._boolopJoinMethod(cls.__call__, expressions, **keywordArguments)
 
 	@staticmethod
 	def ParamSpec(name: str, default_value: ast.expr | None = None, **keywordArguments: Unpack[ast_attributes_int]) -> ast.ParamSpec:
@@ -3308,12 +3343,15 @@ class Make:
 		"""
 		return ast.pattern(**keywordArguments)
 
-	class Pow(ast.Pow):
+	@call
+	class Pow:
 		"""Make an `ast.Pow` (***Pow***er) operator for `**`.
 
-		This subclass of `ast.Pow` (***Pow***er) adds `join()`, which combines expressions into nested
-		`ast.BinOp` (***Bin***ary ***Op***eration) operations.
+		`Make.Pow.join()` combines expressions into nested `ast.BinOp` (***Bin***ary ***Op***eration)
+		operations.
 		"""
+
+		__call__ = ast.Pow
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
@@ -3352,7 +3390,7 @@ class Make:
 				Make.BitOr.join([Make.Name('Crosby'), Make.Name('Stills'), Make.Name('Nash')])
 				```
 			"""
-			return Make._operatorJoinMethod(cls, expressions, **keywordArguments)
+			return Make._operatorJoinMethod(cls.__call__, expressions, **keywordArguments)
 
 	@staticmethod
 	def Raise(exc: ast.expr | None = None, cause: ast.expr | None = None, **keywordArguments: Unpack[ast_attributes]) -> ast.Raise:
@@ -3403,12 +3441,15 @@ class Make:
 		"""
 		return ast.Return(value=value, **keywordArguments)
 
-	class RShift(ast.RShift):
+	@call
+	class RShift:
 		"""Make an `ast.RShift` (***R***ight Shift) operator for `>>`.
 
-		This subclass of `ast.RShift` (***R***ight Shift) adds `join()`, which combines expressions
-		into nested `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+		`Make.RShift.join()` combines expressions into nested `ast.BinOp` (***Bin***ary
+		***Op***eration) operations.
 		"""
+
+		__call__ = ast.RShift
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
@@ -3447,7 +3488,7 @@ class Make:
 				Make.BitOr.join([Make.Name('Crosby'), Make.Name('Stills'), Make.Name('Nash')])
 				```
 			"""
-			return Make._operatorJoinMethod(cls, expressions, **keywordArguments)
+			return Make._operatorJoinMethod(cls.__call__, expressions, **keywordArguments)
 
 	@staticmethod
 	def Set(listElements: Sequence[ast.expr] | None = None, **keywordArguments: Unpack[ast_attributes]) -> ast.Set:
@@ -3620,12 +3661,15 @@ class Make:
 		"""
 		return ast.Store()
 
-	class Sub(ast.Sub):
+	@call
+	class Sub:
 		"""Make an `ast.Sub` (***Sub***traction) operator for `-`.
 
-		This subclass of `ast.Sub` (***Sub***traction) adds `join()`, which combines expressions into
-		nested `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+		`Make.Sub.join()` combines expressions into nested `ast.BinOp` (***Bin***ary ***Op***eration)
+		operations.
 		"""
+
+		__call__ = ast.Sub
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
@@ -3664,7 +3708,7 @@ class Make:
 				Make.BitOr.join([Make.Name('Crosby'), Make.Name('Stills'), Make.Name('Nash')])
 				```
 			"""
-			return Make._operatorJoinMethod(cls, expressions, **keywordArguments)
+			return Make._operatorJoinMethod(cls.__call__, expressions, **keywordArguments)
 
 	@staticmethod
 	def Subscript(

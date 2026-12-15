@@ -5,7 +5,7 @@ from astToolkit import Make
 from astToolkit.changeDef import (
 	inlineFunctionDef, makeDictionaryAsyncFunctionDef, makeDictionaryClassDef, makeDictionaryFunctionDef, makeDictionaryMosDef,
 	removeUnusedParameters)
-from tests import assertComparable, assertEqualTo, messageTestFailure
+from tests import assert_astCompare, assertEqualTo, messageTestFailure
 from typing import TYPE_CHECKING
 import pytest
 
@@ -89,7 +89,7 @@ def test_makeDictionary(makeDictionary: CallableFunction[[ast.AST], dict[str, as
 			strict=True, reason='`inlineFunctionDef` selects through `makeDictionaryFunctionDef`, which keeps the first definition of a repeated name.'))
 ], indirect=['astModule'])
 def test_inlineFunctionDef(identifierToInline: str, astModule: ast.Module, expected: ast.FunctionDef) -> None:
-	assertComparable(inlineFunctionDef(identifierToInline, astModule), expected, inlineFunctionDef.__name__, identifierToInline)
+	assert_astCompare(inlineFunctionDef(identifierToInline, astModule), expected, inlineFunctionDef.__name__, identifierToInline)
 
 @pytest.mark.parametrize('identifierToInline, astModule, expected', [
 	pytest.param('absent', Make.Module([Make.FunctionDef(name='target', body=[Make.Return(Make.Constant(377))])]), ValueError, id='absent')
@@ -142,4 +142,4 @@ def test_inlineFunctionDefError(identifierToInline: str, astModule: ast.Module, 
 def test_removeUnusedParameters(FunctionDef: ast.FunctionDef, expected: ast.FunctionDef) -> None:
 	FunctionDefReturned: ast.FunctionDef = removeUnusedParameters(FunctionDef)
 	assert FunctionDefReturned is FunctionDef, messageTestFailure(FunctionDefReturned, FunctionDef, removeUnusedParameters.__name__, FunctionDef)
-	assertComparable(FunctionDefReturned, expected, removeUnusedParameters.__name__)
+	assert_astCompare(FunctionDefReturned, expected, removeUnusedParameters.__name__)

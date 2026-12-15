@@ -1,7 +1,7 @@
 # path-sync copy -n hunterhogan
 [project]
 name = "astToolkit"
-version = "0.16.1"
+version = "0.17.0"
 description = "A powerfully composable, type-safe toolkit for Python abstract syntax tree (AST) manipulation, analysis, transformation, and code generation with a layered architecture designed for building sophisticated code processing assembly-lines."
 readme = "README.md"
 requires-python = ">=3.14"
@@ -304,8 +304,3 @@ truthiness-test-of-none-union = "warn"  # Might annoy you: flags `if value:` on 
 [tool.updateCitation]
 filenameCitationDOTcff = "CITATION.cff"
 pathFilenameCitationSSOT = "citations/CITATION.cff"
-
-# TODO create agent skill
-
-# TODO can I use my join idea without subclassing class Add(ast.Add): because subclassing means
-# ast.compare is always false

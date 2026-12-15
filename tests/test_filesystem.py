@@ -12,7 +12,7 @@ from astToolkit.filesystem import parseLogicalPath2astModule, write_astModule
 from importlib.util import find_spec
 from io import StringIO
 from pathlib import Path
-from tests import assertComparable, assertEqualTo, messageTestFailure
+from tests import assert_astCompare, assertEqualTo, messageTestFailure
 from typing import TYPE_CHECKING
 import ast
 import pytest
@@ -30,7 +30,7 @@ if TYPE_CHECKING:
 def test_parseLogicalPath2astModule(logicalPath: identifierDotAttribute, package: str | None, type_comments: bool) -> None:
 	expected: ast.Module = ast.parse(
 		Path(find_spec(logicalPath, package).origin).read_text(encoding='utf-8'), type_comments=type_comments)  # pyright: ignore[reportArgumentType, reportOptionalMemberAccess] # ty: ignore[invalid-argument-type, missing-union-attribute]
-	assertComparable(parseLogicalPath2astModule(logicalPath, package, type_comments=type_comments), expected
+	assert_astCompare(parseLogicalPath2astModule(logicalPath, package, type_comments=type_comments), expected
 		, parseLogicalPath2astModule.__name__, logicalPath, package, type_comments=type_comments)
 
 markParametrizeWrite_astModule: pytest.MarkDecorator = pytest.mark.parametrize('astModule, keepImportsUnused, expected', [

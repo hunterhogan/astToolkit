@@ -4,7 +4,7 @@ from __future__ import annotations
 from astToolkit import Make
 from astToolkit.ohWow import pythonCode2ast_expr, unjoinBinOP, unparseFindReplace
 from copy import deepcopy
-from tests import assertComparable, assertEqualTo, messageTestFailure
+from tests import assert_astCompare, assertEqualTo, messageTestFailure
 from typing import TYPE_CHECKING
 import ast
 import pytest
@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 	, pytest.param('def south():\n    east\nnorth', Make.Name('north'), id='nestedEastThenNameNorth')
 ])
 def test_pythonCode2ast_expr(string: str, expected: ast.expr) -> None:
-	assertComparable(pythonCode2ast_expr(string), expected, pythonCode2ast_expr.__name__, string)
+	assert_astCompare(pythonCode2ast_expr(string), expected, pythonCode2ast_expr.__name__, string)
 
 @pytest.mark.parametrize('string, expected, match', [
 	pytest.param('value = 13', ValueError, 'unexpectedly returned `None`', id='exprNone')
@@ -127,7 +127,7 @@ def test_unjoinBinOP(astAST: ast.AST, operator: type[ast.operator], expected: li
 	identities: set[int] = set(map(id, ast.walk(astAST)))
 	list_ast_expr: list[ast.expr] = unjoinBinOP(astAST, operator)
 	assertEqualTo(type(list_ast_expr), list, unjoinBinOP.__name__, astAST, operator)
-	assertComparable(Make.Tuple(list_ast_expr), Make.Tuple(expected), unjoinBinOP.__name__, astAST, operator)
+	assert_astCompare(Make.Tuple(list_ast_expr), Make.Tuple(expected), unjoinBinOP.__name__, astAST, operator)
 	assert set(map(id, list_ast_expr)) <= identities, messageTestFailure(
 		list_ast_expr, 'the operand nodes of astAST', unjoinBinOP.__name__, astAST, operator)
 	assert ast.compare(astAST, astASTBefore, compare_attributes=True), messageTestFailure(
@@ -150,5 +150,5 @@ def test_unparseFindReplace(astTree: ast.AST, mappingFindReplaceNodes: Mapping[a
 	astTreeBefore: ast.AST = deepcopy(astTree)
 	newTree: ast.AST = unparseFindReplace(astTree, mappingFindReplaceNodes)
 	assert newTree is not astTree, messageTestFailure(newTree, 'a copy of astTree', unparseFindReplace.__name__, astTree, mappingFindReplaceNodes)
-	assertComparable(newTree, expected, unparseFindReplace.__name__, astTree, mappingFindReplaceNodes)
-	assertComparable(astTree, astTreeBefore, unparseFindReplace.__name__, astTree, mappingFindReplaceNodes)
+	assert_astCompare(newTree, expected, unparseFindReplace.__name__, astTree, mappingFindReplaceNodes)
+	assert_astCompare(astTree, astTreeBefore, unparseFindReplace.__name__, astTree, mappingFindReplaceNodes)
