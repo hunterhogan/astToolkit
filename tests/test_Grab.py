@@ -39,8 +39,7 @@ namesAlphaBetaGamma: tuple[ast.Name, ...] = (Make.Name('alpha'), Make.Name('beta
 	, pytest.param(namesAlphaBetaGamma, 0, Then.insertThisBelow([Make.Name('delta')]), ['alpha', 'delta', 'beta', 'gamma'], id='at0-insertThisBelow')
 	, pytest.param(namesAlphaBetaGamma, 1, Then.insertThisBelow([Make.Name('delta')]), ['alpha', 'beta', 'delta', 'gamma'], id='at1-insertThisBelow')
 	, pytest.param(namesAlphaBetaGamma, 2, Then.insertThisBelow([Make.Name('delta')]), ['alpha', 'beta', 'gamma', 'delta'], id='at2-insertThisBelow')
-	, pytest.param(namesAlphaBetaGamma, -1, Then.insertThisBelow([Make.Name('delta')]), ['alpha', 'beta', 'gamma', 'delta'], id='atLess1-insertThisBelow'
-		, marks=pytest.mark.xfail(strict=True, reason='`Grab.index` keeps `node[at + 1:None]` after the list, which for `at=-1` is the whole sequence.'))
+	, pytest.param(namesAlphaBetaGamma, -1, Then.insertThisBelow([Make.Name('delta')]), ['alpha', 'beta', 'gamma', 'delta'], id='atLess1-insertThisBelow')
 ])
 def test_GrabIndex(node: Sequence[ast.Name], at: int, action: Callable[[ast.Name], Any], expected: list[str]) -> None:
 	nodesReturned: list[ast.Name] = Grab.index(at, action)(node)
