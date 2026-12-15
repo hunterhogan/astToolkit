@@ -1,10 +1,11 @@
 #ruff: file-ignore[boolean-annotated-positional-parameter, builtin-parameter-shadowing]
+#=SIN= `cast` in `Make.keyword`: Python forbids a required `value` after the optional first parameter, and both overloads require `value`.
 """Automatically generated file, so changes may be overwritten."""
 
 from __future__ import annotations
 
 from operator import call
-from typing import overload, TYPE_CHECKING
+from typing import cast, overload, TYPE_CHECKING
 import ast
 import sys
 import warnings
@@ -2374,8 +2375,8 @@ class Make:
 
 	@staticmethod
 	def keyword(
-		Buffalo_buffalo_Buffalo_buffalo_buffalo_buffalo_Buffalo_buffalo: str | None,
-		value: ast.expr,
+		Buffalo_buffalo_Buffalo_buffalo_buffalo_buffalo_Buffalo_buffalo: str | None = None,
+		value: ast.expr | None = None,
 		**keywordArguments: Unpack[ast_attributes],
 	) -> ast.keyword:
 		"""Make an `ast.keyword` for a keyword argument or `**` unpacking.
@@ -2387,9 +2388,9 @@ class Make:
 
 		Parameters
 		----------
-		Buffalo_buffalo_Buffalo_buffalo_buffalo_buffalo_Buffalo_buffalo : str | None
-			Keyword name, stored in `ast.keyword.arg` (***arg***ument). Pass `None` explicitly for
-			`**mapping`.
+		Buffalo_buffalo_Buffalo_buffalo_buffalo_buffalo_Buffalo_buffalo : str | None = None
+			Keyword name, stored in `ast.keyword.arg` (***arg***ument). `None` makes `**mapping`; omit
+			it if you pass `value` by keyword.
 		value : ast.expr
 			Argument value expression. For `**mapping`, this is the expression that provides the
 			mapping (`ast.expr`, ***expr***ession).
@@ -2414,10 +2415,12 @@ class Make:
 			```python
 			from astToolkit import Make
 
-			unpackedArguments = Make.keyword(None, Make.Name('settings'))
+			unpackedArguments = Make.keyword(value=Make.Name('settings'))
 			```
 		"""
-		return ast.keyword(arg=Buffalo_buffalo_Buffalo_buffalo_buffalo_buffalo_Buffalo_buffalo, value=value, **keywordArguments)
+		return ast.keyword(
+			arg=Buffalo_buffalo_Buffalo_buffalo_buffalo_buffalo_Buffalo_buffalo, value=cast('ast.expr', value), **keywordArguments
+		)
 
 	@staticmethod
 	def Lambda(argumentSpecification: ast.arguments, body: ast.expr, **keywordArguments: Unpack[ast_attributes]) -> ast.Lambda:

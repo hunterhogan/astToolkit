@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 from types import EllipsisType
-from typing import TypedDict, TypeVar as typing_TypeVar
+from typing import TypeVar as typing_TypeVar
+from typing_extensions import TypedDict
 import ast
 import sys
 
@@ -50,15 +51,46 @@ class _attributes(TypedDict, total=False):
 	lineno: int
 	col_offset: int
 
-class ast_attributes(_attributes, total=False):
+class ast_attributes(_attributes, total=False, closed=True):
+	"""Optional source positions for an `ast.AST` node whose end positions may be `None`.
+
+	(AI generated docstring)
+
+	Use `Unpack[ast_attributes]` to annotate `**keywordArguments` of a `Make` method. Every key is optional: `lineno` and
+	`end_lineno` are 1-based line numbers, and `col_offset` and `end_col_offset` are 0-based UTF-8 byte offsets. Most
+	`ast.expr` and `ast.stmt` subclasses, `ast.alias`, `ast.excepthandler`, and `ast.keyword` use these source positions.
+	"""
+
 	end_lineno: int | None
 	end_col_offset: int | None
 
-class ast_attributes_int(_attributes, total=False):
+class ast_attributes_int(_attributes, total=False, closed=True):
+	"""Optional source positions for an `ast.AST` node whose end positions must be `int`.
+
+	(AI generated docstring)
+
+	Use `Unpack[ast_attributes_int]` to annotate `**keywordArguments` of a `Make` method. Every key is optional, but
+	`end_lineno` and `end_col_offset` cannot be `None`. `lineno` and `end_lineno` are 1-based line numbers, and `col_offset`
+	and `end_col_offset` are 0-based UTF-8 byte offsets. `ast.pattern`, `ast.type_param`, their subclasses, and
+	`ast.TypeAlias` use these source positions.
+	"""
+
 	end_lineno: int
 	end_col_offset: int
 
-class ast_attributes_type_comment(ast_attributes, total=False):
+class ast_attributes_type_comment(_attributes, total=False, closed=True):
+	"""Optional source positions and `type_comment` for an `ast.AST` node that accepts a type comment.
+
+	(AI generated docstring)
+
+	Use `Unpack[ast_attributes_type_comment]` to annotate `**keywordArguments` of a `Make` method. Every key is optional.
+	The source positions are the same as in `ast_attributes`, and `type_comment` is the text of a `# type:` comment or
+	`None`. `ast.arg`, `ast.Assign`, `ast.AsyncFor`, `ast.AsyncFunctionDef`, `ast.AsyncWith`, `ast.For`, `ast.FunctionDef`,
+	and `ast.With` use these attributes.
+	"""
+
+	end_lineno: int | None
+	end_col_offset: int | None
 	type_comment: str | None
 
 type hasDOTannotation = hasDOTannotation_expr | hasDOTannotation_exprOrNone

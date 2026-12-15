@@ -54,7 +54,7 @@ class Grab:
 			if consequences is None:
 				node.pop(at)
 			elif isinstance(consequences, list):
-				node = node[0:at] + consequences + node[at + 1 : None]
+				node[at : at + 1 or None] = consequences
 			else:
 				node[at] = consequences
 			return node
