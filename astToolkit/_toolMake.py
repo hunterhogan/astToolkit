@@ -1,4 +1,4 @@
-#ruff: file-ignore[boolean-annotated-positional-parameter, builtin-parameter-shadowing]
+#ruff: file-ignore[bad-staticmethod-parameter, boolean-annotated-positional-parameter, builtin-parameter-shadowing]
 #=SIN= `cast` in `Make.keyword`: Python forbids a required `value` after the optional first parameter, and both overloads require `value`.
 """Automatically generated file, so changes may be overwritten."""
 

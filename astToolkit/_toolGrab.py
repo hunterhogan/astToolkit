@@ -1,4 +1,3 @@
-#ruff: file-ignore[getattr-with-constant, setattr-with-constant]
 """Automatically generated file, so changes may be overwritten."""
 
 from __future__ import annotations
@@ -88,7 +87,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTannotation) -> hasDOTannotation:
-			setattr(node, 'annotation', action(getattr(node, 'annotation')))
+			node.annotation = action(node.annotation)
 			return node
 
 		return workhorse
@@ -116,7 +115,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTarg) -> hasDOTarg:
-			setattr(node, 'arg', action(getattr(node, 'arg')))
+			node.arg = action(node.arg)
 			return node
 
 		return workhorse
@@ -149,7 +148,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTargs) -> hasDOTargs:
-			setattr(node, 'args', action(getattr(node, 'args')))
+			node.args = action(node.args)
 			return node
 
 		return workhorse
@@ -176,7 +175,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTargtypes) -> hasDOTargtypes:
-			setattr(node, 'argtypes', action(getattr(node, 'argtypes')))
+			node.argtypes = action(node.argtypes)
 			return node
 
 		return workhorse
@@ -202,7 +201,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTasname) -> hasDOTasname:
-			setattr(node, 'asname', action(getattr(node, 'asname')))
+			node.asname = action(node.asname)
 			return node
 
 		return workhorse
@@ -228,7 +227,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTattr) -> hasDOTattr:
-			setattr(node, 'attr', action(getattr(node, 'attr')))
+			node.attr = action(node.attr)
 			return node
 
 		return workhorse
@@ -255,7 +254,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTbases) -> hasDOTbases:
-			setattr(node, 'bases', action(getattr(node, 'bases')))
+			node.bases = action(node.bases)
 			return node
 
 		return workhorse
@@ -287,7 +286,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTbody) -> hasDOTbody:
-			setattr(node, 'body', action(getattr(node, 'body')))
+			node.body = action(node.body)
 			return node
 
 		return workhorse
@@ -314,7 +313,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTbound) -> hasDOTbound:
-			setattr(node, 'bound', action(getattr(node, 'bound')))
+			node.bound = action(node.bound)
 			return node
 
 		return workhorse
@@ -340,7 +339,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTcases) -> hasDOTcases:
-			setattr(node, 'cases', action(getattr(node, 'cases')))
+			node.cases = action(node.cases)
 			return node
 
 		return workhorse
@@ -367,7 +366,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTcause) -> hasDOTcause:
-			setattr(node, 'cause', action(getattr(node, 'cause')))
+			node.cause = action(node.cause)
 			return node
 
 		return workhorse
@@ -394,7 +393,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTcls) -> hasDOTcls:
-			setattr(node, 'cls', action(getattr(node, 'cls')))
+			node.cls = action(node.cls)
 			return node
 
 		return workhorse
@@ -421,7 +420,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTcomparators) -> hasDOTcomparators:
-			setattr(node, 'comparators', action(getattr(node, 'comparators')))
+			node.comparators = action(node.comparators)
 			return node
 
 		return workhorse
@@ -449,7 +448,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTcontext_expr) -> hasDOTcontext_expr:
-			setattr(node, 'context_expr', action(getattr(node, 'context_expr')))
+			node.context_expr = action(node.context_expr)
 			return node
 
 		return workhorse
@@ -475,7 +474,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTconversion) -> hasDOTconversion:
-			setattr(node, 'conversion', action(getattr(node, 'conversion')))
+			node.conversion = action(node.conversion)
 			return node
 
 		return workhorse
@@ -502,7 +501,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTctx) -> hasDOTctx:
-			setattr(node, 'ctx', action(getattr(node, 'ctx')))
+			node.ctx = action(node.ctx)
 			return node
 
 		return workhorse
@@ -530,7 +529,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTdecorator_list) -> hasDOTdecorator_list:
-			setattr(node, 'decorator_list', action(getattr(node, 'decorator_list')))
+			node.decorator_list = action(node.decorator_list)
 			return node
 
 		return workhorse
@@ -558,7 +557,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTdefault_value) -> hasDOTdefault_value:
-			setattr(node, 'default_value', action(getattr(node, 'default_value')))
+			node.default_value = action(node.default_value)
 			return node
 
 		return workhorse
@@ -585,7 +584,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTdefaults) -> hasDOTdefaults:
-			setattr(node, 'defaults', action(getattr(node, 'defaults')))
+			node.defaults = action(node.defaults)
 			return node
 
 		return workhorse
@@ -612,7 +611,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTelt) -> hasDOTelt:
-			setattr(node, 'elt', action(getattr(node, 'elt')))
+			node.elt = action(node.elt)
 			return node
 
 		return workhorse
@@ -639,7 +638,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTelts) -> hasDOTelts:
-			setattr(node, 'elts', action(getattr(node, 'elts')))
+			node.elts = action(node.elts)
 			return node
 
 		return workhorse
@@ -666,7 +665,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTexc) -> hasDOTexc:
-			setattr(node, 'exc', action(getattr(node, 'exc')))
+			node.exc = action(node.exc)
 			return node
 
 		return workhorse
@@ -693,7 +692,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTfinalbody) -> hasDOTfinalbody:
-			setattr(node, 'finalbody', action(getattr(node, 'finalbody')))
+			node.finalbody = action(node.finalbody)
 			return node
 
 		return workhorse
@@ -720,7 +719,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTformat_spec) -> hasDOTformat_spec:
-			setattr(node, 'format_spec', action(getattr(node, 'format_spec')))
+			node.format_spec = action(node.format_spec)
 			return node
 
 		return workhorse
@@ -746,7 +745,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTfunc) -> hasDOTfunc:
-			setattr(node, 'func', action(getattr(node, 'func')))
+			node.func = action(node.func)
 			return node
 
 		return workhorse
@@ -775,7 +774,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTgenerators) -> hasDOTgenerators:
-			setattr(node, 'generators', action(getattr(node, 'generators')))
+			node.generators = action(node.generators)
 			return node
 
 		return workhorse
@@ -802,7 +801,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTguard) -> hasDOTguard:
-			setattr(node, 'guard', action(getattr(node, 'guard')))
+			node.guard = action(node.guard)
 			return node
 
 		return workhorse
@@ -830,7 +829,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOThandlers) -> hasDOThandlers:
-			setattr(node, 'handlers', action(getattr(node, 'handlers')))
+			node.handlers = action(node.handlers)
 			return node
 
 		return workhorse
@@ -856,7 +855,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTid) -> hasDOTid:
-			setattr(node, 'id', action(getattr(node, 'id')))
+			node.id = action(node.id)
 			return node
 
 		return workhorse
@@ -883,7 +882,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTifs) -> hasDOTifs:
-			setattr(node, 'ifs', action(getattr(node, 'ifs')))
+			node.ifs = action(node.ifs)
 			return node
 
 		return workhorse
@@ -909,7 +908,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTis_async) -> hasDOTis_async:
-			setattr(node, 'is_async', action(getattr(node, 'is_async')))
+			node.is_async = action(node.is_async)
 			return node
 
 		return workhorse
@@ -937,7 +936,7 @@ class Grab:
 			"""
 
 			def workhorse(node: hasDOTis_lazy) -> hasDOTis_lazy:
-				setattr(node, 'is_lazy', action(getattr(node, 'is_lazy')))
+				node.is_lazy = action(node.is_lazy)
 				return node
 
 			return workhorse
@@ -963,7 +962,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTitems) -> hasDOTitems:
-			setattr(node, 'items', action(getattr(node, 'items')))
+			node.items = action(node.items)
 			return node
 
 		return workhorse
@@ -990,7 +989,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTiter) -> hasDOTiter:
-			setattr(node, 'iter', action(getattr(node, 'iter')))
+			node.iter = action(node.iter)
 			return node
 
 		return workhorse
@@ -1017,7 +1016,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTkey) -> hasDOTkey:
-			setattr(node, 'key', action(getattr(node, 'key')))
+			node.key = action(node.key)
 			return node
 
 		return workhorse
@@ -1049,7 +1048,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTkeys) -> hasDOTkeys:
-			setattr(node, 'keys', action(getattr(node, 'keys')))
+			node.keys = action(node.keys)
 			return node
 
 		return workhorse
@@ -1075,7 +1074,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTkeywords) -> hasDOTkeywords:
-			setattr(node, 'keywords', action(getattr(node, 'keywords')))
+			node.keywords = action(node.keywords)
 			return node
 
 		return workhorse
@@ -1101,7 +1100,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTkind) -> hasDOTkind:
-			setattr(node, 'kind', action(getattr(node, 'kind')))
+			node.kind = action(node.kind)
 			return node
 
 		return workhorse
@@ -1128,7 +1127,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTkw_defaults) -> hasDOTkw_defaults:
-			setattr(node, 'kw_defaults', action(getattr(node, 'kw_defaults')))
+			node.kw_defaults = action(node.kw_defaults)
 			return node
 
 		return workhorse
@@ -1154,7 +1153,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTkwarg) -> hasDOTkwarg:
-			setattr(node, 'kwarg', action(getattr(node, 'kwarg')))
+			node.kwarg = action(node.kwarg)
 			return node
 
 		return workhorse
@@ -1180,7 +1179,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTkwd_attrs) -> hasDOTkwd_attrs:
-			setattr(node, 'kwd_attrs', action(getattr(node, 'kwd_attrs')))
+			node.kwd_attrs = action(node.kwd_attrs)
 			return node
 
 		return workhorse
@@ -1208,7 +1207,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTkwd_patterns) -> hasDOTkwd_patterns:
-			setattr(node, 'kwd_patterns', action(getattr(node, 'kwd_patterns')))
+			node.kwd_patterns = action(node.kwd_patterns)
 			return node
 
 		return workhorse
@@ -1234,7 +1233,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTkwonlyargs) -> hasDOTkwonlyargs:
-			setattr(node, 'kwonlyargs', action(getattr(node, 'kwonlyargs')))
+			node.kwonlyargs = action(node.kwonlyargs)
 			return node
 
 		return workhorse
@@ -1261,7 +1260,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTleft) -> hasDOTleft:
-			setattr(node, 'left', action(getattr(node, 'left')))
+			node.left = action(node.left)
 			return node
 
 		return workhorse
@@ -1287,7 +1286,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTlevel) -> hasDOTlevel:
-			setattr(node, 'level', action(getattr(node, 'level')))
+			node.level = action(node.level)
 			return node
 
 		return workhorse
@@ -1313,7 +1312,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTlineno) -> hasDOTlineno:
-			setattr(node, 'lineno', action(getattr(node, 'lineno')))
+			node.lineno = action(node.lineno)
 			return node
 
 		return workhorse
@@ -1340,7 +1339,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTlower) -> hasDOTlower:
-			setattr(node, 'lower', action(getattr(node, 'lower')))
+			node.lower = action(node.lower)
 			return node
 
 		return workhorse
@@ -1366,7 +1365,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTmodule) -> hasDOTmodule:
-			setattr(node, 'module', action(getattr(node, 'module')))
+			node.module = action(node.module)
 			return node
 
 		return workhorse
@@ -1393,7 +1392,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTmsg) -> hasDOTmsg:
-			setattr(node, 'msg', action(getattr(node, 'msg')))
+			node.msg = action(node.msg)
 			return node
 
 		return workhorse
@@ -1426,7 +1425,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTname) -> hasDOTname:
-			setattr(node, 'name', action(getattr(node, 'name')))
+			node.name = action(node.name)
 			return node
 
 		return workhorse
@@ -1456,7 +1455,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTnames) -> hasDOTnames:
-			setattr(node, 'names', action(getattr(node, 'names')))
+			node.names = action(node.names)
 			return node
 
 		return workhorse
@@ -1489,7 +1488,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTop) -> hasDOTop:
-			setattr(node, 'op', action(getattr(node, 'op')))
+			node.op = action(node.op)
 			return node
 
 		return workhorse
@@ -1516,7 +1515,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOToperand) -> hasDOToperand:
-			setattr(node, 'operand', action(getattr(node, 'operand')))
+			node.operand = action(node.operand)
 			return node
 
 		return workhorse
@@ -1543,7 +1542,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTops) -> hasDOTops:
-			setattr(node, 'ops', action(getattr(node, 'ops')))
+			node.ops = action(node.ops)
 			return node
 
 		return workhorse
@@ -1571,7 +1570,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOToptional_vars) -> hasDOToptional_vars:
-			setattr(node, 'optional_vars', action(getattr(node, 'optional_vars')))
+			node.optional_vars = action(node.optional_vars)
 			return node
 
 		return workhorse
@@ -1600,7 +1599,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTorelse) -> hasDOTorelse:
-			setattr(node, 'orelse', action(getattr(node, 'orelse')))
+			node.orelse = action(node.orelse)
 			return node
 
 		return workhorse
@@ -1630,7 +1629,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTpattern) -> hasDOTpattern:
-			setattr(node, 'pattern', action(getattr(node, 'pattern')))
+			node.pattern = action(node.pattern)
 			return node
 
 		return workhorse
@@ -1657,7 +1656,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTpatterns) -> hasDOTpatterns:
-			setattr(node, 'patterns', action(getattr(node, 'patterns')))
+			node.patterns = action(node.patterns)
 			return node
 
 		return workhorse
@@ -1683,7 +1682,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTposonlyargs) -> hasDOTposonlyargs:
-			setattr(node, 'posonlyargs', action(getattr(node, 'posonlyargs')))
+			node.posonlyargs = action(node.posonlyargs)
 			return node
 
 		return workhorse
@@ -1709,7 +1708,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTrest) -> hasDOTrest:
-			setattr(node, 'rest', action(getattr(node, 'rest')))
+			node.rest = action(node.rest)
 			return node
 
 		return workhorse
@@ -1739,7 +1738,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTreturns) -> hasDOTreturns:
-			setattr(node, 'returns', action(getattr(node, 'returns')))
+			node.returns = action(node.returns)
 			return node
 
 		return workhorse
@@ -1765,7 +1764,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTright) -> hasDOTright:
-			setattr(node, 'right', action(getattr(node, 'right')))
+			node.right = action(node.right)
 			return node
 
 		return workhorse
@@ -1791,7 +1790,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTsimple) -> hasDOTsimple:
-			setattr(node, 'simple', action(getattr(node, 'simple')))
+			node.simple = action(node.simple)
 			return node
 
 		return workhorse
@@ -1818,7 +1817,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTslice) -> hasDOTslice:
-			setattr(node, 'slice', action(getattr(node, 'slice')))
+			node.slice = action(node.slice)
 			return node
 
 		return workhorse
@@ -1845,7 +1844,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTstep) -> hasDOTstep:
-			setattr(node, 'step', action(getattr(node, 'step')))
+			node.step = action(node.step)
 			return node
 
 		return workhorse
@@ -1871,7 +1870,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTstr) -> hasDOTstr:
-			setattr(node, 'str', action(getattr(node, 'str')))
+			node.str = action(node.str)
 			return node
 
 		return workhorse
@@ -1897,7 +1896,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTsubject) -> hasDOTsubject:
-			setattr(node, 'subject', action(getattr(node, 'subject')))
+			node.subject = action(node.subject)
 			return node
 
 		return workhorse
@@ -1923,7 +1922,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTtag) -> hasDOTtag:
-			setattr(node, 'tag', action(getattr(node, 'tag')))
+			node.tag = action(node.tag)
 			return node
 
 		return workhorse
@@ -1959,7 +1958,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTtarget) -> hasDOTtarget:
-			setattr(node, 'target', action(getattr(node, 'target')))
+			node.target = action(node.target)
 			return node
 
 		return workhorse
@@ -1986,7 +1985,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTtargets) -> hasDOTtargets:
-			setattr(node, 'targets', action(getattr(node, 'targets')))
+			node.targets = action(node.targets)
 			return node
 
 		return workhorse
@@ -2013,7 +2012,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTtest) -> hasDOTtest:
-			setattr(node, 'test', action(getattr(node, 'test')))
+			node.test = action(node.test)
 			return node
 
 		return workhorse
@@ -2040,7 +2039,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTtype) -> hasDOTtype:
-			setattr(node, 'type', action(getattr(node, 'type')))
+			node.type = action(node.type)
 			return node
 
 		return workhorse
@@ -2068,7 +2067,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTtype_comment) -> hasDOTtype_comment:
-			setattr(node, 'type_comment', action(getattr(node, 'type_comment')))
+			node.type_comment = action(node.type_comment)
 			return node
 
 		return workhorse
@@ -2097,7 +2096,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTtype_ignores) -> hasDOTtype_ignores:
-			setattr(node, 'type_ignores', action(getattr(node, 'type_ignores')))
+			node.type_ignores = action(node.type_ignores)
 			return node
 
 		return workhorse
@@ -2124,7 +2123,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTtype_params) -> hasDOTtype_params:
-			setattr(node, 'type_params', action(getattr(node, 'type_params')))
+			node.type_params = action(node.type_params)
 			return node
 
 		return workhorse
@@ -2151,7 +2150,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTupper) -> hasDOTupper:
-			setattr(node, 'upper', action(getattr(node, 'upper')))
+			node.upper = action(node.upper)
 			return node
 
 		return workhorse
@@ -2192,7 +2191,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTvalue) -> hasDOTvalue:
-			setattr(node, 'value', action(getattr(node, 'value')))
+			node.value = action(node.value)
 			return node
 
 		return workhorse
@@ -2219,7 +2218,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTvalues) -> hasDOTvalues:
-			setattr(node, 'values', action(getattr(node, 'values')))
+			node.values = action(node.values)
 			return node
 
 		return workhorse
@@ -2245,7 +2244,7 @@ class Grab:
 		"""
 
 		def workhorse(node: hasDOTvararg) -> hasDOTvararg:
-			setattr(node, 'vararg', action(getattr(node, 'vararg')))
+			node.vararg = action(node.vararg)
 			return node
 
 		return workhorse
