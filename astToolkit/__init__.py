@@ -23,11 +23,6 @@ Core Architecture Layers
 - `IfThis`: Predicate functions for node identification and pattern matching
 - `Then`: Action functions for matched nodes including collection, transformation, and extraction
 
-**Container Classes (High-Level Layer)**
-- `IngredientsFunction`: Function representation with dependencies and metadata
-- `IngredientsModule`: Complete module builder combining functions, imports, and constructs
-- `LedgerOfImports`: Import dependency tracking and management
-
 Type System
 -----------
 The package includes 120+ specialized type aliases (`hasDOT*` types) that map AST node attributes to
@@ -43,22 +38,24 @@ visitor classes.
 - **Actions**: `Then.*`, `Make.*`, `Grab.*` methods for node operations
 - **Application**: `NodeTourist(antecedent, action)` or `NodeChanger(antecedent, action)`
 
+Modules
+-------
+`changeDef`
+    Find and index class and function definitions. Transform function definitions.
+`filesystem`
+    Parse Python source from file paths or import names. Write formatted modules.
+`ohWow`
+    Parse expression text, replace nodes by matching their source text, and collect binary operands.
+
 Examples
 --------
-Extract parameter names from function definitions:
+Extract the name of the last parameter of a function definition:
 
-    function_def = tree.body[0]
-    param_name = NodeTourist(
-        Be.arg,
-        Then.extractIt(DOT.arg)
-    ).captureLastMatch(function_def)
+    identifierParameter = NodeTourist(Be.arg, DOT.arg).captureLastMatch(astFunctionDef)
 
 Transform multiplication to addition:
 
-    NodeChanger(
-        Be.Mult,
-        Then.replaceWith(ast.Add())
-    ).visit(tree)
+    NodeChanger(Be.Mult, Then.replaceWith(Make.Add())).visit(astModule)
 
 """
 

@@ -15,6 +15,7 @@
 				"path": "${workspaceFolder}/.vscode/code-spell-dictionary-workspace.txt"
 			},
 		},
+		"python.analysis.diagnosticsSource": "Pylance + Pyrefly",
 	},
 	"extensions": {
 		"recommendations": [

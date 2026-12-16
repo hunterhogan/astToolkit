@@ -1,4 +1,4 @@
-"""Expected values and exceptions are hand-derived from the `transformationTools` docstrings."""
+"""Expected values and exceptions are hand-derived from the `astToolkit.ohWow` docstrings."""
 from __future__ import annotations
 
 from astToolkit import Make

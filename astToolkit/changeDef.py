@@ -91,8 +91,6 @@ def extractFunctionDef(astAST: ast.AST, identifier: str) -> ast.FunctionDef | No
 	--------
 	`makeDictionaryFunctionDef`
 		Index synchronous function definitions by name.
-	`astToolkit.containers.astModuleToIngredientsFunction`
-		Package an extracted function with its imports.
 	"""
 	return NodeTourist(IfThis.isFunctionDefIdentifier(identifier), Then.extractIt).captureLastMatch(astAST)
 
@@ -376,11 +374,6 @@ def removeUnusedParameters(FunctionDef: ast.FunctionDef) -> ast.FunctionDef:
 	FunctionDef : ast.FunctionDef
 		The supplied `ast.FunctionDef` (Function ***Def***inition), with unused named parameters
 		removed, existing returns replaced, and its return annotation rewritten.
-
-	See Also
-	--------
-	`astToolkit.containers.IngredientsFunction`
-		Manage a function definition and its imports, including parameter removal.
 
 	Parameter Use
 	-------------
