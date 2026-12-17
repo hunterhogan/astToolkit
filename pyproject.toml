@@ -6,6 +6,7 @@ description = "A powerfully composable, type-safe toolkit for Python abstract sy
 readme = "README.md"
 requires-python = ">=3.14"
 license = "CC-BY-NC-4.0"
+license-files = ["LICEN[CS]E*"]
 authors = [{ name = "Hunter Hogan", email = "HunterHogan@pm.me" }]
 keywords = [
   "abstract syntax tree",
@@ -46,7 +47,6 @@ classifiers = [
   "Typing :: Typed",
 ]
 dependencies = ["Z0Z_tools>=4.1.2", "hunterMakesPy>=0.12.1", "typing_extensions>=4.14.0"]
-license-files = ["LICEN[CS]E*"]
 
 [project.urls]
 Donate = "https://www.patreon.com/integrated"
@@ -251,10 +251,10 @@ inline-quotes = "single"
 
 # === DO_NOT_EDIT: path-sync hunterhogan ===
 [tool.ruff.lint.per-file-ignores]
-"**/*_test.py" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
-"**/conftest*.py" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
-"**/test_*.py" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
-"**/tests/**" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
+"**/*_test.py" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "import-private-name", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
+"**/conftest*.py" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "import-private-name", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
+"**/test_*.py" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "import-private-name", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
+"**/tests/**" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "import-private-name", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
 # === OK_EDIT: path-sync hunterhogan ===
 
 "_tool_dump.py" = ["ALL"]
