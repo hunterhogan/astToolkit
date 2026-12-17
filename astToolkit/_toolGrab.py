@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 		hasDOTlevel, hasDOTlineno, hasDOTlower, hasDOTmodule, hasDOTmsg, hasDOTname, hasDOTnames, hasDOTop, hasDOToperand, hasDOTops,
 		hasDOToptional_vars, hasDOTorelse, hasDOTpattern, hasDOTpatterns, hasDOTposonlyargs, hasDOTrest, hasDOTreturns, hasDOTright, hasDOTsimple,
 		hasDOTslice, hasDOTstep, hasDOTstr, hasDOTsubject, hasDOTtag, hasDOTtarget, hasDOTtargets, hasDOTtest, hasDOTtype, hasDOTtype_comment,
-		hasDOTtype_ignores, hasDOTtype_params, hasDOTupper, hasDOTvalue, hasDOTvalues, hasDOTvararg, 一符, 个, 二符, 俪, 口, 工, 工位, 布尔符, 形, 比符)
+		hasDOTtype_ignores, hasDOTtype_params, hasDOTupper, hasDOTvalue, hasDOTvalues, hasDOTvararg, 个)
 	from collections.abc import Callable, Sequence
 	from typing import Any
 	import ast
@@ -62,17 +62,15 @@ class Grab:
 
 	@staticmethod
 	def annotationAttribute(
-		action: Callable[[工], 工] | Callable[[工 | None], 工 | None],
+		action: Callable[[ast.expr], ast.expr] | Callable[[ast.expr | None], ast.expr | None],
 	) -> Callable[[hasDOTannotation], hasDOTannotation]:
 		"""Apply `action` to the `annotation` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.AnnAssign`. The `action` annotation uses `工` for this
-		type.
+		The field has type `ast.expr` on `ast.AnnAssign`.
 
-		The field has type `ast.expr | None` on `ast.arg`. The `action` annotation uses `工 | None` for
-		this type.
+		The field has type `ast.expr | None` on `ast.arg`.
 
 		Parameters
 		----------
@@ -122,7 +120,9 @@ class Grab:
 
 	@staticmethod
 	def argsAttribute(
-		action: Callable[[ast.arguments], ast.arguments] | Callable[[list[ast.arg]], list[ast.arg]] | Callable[[list[工]], list[工]],
+		action: Callable[[ast.arguments], ast.arguments]
+		| Callable[[list[ast.arg]], list[ast.arg]]
+		| Callable[[list[ast.expr]], list[ast.expr]],
 	) -> Callable[[hasDOTargs], hasDOTargs]:
 		"""Apply `action` to the `args` field of an AST node.
 
@@ -132,8 +132,7 @@ class Grab:
 
 		The field has type `list[ast.arg]` on `ast.arguments`.
 
-		The field has type `list[ast.expr]` on `ast.Call`. The `action` annotation uses `list[工]` for
-		this type.
+		The field has type `list[ast.expr]` on `ast.Call`.
 
 		Parameters
 		----------
@@ -154,13 +153,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def argtypesAttribute(action: Callable[[list[工]], list[工]]) -> Callable[[hasDOTargtypes], hasDOTargtypes]:
+	def argtypesAttribute(action: Callable[[list[ast.expr]], list[ast.expr]]) -> Callable[[hasDOTargtypes], hasDOTargtypes]:
 		"""Apply `action` to the `argtypes` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `list[ast.expr]` on `ast.FunctionType`. The `action` annotation uses
-		`list[工]` for this type.
+		The field has type `list[ast.expr]` on `ast.FunctionType`.
 
 		Parameters
 		----------
@@ -233,13 +231,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def basesAttribute(action: Callable[[list[工]], list[工]]) -> Callable[[hasDOTbases], hasDOTbases]:
+	def basesAttribute(action: Callable[[list[ast.expr]], list[ast.expr]]) -> Callable[[hasDOTbases], hasDOTbases]:
 		"""Apply `action` to the `bases` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `list[ast.expr]` on `ast.ClassDef`. The `action` annotation uses `list[工]`
-		for this type.
+		The field has type `list[ast.expr]` on `ast.ClassDef`.
 
 		Parameters
 		----------
@@ -260,18 +257,19 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def bodyAttribute(action: Callable[[list[口]], list[口]] | Callable[[工], 工]) -> Callable[[hasDOTbody], hasDOTbody]:
+	def bodyAttribute(
+		action: Callable[[ast.expr], ast.expr] | Callable[[list[ast.stmt]], list[ast.stmt]],
+	) -> Callable[[hasDOTbody], hasDOTbody]:
 		"""Apply `action` to the `body` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.Expression`, `ast.IfExp`, `ast.Lambda`. The `action`
-		annotation uses `工` for this type.
+		The field has type `ast.expr` on `ast.Expression`, `ast.IfExp`, `ast.Lambda`.
 
 		The field has type `list[ast.stmt]` on `ast.AsyncFor`, `ast.AsyncFunctionDef`,
 		`ast.AsyncWith`, `ast.ClassDef`, `ast.ExceptHandler`, `ast.For`, `ast.FunctionDef`, `ast.If`,
 		`ast.Interactive`, `ast.Module`, `ast.Try`, `ast.TryStar`, `ast.While`, `ast.With`,
-		`ast.match_case`. The `action` annotation uses `list[口]` for this type.
+		`ast.match_case`.
 
 		Parameters
 		----------
@@ -292,13 +290,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def boundAttribute(action: Callable[[工 | None], 工 | None]) -> Callable[[hasDOTbound], hasDOTbound]:
+	def boundAttribute(action: Callable[[ast.expr | None], ast.expr | None]) -> Callable[[hasDOTbound], hasDOTbound]:
 		"""Apply `action` to the `bound` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr | None` on `ast.TypeVar`. The `action` annotation uses `工 | None`
-		for this type.
+		The field has type `ast.expr | None` on `ast.TypeVar`.
 
 		Parameters
 		----------
@@ -345,13 +342,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def causeAttribute(action: Callable[[工 | None], 工 | None]) -> Callable[[hasDOTcause], hasDOTcause]:
+	def causeAttribute(action: Callable[[ast.expr | None], ast.expr | None]) -> Callable[[hasDOTcause], hasDOTcause]:
 		"""Apply `action` to the `cause` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr | None` on `ast.Raise`. The `action` annotation uses `工 | None`
-		for this type.
+		The field has type `ast.expr | None` on `ast.Raise`.
 
 		Parameters
 		----------
@@ -372,13 +368,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def clsAttribute(action: Callable[[工], 工]) -> Callable[[hasDOTcls], hasDOTcls]:
+	def clsAttribute(action: Callable[[ast.expr], ast.expr]) -> Callable[[hasDOTcls], hasDOTcls]:
 		"""Apply `action` to the `cls` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.MatchClass`. The `action` annotation uses `工` for this
-		type.
+		The field has type `ast.expr` on `ast.MatchClass`.
 
 		Parameters
 		----------
@@ -399,13 +394,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def comparatorsAttribute(action: Callable[[list[工]], list[工]]) -> Callable[[hasDOTcomparators], hasDOTcomparators]:
+	def comparatorsAttribute(action: Callable[[list[ast.expr]], list[ast.expr]]) -> Callable[[hasDOTcomparators], hasDOTcomparators]:
 		"""Apply `action` to the `comparators` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `list[ast.expr]` on `ast.Compare`. The `action` annotation uses `list[工]`
-		for this type.
+		The field has type `list[ast.expr]` on `ast.Compare`.
 
 		Parameters
 		----------
@@ -426,13 +420,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def context_exprAttribute(action: Callable[[工], 工]) -> Callable[[hasDOTcontext_expr], hasDOTcontext_expr]:
+	def context_exprAttribute(action: Callable[[ast.expr], ast.expr]) -> Callable[[hasDOTcontext_expr], hasDOTcontext_expr]:
 		"""Apply `action` to the `context_expr` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.withitem`. The `action` annotation uses `工` for this
-		type.
+		The field has type `ast.expr` on `ast.withitem`.
 
 		Parameters
 		----------
@@ -480,13 +473,13 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def ctxAttribute(action: Callable[[工位], 工位]) -> Callable[[hasDOTctx], hasDOTctx]:
+	def ctxAttribute(action: Callable[[ast.expr_context], ast.expr_context]) -> Callable[[hasDOTctx], hasDOTctx]:
 		"""Apply `action` to the `ctx` field of an AST node.
 
 		(AI generated docstring)
 
 		The field has type `ast.expr_context` on `ast.Attribute`, `ast.List`, `ast.Name`,
-		`ast.Starred`, `ast.Subscript`, `ast.Tuple`. The `action` annotation uses `工位` for this type.
+		`ast.Starred`, `ast.Subscript`, `ast.Tuple`.
 
 		Parameters
 		----------
@@ -507,13 +500,15 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def decorator_listAttribute(action: Callable[[list[工]], list[工]]) -> Callable[[hasDOTdecorator_list], hasDOTdecorator_list]:
+	def decorator_listAttribute(
+		action: Callable[[list[ast.expr]], list[ast.expr]],
+	) -> Callable[[hasDOTdecorator_list], hasDOTdecorator_list]:
 		"""Apply `action` to the `decorator_list` field of an AST node.
 
 		(AI generated docstring)
 
 		The field has type `list[ast.expr]` on `ast.AsyncFunctionDef`, `ast.ClassDef`,
-		`ast.FunctionDef`. The `action` annotation uses `list[工]` for this type.
+		`ast.FunctionDef`.
 
 		Parameters
 		----------
@@ -535,13 +530,14 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def default_valueAttribute(action: Callable[[工 | None], 工 | None]) -> Callable[[hasDOTdefault_value], hasDOTdefault_value]:
+	def default_valueAttribute(
+		action: Callable[[ast.expr | None], ast.expr | None],
+	) -> Callable[[hasDOTdefault_value], hasDOTdefault_value]:
 		"""Apply `action` to the `default_value` field of an AST node.
 
 		(AI generated docstring)
 
 		The field has type `ast.expr | None` on `ast.ParamSpec`, `ast.TypeVar`, `ast.TypeVarTuple`.
-		The `action` annotation uses `工 | None` for this type.
 
 		Parameters
 		----------
@@ -563,13 +559,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def defaultsAttribute(action: Callable[[list[工]], list[工]]) -> Callable[[hasDOTdefaults], hasDOTdefaults]:
+	def defaultsAttribute(action: Callable[[list[ast.expr]], list[ast.expr]]) -> Callable[[hasDOTdefaults], hasDOTdefaults]:
 		"""Apply `action` to the `defaults` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `list[ast.expr]` on `ast.arguments`. The `action` annotation uses `list[工]`
-		for this type.
+		The field has type `list[ast.expr]` on `ast.arguments`.
 
 		Parameters
 		----------
@@ -590,13 +585,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def eltAttribute(action: Callable[[工], 工]) -> Callable[[hasDOTelt], hasDOTelt]:
+	def eltAttribute(action: Callable[[ast.expr], ast.expr]) -> Callable[[hasDOTelt], hasDOTelt]:
 		"""Apply `action` to the `elt` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.GeneratorExp`, `ast.ListComp`, `ast.SetComp`. The
-		`action` annotation uses `工` for this type.
+		The field has type `ast.expr` on `ast.GeneratorExp`, `ast.ListComp`, `ast.SetComp`.
 
 		Parameters
 		----------
@@ -617,13 +611,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def eltsAttribute(action: Callable[[list[工]], list[工]]) -> Callable[[hasDOTelts], hasDOTelts]:
+	def eltsAttribute(action: Callable[[list[ast.expr]], list[ast.expr]]) -> Callable[[hasDOTelts], hasDOTelts]:
 		"""Apply `action` to the `elts` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `list[ast.expr]` on `ast.List`, `ast.Set`, `ast.Tuple`. The `action`
-		annotation uses `list[工]` for this type.
+		The field has type `list[ast.expr]` on `ast.List`, `ast.Set`, `ast.Tuple`.
 
 		Parameters
 		----------
@@ -644,13 +637,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def excAttribute(action: Callable[[工 | None], 工 | None]) -> Callable[[hasDOTexc], hasDOTexc]:
+	def excAttribute(action: Callable[[ast.expr | None], ast.expr | None]) -> Callable[[hasDOTexc], hasDOTexc]:
 		"""Apply `action` to the `exc` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr | None` on `ast.Raise`. The `action` annotation uses `工 | None`
-		for this type.
+		The field has type `ast.expr | None` on `ast.Raise`.
 
 		Parameters
 		----------
@@ -671,13 +663,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def finalbodyAttribute(action: Callable[[list[口]], list[口]]) -> Callable[[hasDOTfinalbody], hasDOTfinalbody]:
+	def finalbodyAttribute(action: Callable[[list[ast.stmt]], list[ast.stmt]]) -> Callable[[hasDOTfinalbody], hasDOTfinalbody]:
 		"""Apply `action` to the `finalbody` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `list[ast.stmt]` on `ast.Try`, `ast.TryStar`. The `action` annotation uses
-		`list[口]` for this type.
+		The field has type `list[ast.stmt]` on `ast.Try`, `ast.TryStar`.
 
 		Parameters
 		----------
@@ -698,13 +689,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def format_specAttribute(action: Callable[[工 | None], 工 | None]) -> Callable[[hasDOTformat_spec], hasDOTformat_spec]:
+	def format_specAttribute(action: Callable[[ast.expr | None], ast.expr | None]) -> Callable[[hasDOTformat_spec], hasDOTformat_spec]:
 		"""Apply `action` to the `format_spec` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr | None` on `ast.FormattedValue`, `ast.Interpolation`. The
-		`action` annotation uses `工 | None` for this type.
+		The field has type `ast.expr | None` on `ast.FormattedValue`, `ast.Interpolation`.
 
 		Parameters
 		----------
@@ -725,12 +715,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def funcAttribute(action: Callable[[工], 工]) -> Callable[[hasDOTfunc], hasDOTfunc]:
+	def funcAttribute(action: Callable[[ast.expr], ast.expr]) -> Callable[[hasDOTfunc], hasDOTfunc]:
 		"""Apply `action` to the `func` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.Call`. The `action` annotation uses `工` for this type.
+		The field has type `ast.expr` on `ast.Call`.
 
 		Parameters
 		----------
@@ -780,13 +770,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def guardAttribute(action: Callable[[工 | None], 工 | None]) -> Callable[[hasDOTguard], hasDOTguard]:
+	def guardAttribute(action: Callable[[ast.expr | None], ast.expr | None]) -> Callable[[hasDOTguard], hasDOTguard]:
 		"""Apply `action` to the `guard` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr | None` on `ast.match_case`. The `action` annotation uses `工 |
-		None` for this type.
+		The field has type `ast.expr | None` on `ast.match_case`.
 
 		Parameters
 		----------
@@ -861,13 +850,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def ifsAttribute(action: Callable[[list[工]], list[工]]) -> Callable[[hasDOTifs], hasDOTifs]:
+	def ifsAttribute(action: Callable[[list[ast.expr]], list[ast.expr]]) -> Callable[[hasDOTifs], hasDOTifs]:
 		"""Apply `action` to the `ifs` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `list[ast.expr]` on `ast.comprehension`. The `action` annotation uses
-		`list[工]` for this type.
+		The field has type `list[ast.expr]` on `ast.comprehension`.
 
 		Parameters
 		----------
@@ -968,13 +956,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def iterAttribute(action: Callable[[工], 工]) -> Callable[[hasDOTiter], hasDOTiter]:
+	def iterAttribute(action: Callable[[ast.expr], ast.expr]) -> Callable[[hasDOTiter], hasDOTiter]:
 		"""Apply `action` to the `iter` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.AsyncFor`, `ast.For`, `ast.comprehension`. The `action`
-		annotation uses `工` for this type.
+		The field has type `ast.expr` on `ast.AsyncFor`, `ast.For`, `ast.comprehension`.
 
 		Parameters
 		----------
@@ -995,13 +982,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def keyAttribute(action: Callable[[工], 工]) -> Callable[[hasDOTkey], hasDOTkey]:
+	def keyAttribute(action: Callable[[ast.expr], ast.expr]) -> Callable[[hasDOTkey], hasDOTkey]:
 		"""Apply `action` to the `key` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.DictComp`. The `action` annotation uses `工` for this
-		type.
+		The field has type `ast.expr` on `ast.DictComp`.
 
 		Parameters
 		----------
@@ -1023,17 +1009,15 @@ class Grab:
 
 	@staticmethod
 	def keysAttribute(
-		action: Callable[[list[工 | None]], list[工 | None]] | Callable[[list[工]], list[工]],
+		action: Callable[[list[ast.expr | None]], list[ast.expr | None]] | Callable[[list[ast.expr]], list[ast.expr]],
 	) -> Callable[[hasDOTkeys], hasDOTkeys]:
 		"""Apply `action` to the `keys` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `list[ast.expr | None]` on `ast.Dict`. The `action` annotation uses `list[工
-		| None]` for this type.
+		The field has type `list[ast.expr | None]` on `ast.Dict`.
 
-		The field has type `list[ast.expr]` on `ast.MatchMapping`. The `action` annotation uses
-		`list[工]` for this type.
+		The field has type `list[ast.expr]` on `ast.MatchMapping`.
 
 		Parameters
 		----------
@@ -1106,13 +1090,14 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def kw_defaultsAttribute(action: Callable[[list[工 | None]], list[工 | None]]) -> Callable[[hasDOTkw_defaults], hasDOTkw_defaults]:
+	def kw_defaultsAttribute(
+		action: Callable[[list[ast.expr | None]], list[ast.expr | None]],
+	) -> Callable[[hasDOTkw_defaults], hasDOTkw_defaults]:
 		"""Apply `action` to the `kw_defaults` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `list[ast.expr | None]` on `ast.arguments`. The `action` annotation uses
-		`list[工 | None]` for this type.
+		The field has type `list[ast.expr | None]` on `ast.arguments`.
 
 		Parameters
 		----------
@@ -1185,13 +1170,14 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def kwd_patternsAttribute(action: Callable[[list[俪]], list[俪]]) -> Callable[[hasDOTkwd_patterns], hasDOTkwd_patterns]:
+	def kwd_patternsAttribute(
+		action: Callable[[list[ast.pattern]], list[ast.pattern]],
+	) -> Callable[[hasDOTkwd_patterns], hasDOTkwd_patterns]:
 		"""Apply `action` to the `kwd_patterns` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `list[ast.pattern]` on `ast.MatchClass`. The `action` annotation uses
-		`list[俪]` for this type.
+		The field has type `list[ast.pattern]` on `ast.MatchClass`.
 
 		Parameters
 		----------
@@ -1239,13 +1225,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def leftAttribute(action: Callable[[工], 工]) -> Callable[[hasDOTleft], hasDOTleft]:
+	def leftAttribute(action: Callable[[ast.expr], ast.expr]) -> Callable[[hasDOTleft], hasDOTleft]:
 		"""Apply `action` to the `left` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.BinOp`, `ast.Compare`. The `action` annotation uses `工`
-		for this type.
+		The field has type `ast.expr` on `ast.BinOp`, `ast.Compare`.
 
 		Parameters
 		----------
@@ -1318,13 +1303,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def lowerAttribute(action: Callable[[工 | None], 工 | None]) -> Callable[[hasDOTlower], hasDOTlower]:
+	def lowerAttribute(action: Callable[[ast.expr | None], ast.expr | None]) -> Callable[[hasDOTlower], hasDOTlower]:
 		"""Apply `action` to the `lower` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr | None` on `ast.Slice`. The `action` annotation uses `工 | None`
-		for this type.
+		The field has type `ast.expr | None` on `ast.Slice`.
 
 		Parameters
 		----------
@@ -1371,13 +1355,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def msgAttribute(action: Callable[[工 | None], 工 | None]) -> Callable[[hasDOTmsg], hasDOTmsg]:
+	def msgAttribute(action: Callable[[ast.expr | None], ast.expr | None]) -> Callable[[hasDOTmsg], hasDOTmsg]:
 		"""Apply `action` to the `msg` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr | None` on `ast.Assert`. The `action` annotation uses `工 | None`
-		for this type.
+		The field has type `ast.expr | None` on `ast.Assert`.
 
 		Parameters
 		----------
@@ -1461,19 +1444,18 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def opAttribute(action: Callable[[一符], 一符] | Callable[[二符], 二符] | Callable[[布尔符], 布尔符]) -> Callable[[hasDOTop], hasDOTop]:
+	def opAttribute(
+		action: Callable[[ast.boolop], ast.boolop] | Callable[[ast.operator], ast.operator] | Callable[[ast.unaryop], ast.unaryop],
+	) -> Callable[[hasDOTop], hasDOTop]:
 		"""Apply `action` to the `op` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.boolop` on `ast.BoolOp`. The `action` annotation uses `布尔符` for this
-		type.
+		The field has type `ast.boolop` on `ast.BoolOp`.
 
-		The field has type `ast.operator` on `ast.AugAssign`, `ast.BinOp`. The `action` annotation
-		uses `二符` for this type.
+		The field has type `ast.operator` on `ast.AugAssign`, `ast.BinOp`.
 
-		The field has type `ast.unaryop` on `ast.UnaryOp`. The `action` annotation uses `一符` for this
-		type.
+		The field has type `ast.unaryop` on `ast.UnaryOp`.
 
 		Parameters
 		----------
@@ -1494,13 +1476,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def operandAttribute(action: Callable[[工], 工]) -> Callable[[hasDOToperand], hasDOToperand]:
+	def operandAttribute(action: Callable[[ast.expr], ast.expr]) -> Callable[[hasDOToperand], hasDOToperand]:
 		"""Apply `action` to the `operand` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.UnaryOp`. The `action` annotation uses `工` for this
-		type.
+		The field has type `ast.expr` on `ast.UnaryOp`.
 
 		Parameters
 		----------
@@ -1521,13 +1502,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def opsAttribute(action: Callable[[list[比符]], list[比符]]) -> Callable[[hasDOTops], hasDOTops]:
+	def opsAttribute(action: Callable[[list[ast.cmpop]], list[ast.cmpop]]) -> Callable[[hasDOTops], hasDOTops]:
 		"""Apply `action` to the `ops` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `list[ast.cmpop]` on `ast.Compare`. The `action` annotation uses `list[比符]`
-		for this type.
+		The field has type `list[ast.cmpop]` on `ast.Compare`.
 
 		Parameters
 		----------
@@ -1548,13 +1528,14 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def optional_varsAttribute(action: Callable[[工 | None], 工 | None]) -> Callable[[hasDOToptional_vars], hasDOToptional_vars]:
+	def optional_varsAttribute(
+		action: Callable[[ast.expr | None], ast.expr | None],
+	) -> Callable[[hasDOToptional_vars], hasDOToptional_vars]:
 		"""Apply `action` to the `optional_vars` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr | None` on `ast.withitem`. The `action` annotation uses `工 |
-		None` for this type.
+		The field has type `ast.expr | None` on `ast.withitem`.
 
 		Parameters
 		----------
@@ -1576,15 +1557,17 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def orelseAttribute(action: Callable[[list[口]], list[口]] | Callable[[工], 工]) -> Callable[[hasDOTorelse], hasDOTorelse]:
+	def orelseAttribute(
+		action: Callable[[ast.expr], ast.expr] | Callable[[list[ast.stmt]], list[ast.stmt]],
+	) -> Callable[[hasDOTorelse], hasDOTorelse]:
 		"""Apply `action` to the `orelse` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.IfExp`. The `action` annotation uses `工` for this type.
+		The field has type `ast.expr` on `ast.IfExp`.
 
 		The field has type `list[ast.stmt]` on `ast.AsyncFor`, `ast.For`, `ast.If`, `ast.Try`,
-		`ast.TryStar`, `ast.While`. The `action` annotation uses `list[口]` for this type.
+		`ast.TryStar`, `ast.While`.
 
 		Parameters
 		----------
@@ -1605,16 +1588,16 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def patternAttribute(action: Callable[[俪], 俪] | Callable[[俪 | None], 俪 | None]) -> Callable[[hasDOTpattern], hasDOTpattern]:
+	def patternAttribute(
+		action: Callable[[ast.pattern], ast.pattern] | Callable[[ast.pattern | None], ast.pattern | None],
+	) -> Callable[[hasDOTpattern], hasDOTpattern]:
 		"""Apply `action` to the `pattern` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.pattern` on `ast.match_case`. The `action` annotation uses `俪` for
-		this type.
+		The field has type `ast.pattern` on `ast.match_case`.
 
-		The field has type `ast.pattern | None` on `ast.MatchAs`. The `action` annotation uses `俪 |
-		None` for this type.
+		The field has type `ast.pattern | None` on `ast.MatchAs`.
 
 		Parameters
 		----------
@@ -1635,13 +1618,13 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def patternsAttribute(action: Callable[[list[俪]], list[俪]]) -> Callable[[hasDOTpatterns], hasDOTpatterns]:
+	def patternsAttribute(action: Callable[[list[ast.pattern]], list[ast.pattern]]) -> Callable[[hasDOTpatterns], hasDOTpatterns]:
 		"""Apply `action` to the `patterns` field of an AST node.
 
 		(AI generated docstring)
 
 		The field has type `list[ast.pattern]` on `ast.MatchClass`, `ast.MatchMapping`, `ast.MatchOr`,
-		`ast.MatchSequence`. The `action` annotation uses `list[俪]` for this type.
+		`ast.MatchSequence`.
 
 		Parameters
 		----------
@@ -1714,16 +1697,16 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def returnsAttribute(action: Callable[[工], 工] | Callable[[工 | None], 工 | None]) -> Callable[[hasDOTreturns], hasDOTreturns]:
+	def returnsAttribute(
+		action: Callable[[ast.expr], ast.expr] | Callable[[ast.expr | None], ast.expr | None],
+	) -> Callable[[hasDOTreturns], hasDOTreturns]:
 		"""Apply `action` to the `returns` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.FunctionType`. The `action` annotation uses `工` for this
-		type.
+		The field has type `ast.expr` on `ast.FunctionType`.
 
-		The field has type `ast.expr | None` on `ast.AsyncFunctionDef`, `ast.FunctionDef`. The
-		`action` annotation uses `工 | None` for this type.
+		The field has type `ast.expr | None` on `ast.AsyncFunctionDef`, `ast.FunctionDef`.
 
 		Parameters
 		----------
@@ -1744,12 +1727,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def rightAttribute(action: Callable[[工], 工]) -> Callable[[hasDOTright], hasDOTright]:
+	def rightAttribute(action: Callable[[ast.expr], ast.expr]) -> Callable[[hasDOTright], hasDOTright]:
 		"""Apply `action` to the `right` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.BinOp`. The `action` annotation uses `工` for this type.
+		The field has type `ast.expr` on `ast.BinOp`.
 
 		Parameters
 		----------
@@ -1796,13 +1779,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def sliceAttribute(action: Callable[[工], 工]) -> Callable[[hasDOTslice], hasDOTslice]:
+	def sliceAttribute(action: Callable[[ast.expr], ast.expr]) -> Callable[[hasDOTslice], hasDOTslice]:
 		"""Apply `action` to the `slice` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.Subscript`. The `action` annotation uses `工` for this
-		type.
+		The field has type `ast.expr` on `ast.Subscript`.
 
 		Parameters
 		----------
@@ -1823,13 +1805,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def stepAttribute(action: Callable[[工 | None], 工 | None]) -> Callable[[hasDOTstep], hasDOTstep]:
+	def stepAttribute(action: Callable[[ast.expr | None], ast.expr | None]) -> Callable[[hasDOTstep], hasDOTstep]:
 		"""Apply `action` to the `step` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr | None` on `ast.Slice`. The `action` annotation uses `工 | None`
-		for this type.
+		The field has type `ast.expr | None` on `ast.Slice`.
 
 		Parameters
 		----------
@@ -1876,12 +1857,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def subjectAttribute(action: Callable[[工], 工]) -> Callable[[hasDOTsubject], hasDOTsubject]:
+	def subjectAttribute(action: Callable[[ast.expr], ast.expr]) -> Callable[[hasDOTsubject], hasDOTsubject]:
 		"""Apply `action` to the `subject` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.Match`. The `action` annotation uses `工` for this type.
+		The field has type `ast.expr` on `ast.Match`.
 
 		Parameters
 		----------
@@ -1929,9 +1910,9 @@ class Grab:
 
 	@staticmethod
 	def targetAttribute(
-		action: Callable[[ast.Name], ast.Name]
-		| Callable[[ast.Name | ast.Attribute | ast.Subscript], ast.Name | ast.Attribute | ast.Subscript]
-		| Callable[[工], 工],
+		action: Callable[[ast.expr], ast.expr]
+		| Callable[[ast.Name], ast.Name]
+		| Callable[[ast.Name | ast.Attribute | ast.Subscript], ast.Name | ast.Attribute | ast.Subscript],
 	) -> Callable[[hasDOTtarget], hasDOTtarget]:
 		"""Apply `action` to the `target` field of an AST node.
 
@@ -1942,8 +1923,7 @@ class Grab:
 		The field has type `ast.Name | ast.Attribute | ast.Subscript` on `ast.AnnAssign`,
 		`ast.AugAssign`.
 
-		The field has type `ast.expr` on `ast.AsyncFor`, `ast.For`, `ast.comprehension`. The `action`
-		annotation uses `工` for this type.
+		The field has type `ast.expr` on `ast.AsyncFor`, `ast.For`, `ast.comprehension`.
 
 		Parameters
 		----------
@@ -1964,13 +1944,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def targetsAttribute(action: Callable[[list[工]], list[工]]) -> Callable[[hasDOTtargets], hasDOTtargets]:
+	def targetsAttribute(action: Callable[[list[ast.expr]], list[ast.expr]]) -> Callable[[hasDOTtargets], hasDOTtargets]:
 		"""Apply `action` to the `targets` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `list[ast.expr]` on `ast.Assign`, `ast.Delete`. The `action` annotation
-		uses `list[工]` for this type.
+		The field has type `list[ast.expr]` on `ast.Assign`, `ast.Delete`.
 
 		Parameters
 		----------
@@ -1991,13 +1970,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def testAttribute(action: Callable[[工], 工]) -> Callable[[hasDOTtest], hasDOTtest]:
+	def testAttribute(action: Callable[[ast.expr], ast.expr]) -> Callable[[hasDOTtest], hasDOTtest]:
 		"""Apply `action` to the `test` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.Assert`, `ast.If`, `ast.IfExp`, `ast.While`. The
-		`action` annotation uses `工` for this type.
+		The field has type `ast.expr` on `ast.Assert`, `ast.If`, `ast.IfExp`, `ast.While`.
 
 		Parameters
 		----------
@@ -2018,13 +1996,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def typeAttribute(action: Callable[[工 | None], 工 | None]) -> Callable[[hasDOTtype], hasDOTtype]:
+	def typeAttribute(action: Callable[[ast.expr | None], ast.expr | None]) -> Callable[[hasDOTtype], hasDOTtype]:
 		"""Apply `action` to the `type` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr | None` on `ast.ExceptHandler`. The `action` annotation uses `工 |
-		None` for this type.
+		The field has type `ast.expr | None` on `ast.ExceptHandler`.
 
 		Parameters
 		----------
@@ -2102,13 +2079,15 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def type_paramsAttribute(action: Callable[[list[形]], list[形]]) -> Callable[[hasDOTtype_params], hasDOTtype_params]:
+	def type_paramsAttribute(
+		action: Callable[[list[ast.type_param]], list[ast.type_param]],
+	) -> Callable[[hasDOTtype_params], hasDOTtype_params]:
 		"""Apply `action` to the `type_params` field of an AST node.
 
 		(AI generated docstring)
 
 		The field has type `list[ast.type_param]` on `ast.AsyncFunctionDef`, `ast.ClassDef`,
-		`ast.FunctionDef`, `ast.TypeAlias`. The `action` annotation uses `list[形]` for this type.
+		`ast.FunctionDef`, `ast.TypeAlias`.
 
 		Parameters
 		----------
@@ -2129,13 +2108,12 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def upperAttribute(action: Callable[[工 | None], 工 | None]) -> Callable[[hasDOTupper], hasDOTupper]:
+	def upperAttribute(action: Callable[[ast.expr | None], ast.expr | None]) -> Callable[[hasDOTupper], hasDOTupper]:
 		"""Apply `action` to the `upper` field of an AST node.
 
 		(AI generated docstring)
 
-		The field has type `ast.expr | None` on `ast.Slice`. The `action` annotation uses `工 | None`
-		for this type.
+		The field has type `ast.expr | None` on `ast.Slice`.
 
 		Parameters
 		----------
@@ -2157,10 +2135,10 @@ class Grab:
 
 	@staticmethod
 	def valueAttribute(
-		action: Callable[[ast_ConstantValue], ast_ConstantValue]
-		| Callable[[bool | None], bool | None]
-		| Callable[[工], 工]
-		| Callable[[工 | None], 工 | None],
+		action: Callable[[ast.expr], ast.expr]
+		| Callable[[ast.expr | None], ast.expr | None]
+		| Callable[[ast_ConstantValue], ast_ConstantValue]
+		| Callable[[bool | None], bool | None],
 	) -> Callable[[hasDOTvalue], hasDOTvalue]:
 		"""Apply `action` to the `value` field of an AST node.
 
@@ -2169,10 +2147,9 @@ class Grab:
 		The field has type `ast.expr` on `ast.Assign`, `ast.Attribute`, `ast.AugAssign`, `ast.Await`,
 		`ast.DictComp`, `ast.Expr`, `ast.FormattedValue`, `ast.Interpolation`, `ast.MatchValue`,
 		`ast.NamedExpr`, `ast.Starred`, `ast.Subscript`, `ast.TypeAlias`, `ast.YieldFrom`,
-		`ast.keyword`. The `action` annotation uses `工` for this type.
+		`ast.keyword`.
 
-		The field has type `ast.expr | None` on `ast.AnnAssign`, `ast.Return`, `ast.Yield`. The
-		`action` annotation uses `工 | None` for this type.
+		The field has type `ast.expr | None` on `ast.AnnAssign`, `ast.Return`, `ast.Yield`.
 
 		The field has type `ast_ConstantValue` on `ast.Constant`.
 
@@ -2197,13 +2174,13 @@ class Grab:
 		return workhorse
 
 	@staticmethod
-	def valuesAttribute(action: Callable[[list[工]], list[工]]) -> Callable[[hasDOTvalues], hasDOTvalues]:
+	def valuesAttribute(action: Callable[[list[ast.expr]], list[ast.expr]]) -> Callable[[hasDOTvalues], hasDOTvalues]:
 		"""Apply `action` to the `values` field of an AST node.
 
 		(AI generated docstring)
 
 		The field has type `list[ast.expr]` on `ast.BoolOp`, `ast.Dict`, `ast.JoinedStr`,
-		`ast.TemplateStr`. The `action` annotation uses `list[工]` for this type.
+		`ast.TemplateStr`.
 
 		Parameters
 		----------
