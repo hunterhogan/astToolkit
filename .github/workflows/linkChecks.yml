@@ -1,0 +1,53 @@
+# path-sync copy -n hunterhogan
+# === DO_NOT_EDIT: path-sync hunterhogan ===
+name: Link Checks
+
+on:
+  schedule:
+    - cron: '41 14 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check web links
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: >-
+            --no-progress --scheme http --scheme https --exclude-all-private
+            --host-concurrency 2 --hidden --exclude-path '(^|/)\.git(/|$)'
+            --extensions md,markdown,html,htm -- .
+          failIfEmpty: false
+
+  markdown:
+    name: Check Markdown files and headings
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Run remark-validate-links
+        shell: bash
+        run: |
+          remark_home="$RUNNER_TEMP/remark"
+          npm install --prefix "$remark_home" --no-save --no-package-lock --ignore-scripts \
+            --no-audit --no-fund remark-cli@12.0.1 remark-validate-links@13.1.0
+          printf '%s\n' '{"plugins":["remark-validate-links"]}' > "$remark_home/.remarkrc.json"
+          export PATH="$remark_home/node_modules/.bin:$PATH"
+          git ls-files -z -- ':(icase,glob)**/*.md' ':(icase,glob)**/*.markdown' |
+            xargs -0 -r remark --frail --quiet --no-color --no-stdout --no-config \
+              --silently-ignore --rc-path "$remark_home/.remarkrc.json" --
+# === OK_EDIT: path-sync hunterhogan ===
