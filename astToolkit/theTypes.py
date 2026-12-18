@@ -8,7 +8,7 @@ from typing_extensions import TypedDict
 import ast
 import sys
 
-type ast_ConstantValue = str | bytes | bool | int | float | complex | EllipsisType | None
+type ast_ConstantValue = str | bytes | bool | complex | float | int | EllipsisType | None
 type astASTattributes = ast.AST | ast_ConstantValue | list[ast.AST] | list[ast.AST | None] | list[str]
 个 = typing_TypeVar('个', covariant=True)
 "Generic `TypeVar` (Type ***Var***iable).\n\n(AI generated docstring)\n\nThe ideograph '个' (gè) is a generic measure word. Its decimal unicode is 20010.\n"
@@ -47,50 +47,43 @@ type astASTattributes = ast.AST | ast_ConstantValue | list[ast.AST] | list[ast.A
 形 = typing_TypeVar('形', bound=ast.type_param, covariant=True)
 "`type_param` `TypeVar` (Type ***Var***iable) bound to `ast.type_param`.\n\n(AI generated docstring)\n\nThe ideograph '形' (xíng) means 'type parameter'. Its decimal unicode is 24418. This `covariant` `TypeVar` is bound to\n`ast.type_param`, representing type parameters in generic classes and functions, and its subclasses, `ast.ParamSpec`,\n`ast.TypeVar`, and `ast.TypeVarTuple`.\n"
 
-class _attributes(TypedDict, total=False):
+class ast_attributes[形intOrNone: (int, int | None) = int | None](TypedDict, total=False, closed=True):
+	"""Optional source positions for an `ast.AST` node.
+
+	(AI generated docstring)
+
+	You can annotate `**keywordArguments` of a `Make` method with `Unpack[ast_attributes]` so that the method accepts the
+	source positions of the node that it makes. Every key is optional. `lineno` and `end_lineno` are 1-based line numbers,
+	and `col_offset` and `end_col_offset` are 0-based UTF-8 byte offsets. Most `ast.expr` and `ast.stmt` subclasses,
+	`ast.alias`, `ast.excepthandler`, and `ast.keyword` use `ast_attributes`.
+
+	The type parameter `形intOrNone` is the type of `end_lineno` and `end_col_offset`, and its default is `int | None`, so
+	`end_lineno` and `end_col_offset` may be `None`. `ast.pattern`, `ast.type_param`, their subclasses, and `ast.TypeAlias`
+	use `ast_attributes[int]`, so their `end_lineno` and `end_col_offset` cannot be `None`.
+	"""
+
 	lineno: int
 	col_offset: int
+	end_lineno: 形intOrNone
+	end_col_offset: 形intOrNone
 
-class ast_attributes(_attributes, total=False, closed=True):
-	"""Optional source positions for an `ast.AST` node whose end positions may be `None`.
-
-	(AI generated docstring)
-
-	Use `Unpack[ast_attributes]` to annotate `**keywordArguments` of a `Make` method. Every key is optional: `lineno` and
-	`end_lineno` are 1-based line numbers, and `col_offset` and `end_col_offset` are 0-based UTF-8 byte offsets. Most
-	`ast.expr` and `ast.stmt` subclasses, `ast.alias`, `ast.excepthandler`, and `ast.keyword` use these source positions.
-	"""
-
-	end_lineno: int | None
-	end_col_offset: int | None
-
-class ast_attributes_int(_attributes, total=False, closed=True):
-	"""Optional source positions for an `ast.AST` node whose end positions must be `int`.
-
-	(AI generated docstring)
-
-	Use `Unpack[ast_attributes_int]` to annotate `**keywordArguments` of a `Make` method. Every key is optional, but
-	`end_lineno` and `end_col_offset` cannot be `None`. `lineno` and `end_lineno` are 1-based line numbers, and `col_offset`
-	and `end_col_offset` are 0-based UTF-8 byte offsets. `ast.pattern`, `ast.type_param`, their subclasses, and
-	`ast.TypeAlias` use these source positions.
-	"""
-
-	end_lineno: int
-	end_col_offset: int
-
-class ast_attributes_type_comment(_attributes, total=False, closed=True):
+class ast_attributes_type_comment[形intOrNone: (int, int | None) = int | None](TypedDict, total=False, closed=True):
 	"""Optional source positions and `type_comment` for an `ast.AST` node that accepts a type comment.
 
 	(AI generated docstring)
 
-	Use `Unpack[ast_attributes_type_comment]` to annotate `**keywordArguments` of a `Make` method. Every key is optional.
-	The source positions are the same as in `ast_attributes`, and `type_comment` is the text of a `# type:` comment or
-	`None`. `ast.arg`, `ast.Assign`, `ast.AsyncFor`, `ast.AsyncFunctionDef`, `ast.AsyncWith`, `ast.For`, `ast.FunctionDef`,
-	and `ast.With` use these attributes.
+	You can annotate `**keywordArguments` of a `Make` method with `Unpack[ast_attributes_type_comment]` so that the method
+	accepts the source positions and the type comment of the node that it makes. Every key is optional. `lineno`,
+	`col_offset`, `end_lineno`, `end_col_offset`, and the type parameter `形intOrNone` have the same meaning as in
+	`ast_attributes`. `type_comment` is the text after `# type:` in a type comment, or `None`. `ast.arg`, `ast.Assign`,
+	`ast.AsyncFor`, `ast.AsyncFunctionDef`, `ast.AsyncWith`, `ast.For`, `ast.FunctionDef`, and `ast.With` use
+	`ast_attributes_type_comment`.
 	"""
 
-	end_lineno: int | None
-	end_col_offset: int | None
+	lineno: int
+	col_offset: int
+	end_lineno: 形intOrNone
+	end_col_offset: 形intOrNone
 	type_comment: str | None
 
 type hasDOTannotation = hasDOTannotation_expr | hasDOTannotation_exprOrNone

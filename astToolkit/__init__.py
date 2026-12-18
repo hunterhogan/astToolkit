@@ -64,7 +64,7 @@ from __future__ import annotations
 
 # isort: split
 from astToolkit.theTypes import (
-	ast_attributes as ast_attributes, ast_attributes_int as ast_attributes_int, ast_attributes_type_comment as ast_attributes_type_comment,
+	ast_attributes as ast_attributes, ast_attributes_type_comment as ast_attributes_type_comment,
 	ast_ConstantValue as ast_ConstantValue, astASTattributes as astASTattributes, hasDOTannotation as hasDOTannotation,
 	hasDOTannotation_expr as hasDOTannotation_expr, hasDOTannotation_exprOrNone as hasDOTannotation_exprOrNone, hasDOTarg as hasDOTarg,
 	hasDOTarg_str as hasDOTarg_str, hasDOTarg_strOrNone as hasDOTarg_strOrNone, hasDOTargs as hasDOTargs,

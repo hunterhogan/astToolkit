@@ -11,7 +11,7 @@ import sys
 import warnings
 
 if TYPE_CHECKING:
-	from astToolkit.theTypes import ast_attributes, ast_attributes_int, ast_attributes_type_comment, ast_ConstantValue
+	from astToolkit.theTypes import ast_attributes, ast_attributes_type_comment, ast_ConstantValue
 	from collections.abc import Iterable, Sequence
 	from hunterMakesPy import identifierDotAttribute
 	from typing import Unpack
@@ -2654,7 +2654,9 @@ class Make:
 		return ast.match_case(pattern=pattern, guard=guard, body=list(body) if body is not None else [])
 
 	@staticmethod
-	def MatchAs(pattern: ast.pattern | None = None, name: str | None = None, **keywordArguments: Unpack[ast_attributes_int]) -> ast.MatchAs:
+	def MatchAs(
+		pattern: ast.pattern | None = None, name: str | None = None, **keywordArguments: Unpack[ast_attributes[int]]
+	) -> ast.MatchAs:
 		"""Make an `ast.MatchAs` (Match As) for an `as` pattern or a capture.
 
 		(AI generated docstring)
@@ -2669,7 +2671,7 @@ class Make:
 		name : str | None = None
 			Identifier to bind to the matched subject. When both fields are `None`, the result
 			represents `_`.
-		**keywordArguments : ast_attributes_int
+		**keywordArguments : ast_attributes[int]
 			Optional source positions. Supply integer end positions when setting them. See `Make`.
 
 		Returns
@@ -2685,7 +2687,7 @@ class Make:
 		patterns: Sequence[ast.pattern] | None = None,
 		kwd_attrs: list[str] | None = None,
 		kwd_patterns: Sequence[ast.pattern] | None = None,
-		**keywordArguments: Unpack[ast_attributes_int],
+		**keywordArguments: Unpack[ast_attributes[int]],
 	) -> ast.MatchClass:
 		"""Make an `ast.MatchClass` (Match Class) for a class pattern.
 
@@ -2708,7 +2710,7 @@ class Make:
 		kwd_patterns : Sequence[ast.pattern] = []
 			(***k***ey***w***or***d*** ***patterns***) Subpatterns paired with `kwd_attrs`, in the
 			same order.
-		**keywordArguments : ast_attributes_int
+		**keywordArguments : ast_attributes[int]
 			Optional source positions. Supply integer end positions when setting them. See `Make`.
 
 		Returns
@@ -2729,7 +2731,7 @@ class Make:
 		keys: Sequence[ast.expr] | None = None,
 		patterns: Sequence[ast.pattern] | None = None,
 		rest: str | None = None,
-		**keywordArguments: Unpack[ast_attributes_int],
+		**keywordArguments: Unpack[ast_attributes[int]],
 	) -> ast.MatchMapping:
 		"""Make an `ast.MatchMapping` (Match Mapping) for a mapping pattern.
 
@@ -2747,7 +2749,7 @@ class Make:
 		rest : str | None = None
 			(the rest of the mapping elements) Capture name after `**`. When supplied, it receives a
 			dictionary of the remaining items.
-		**keywordArguments : ast_attributes_int
+		**keywordArguments : ast_attributes[int]
 			Optional source positions. Supply integer end positions when setting them. See `Make`.
 
 		Returns
@@ -2764,7 +2766,7 @@ class Make:
 		)
 
 	@staticmethod
-	def MatchOr(patterns: Sequence[ast.pattern] | None = None, **keywordArguments: Unpack[ast_attributes_int]) -> ast.MatchOr:
+	def MatchOr(patterns: Sequence[ast.pattern] | None = None, **keywordArguments: Unpack[ast_attributes[int]]) -> ast.MatchOr:
 		"""Make an `ast.MatchOr` (Match this Or that) for alternative patterns.
 
 		(AI generated docstring)
@@ -2776,7 +2778,7 @@ class Make:
 		----------
 		patterns : Sequence[ast.pattern] = []
 			Two or more alternatives in matching order.
-		**keywordArguments : ast_attributes_int
+		**keywordArguments : ast_attributes[int]
 			Optional source positions. Supply integer end positions when setting them. See `Make`.
 
 		Returns
@@ -2787,7 +2789,7 @@ class Make:
 		return ast.MatchOr(patterns=list(patterns) if patterns is not None else [], **keywordArguments)
 
 	@staticmethod
-	def MatchSequence(patterns: Sequence[ast.pattern] | None = None, **keywordArguments: Unpack[ast_attributes_int]) -> ast.MatchSequence:
+	def MatchSequence(patterns: Sequence[ast.pattern] | None = None, **keywordArguments: Unpack[ast_attributes[int]]) -> ast.MatchSequence:
 		"""Make an `ast.MatchSequence` (Match this Sequence) for a sequence pattern.
 
 		(AI generated docstring)
@@ -2800,7 +2802,7 @@ class Make:
 		patterns : Sequence[ast.pattern] = []
 			Element patterns in order. One `ast.MatchStar` (Match Star) can capture a variable-length
 			portion of the sequence.
-		**keywordArguments : ast_attributes_int
+		**keywordArguments : ast_attributes[int]
 			Optional source positions. Supply integer end positions when setting them. See `Make`.
 
 		Returns
@@ -2811,7 +2813,7 @@ class Make:
 		return ast.MatchSequence(patterns=list(patterns) if patterns is not None else [], **keywordArguments)
 
 	@staticmethod
-	def MatchSingleton(value: bool | None, **keywordArguments: Unpack[ast_attributes_int]) -> ast.MatchSingleton:
+	def MatchSingleton(value: bool | None, **keywordArguments: Unpack[ast_attributes[int]]) -> ast.MatchSingleton:
 		"""Make an `ast.MatchSingleton` (Match Singleton) for a singleton pattern.
 
 		(AI generated docstring)
@@ -2823,7 +2825,7 @@ class Make:
 		----------
 		value : bool | None
 			Singleton to match. Use `None`, `True`, or `False`.
-		**keywordArguments : ast_attributes_int
+		**keywordArguments : ast_attributes[int]
 			Optional source positions. Supply integer end positions when setting them. See `Make`.
 
 		Returns
@@ -2834,7 +2836,7 @@ class Make:
 		return ast.MatchSingleton(value=value, **keywordArguments)
 
 	@staticmethod
-	def MatchStar(name: str | None = None, **keywordArguments: Unpack[ast_attributes_int]) -> ast.MatchStar:
+	def MatchStar(name: str | None = None, **keywordArguments: Unpack[ast_attributes[int]]) -> ast.MatchStar:
 		"""Make an `ast.MatchStar` (Match Star) for a starred sequence pattern.
 
 		(AI generated docstring)
@@ -2846,7 +2848,7 @@ class Make:
 		----------
 		name : str | None = None
 			Capture name for the list of remaining elements. Use `None` for `*_`.
-		**keywordArguments : ast_attributes_int
+		**keywordArguments : ast_attributes[int]
 			Optional source positions. Supply integer end positions when setting them. See `Make`.
 
 		Returns
@@ -2857,7 +2859,7 @@ class Make:
 		return ast.MatchStar(name=name, **keywordArguments)
 
 	@staticmethod
-	def MatchValue(value: ast.expr, **keywordArguments: Unpack[ast_attributes_int]) -> ast.MatchValue:
+	def MatchValue(value: ast.expr, **keywordArguments: Unpack[ast_attributes[int]]) -> ast.MatchValue:
 		"""Make an `ast.MatchValue` (Match Value) for a value pattern.
 
 		(AI generated docstring)
@@ -2869,7 +2871,7 @@ class Make:
 		----------
 		value : ast.expr
 			Literal expression or dotted name such as `Color.RED` (`ast.expr`, ***expr***ession).
-		**keywordArguments : ast_attributes_int
+		**keywordArguments : ast_attributes[int]
 			Optional source positions. Supply integer end positions when setting them. See `Make`.
 
 		Returns
@@ -3284,7 +3286,7 @@ class Make:
 			return Make._boolopJoinMethod(cls.__call__, expressions, **keywordArguments)
 
 	@staticmethod
-	def ParamSpec(name: str, default_value: ast.expr | None = None, **keywordArguments: Unpack[ast_attributes_int]) -> ast.ParamSpec:
+	def ParamSpec(name: str, default_value: ast.expr | None = None, **keywordArguments: Unpack[ast_attributes[int]]) -> ast.ParamSpec:
 		"""Make an `ast.ParamSpec` (***Param***eter ***Spec***ification) type parameter.
 
 		(AI generated docstring)
@@ -3300,7 +3302,7 @@ class Make:
 		default_value : ast.expr | None = None
 			Default parameter list expression, such as `[int, str]`, when supplied (`ast.expr`,
 			***expr***ession).
-		**keywordArguments : ast_attributes_int
+		**keywordArguments : ast_attributes[int]
 			Optional source positions. Supply integer end positions when setting them. See `Make`.
 
 		Returns
@@ -3326,7 +3328,7 @@ class Make:
 		return ast.Pass(**keywordArguments)
 
 	@staticmethod
-	def pattern(**keywordArguments: Unpack[ast_attributes_int]) -> ast.pattern:
+	def pattern(**keywordArguments: Unpack[ast_attributes[int]]) -> ast.pattern:
 		"""Make an instance of the base class `ast.pattern`.
 
 		(AI generated docstring)
@@ -3336,7 +3338,7 @@ class Make:
 
 		Parameters
 		----------
-		**keywordArguments : ast_attributes_int
+		**keywordArguments : ast_attributes[int]
 			Optional source positions. Supply integer end positions when setting them. See `Make`.
 
 		Returns
@@ -3905,7 +3907,7 @@ class Make:
 		return ast.type_ignore()
 
 	@staticmethod
-	def type_param(**keywordArguments: Unpack[ast_attributes_int]) -> ast.type_param:
+	def type_param(**keywordArguments: Unpack[ast_attributes[int]]) -> ast.type_param:
 		"""Make an instance of the base class `ast.type_param` (type ***param***eter).
 
 		(AI generated docstring)
@@ -3916,7 +3918,7 @@ class Make:
 
 		Parameters
 		----------
-		**keywordArguments : ast_attributes_int
+		**keywordArguments : ast_attributes[int]
 			Optional source positions. Supply integer end positions when setting them. See `Make`.
 
 		Returns
@@ -3929,7 +3931,7 @@ class Make:
 
 	@staticmethod
 	def TypeAlias(
-		name: ast.Name, type_params: Sequence[ast.type_param], value: ast.expr, **keywordArguments: Unpack[ast_attributes_int]
+		name: ast.Name, type_params: Sequence[ast.type_param], value: ast.expr, **keywordArguments: Unpack[ast_attributes[int]]
 	) -> ast.TypeAlias:
 		"""Make an `ast.TypeAlias` (Type Alias) for a `type` statement.
 
@@ -3946,7 +3948,7 @@ class Make:
 			empty sequence for a non-generic alias (`ast.type_param`, type ***param***eter).
 		value : ast.expr
 			Expression defining the aliased type (`ast.expr`, ***expr***ession).
-		**keywordArguments : ast_attributes_int
+		**keywordArguments : ast_attributes[int]
 			Optional source positions. Supply integer end positions when setting them. See `Make`.
 
 		Returns
@@ -3998,7 +4000,7 @@ class Make:
 
 	@staticmethod
 	def TypeVar(
-		name: str, bound: ast.expr | None = None, default_value: ast.expr | None = None, **keywordArguments: Unpack[ast_attributes_int]
+		name: str, bound: ast.expr | None = None, default_value: ast.expr | None = None, **keywordArguments: Unpack[ast_attributes[int]]
 	) -> ast.TypeVar:
 		"""Make an `ast.TypeVar` (Type ***Var***iable) for a type variable.
 
@@ -4016,7 +4018,7 @@ class Make:
 			unrestricted type variable (`ast.expr`, ***expr***ession).
 		default_value : ast.expr | None = None
 			Default type expression following `=`.
-		**keywordArguments : ast_attributes_int
+		**keywordArguments : ast_attributes[int]
 			Optional source positions. Supply integer end positions when setting them. See `Make`.
 
 		Returns
@@ -4028,7 +4030,7 @@ class Make:
 		return ast.TypeVar(name=name, bound=bound, default_value=default_value, **keywordArguments)
 
 	@staticmethod
-	def TypeVarTuple(name: str, default_value: ast.expr | None = None, **keywordArguments: Unpack[ast_attributes_int]) -> ast.TypeVarTuple:
+	def TypeVarTuple(name: str, default_value: ast.expr | None = None, **keywordArguments: Unpack[ast_attributes[int]]) -> ast.TypeVarTuple:
 		"""Make an `ast.TypeVarTuple` (Type ***Var***iable ***Tuple***) for a variadic type parameter.
 
 		(AI generated docstring)
@@ -4043,7 +4045,7 @@ class Make:
 		default_value : ast.expr | None = None
 			Default type sequence expression, such as `*tuple[int, str]` or `()` (`ast.expr`,
 			***expr***ession).
-		**keywordArguments : ast_attributes_int
+		**keywordArguments : ast_attributes[int]
 			Optional source positions. Supply integer end positions when setting them. See `Make`.
 
 		Returns
