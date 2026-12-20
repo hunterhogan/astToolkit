@@ -83,7 +83,11 @@ jobs:
       - run: python -m pip install "pip>=25.3"
       # The minimum build requirements build only this project. Its dependencies can need newer ones.
       - run: pip install --no-deps --build-constraint "$RUNNER_TEMP/buildMinimums.txt" --editable .
-      - run: pip install --requirement "$RUNNER_TEMP/minimums.txt" $TESTING
+      # uv pins each Git dependency to a commit, and pip refuses that pin when another package asks for the repository by branch.
+      # The list from uv is complete, so pip installs it without resolving it again, and `pip check` still tests the versions.
+      - run: pip install --no-deps --requirement "$RUNNER_TEMP/minimums.txt"
+      - if: env.TESTING != ''
+        run: pip install --constraint "$RUNNER_TEMP/minimums.txt" $TESTING
       - run: pip check
       - if: hashFiles('**/test_*.py') != ''
         run: pytest
@@ -102,13 +106,16 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - id: python
+        uses: actions/setup-python@v7
         with:
           python-version: '>=3.13'
-      - run: pip install packaging tomlkit urllib3 uv
+      # pipx installs the requirements that the script lists in its first lines.
       - id: raise
         continue-on-error: true
-        run: python .github/scripts/raiseMinimums.py
+        env:
+          PIPX_DEFAULT_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: pipx run .github/scripts/raiseMinimums.py
       # The `sha` of the file makes GitHub refuse the commit if `pyproject.toml` changed during the search.
       - name: Commit the new minimums
         run: |
