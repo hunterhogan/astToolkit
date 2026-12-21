@@ -12,6 +12,7 @@ jobs:
   get-project-info:
     runs-on: ubuntu-latest
     outputs:
+      testbeds: ${{ steps.get-project-info.outputs.testbeds }}
       tests-python-versions: ${{ steps.get-project-info.outputs.versions }}
 
     steps:
@@ -24,38 +25,54 @@ jobs:
 
       - run: pip install packaging
 
+      # Standard Windows and macOS runners are free only in public repositories. Any other value, or none, means only Linux.
+      # The newest patch of an old Python has no Windows or macOS build, so each system gets its own newest patch.
       - id: get-project-info
+        env:
+          REPOSITORY_VISIBILITY: ${{ github.event.repository.visibility }}
         run: |
           python -c "
           import itertools, json, os, packaging.specifiers, packaging.version, pathlib, tomllib, urllib.request
 
           dictionaryProject = tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']
+          listManifests = json.loads(urllib.request.urlopen(
+            'https://raw.githubusercontent.com/actions/python-versions/main/versions-manifest.json').read())
 
-          listPythonVersions = [str(max(group))
-            for _key, group in itertools.groupby(
-              packaging.specifiers.SpecifierSet(dictionaryProject['requires-python']).filter(
-                (packaging.version.Version(manifest['version'])
-                for manifest in json.loads(urllib.request.urlopen(
-                'https://raw.githubusercontent.com/actions/python-versions/main/versions-manifest.json'
-                ).read())), prereleases=False)
+          def getPythonVersions(platform, architecture):
+            return [str(max(group))
+              for _key, group in itertools.groupby(
+                packaging.specifiers.SpecifierSet(dictionaryProject['requires-python']).filter(
+                  (packaging.version.Version(manifest['version'])
+                  for manifest in listManifests
+                  if any((file['platform'], file['arch']) == (platform, architecture) for file in manifest['files']))
+                , prereleases=False)
               , lambda V: (V.major, V.minor))]
+
+          listPythonVersions = getPythonVersions('linux', 'x64')
+          listTestbeds = [{'os': 'ubuntu-latest', 'python-version': version} for version in listPythonVersions]
+
+          if os.environ['REPOSITORY_VISIBILITY'] == 'public':
+            for system, platform, architecture in [('windows-latest', 'win32', 'x64'), ('macos-latest', 'darwin', 'arm64')]:
+              versions = getPythonVersions(platform, architecture)
+              listTestbeds.extend({'os': system, 'python-version': version} for version in dict.fromkeys([versions[0], versions[-1]]))
 
           with open(os.environ['GITHUB_OUTPUT'], 'a') as writeStream:
             writeStream.write(f'versions={json.dumps(listPythonVersions)}\n')
+            writeStream.write(f'testbeds={json.dumps(listTestbeds)}\n')
           "
 
   make-testbeds:
     needs: get-project-info
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        tests-python-versions: ${{ fromJson(needs.get-project-info.outputs.tests-python-versions) }}
+        include: ${{ fromJson(needs.get-project-info.outputs.testbeds) }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: ${{ matrix.tests-python-versions }}
+          python-version: ${{ matrix.python-version }}
           cache: pip
           cache-dependency-path: pyproject.toml
       - run: python -m pip install "pip>=25.1"
