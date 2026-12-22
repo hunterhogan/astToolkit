@@ -19,25 +19,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '>=3.13'
-      - name: Ensure GitHub Release exists
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          python -c "
-          import json, os, pathlib, tomllib, urllib.error, urllib.request
-          tag=tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']['version']
-          repo=os.environ['GITHUB_REPOSITORY']
-          token=os.environ['GITHUB_TOKEN']
-          url=f'https://api.github.com/repos/{repo}/releases'
-          headers={'Authorization': f'Bearer {token}', 'X-GitHub-Api-Version': '2026-03-10'}
-          try:
-            urllib.request.urlopen(urllib.request.Request(f'{url}/tags/{tag}', headers=headers))
-          except urllib.error.HTTPError as thisIsAStupidSystem:
-            if thisIsAStupidSystem.code != 404:
-              raise urllib.error.HTTPError from thisIsAStupidSystem
-            urllib.request.urlopen(urllib.request.Request(url,json.dumps({'tag_name': tag, 'name': tag}).encode(),headers, method='POST'))
-          "
+      - uses: hunterhogan/humpyActions/makeRelease@2f7aa32b91750939634eabed4a4ef1d5f10c05292f2a9091e33aff8abeb53467
 # === OK_EDIT: path-sync hunterhogan ===

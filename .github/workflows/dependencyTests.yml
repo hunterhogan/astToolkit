@@ -26,16 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: sections
-        shell: python
-        run: |
-          import json, os, pathlib, tomllib
-
-          dictionaryPyproject = tomllib.loads(pathlib.Path('pyproject.toml').read_text(encoding='utf-8'))
-          listSections = ['', *map('--extra {}'.format, dictionaryPyproject['project'].get('optional-dependencies', {}))
-            , *map('--group {}'.format, dictionaryPyproject.get('dependency-groups', {}))]
-
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as appendStream:
-            appendStream.write(f'sections={json.dumps(listSections)}\n')
+        uses: hunterhogan/humpyActions/findSections@2f7aa32b91750939634eabed4a4ef1d5f10c05292f2a9091e33aff8abeb53467
 
   # Each section has its own job, because a requirement of one section can hide a minimum of another that is too low.
   minimum-versions:
@@ -50,25 +41,10 @@ jobs:
       SECTION: ${{ matrix.section }}
     steps:
       - uses: actions/checkout@v7
-      - name: Read the requirements and the lowest supported Python
-        shell: python
-        run: |
-          import os, pathlib, tomllib
-
-          dictionaryPyproject = tomllib.loads(pathlib.Path('pyproject.toml').read_text(encoding='utf-8'))
-          dictionaryProject = dictionaryPyproject['project']
-          dictionaryGroup = (dictionaryPyproject.get('tool', {}).get('uv', {}).get('dependency-groups', {})
-            .get(os.environ['SECTION'].removeprefix('--group '), {}))
-
-          pathTemporary = pathlib.Path(os.environ['RUNNER_TEMP'])
-          pathTemporary.joinpath('build.in').write_text('\n'.join(dictionaryPyproject['build-system']['requires']))
-          # A group can contain an extra of its own project, which uv would otherwise get from PyPI.
-          pathTemporary.joinpath('overrides.txt').write_text(f"{dictionaryProject['name']} @ {pathlib.Path.cwd().as_uri()}")
-
-          with open(os.environ['GITHUB_ENV'], 'a') as appendStream:
-            appendStream.write(f"PROJECT={dictionaryProject['name']}\n")
-            appendStream.write(f"PYTHON_LOWEST={dictionaryGroup.get('requires-python', dictionaryProject['requires-python']).strip('>= ')}\n")
-            appendStream.write(f"TESTING={'--group testing' * ('testing' in dictionaryPyproject.get('dependency-groups', {}))}\n")
+      # The action sets PROJECT, PYTHON_LOWEST, and TESTING, and writes build.in and overrides.txt in RUNNER_TEMP.
+      - uses: hunterhogan/humpyActions/writeRequirements@2f7aa32b91750939634eabed4a4ef1d5f10c05292f2a9091e33aff8abeb53467
+        with:
+          section: ${{ matrix.section }}
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ env.PYTHON_LOWEST }}
@@ -92,7 +68,7 @@ jobs:
       - if: hashFiles('**/test_*.py') != ''
         run: pytest
 
-  # A commit by `GITHUB_TOKEN` starts no workflow, so the job starts this one again to test the new minimums.
+  # A commit by `GITHUB_TOKEN` starts no workflow, so `commitMinimums` starts this one again to test the new minimums.
   raise-minimums:
     needs: minimum-versions
     if: failure() && needs.minimum-versions.result == 'failure' && github.event_name != 'pull_request'
@@ -102,8 +78,6 @@ jobs:
     permissions:
       actions: write
       contents: write
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
       - id: python
@@ -116,15 +90,7 @@ jobs:
         env:
           PIPX_DEFAULT_PYTHON: ${{ steps.python.outputs.python-path }}
         run: pipx run .github/scripts/raiseMinimums.py
-      # The `sha` of the file makes GitHub refuse the commit if `pyproject.toml` changed during the search.
-      - name: Commit the new minimums
-        run: |
-          git diff --quiet pyproject.toml && exit 0
-          pipx run tombi format pyproject.toml
-          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/pyproject.toml" --silent -f branch="$GITHUB_REF_NAME" \
-            -f sha="$(git rev-parse HEAD:pyproject.toml)" -f content="$(base64 --wrap=0 pyproject.toml)" \
-            -f message="$(printf 'Raise the minimum versions that fail the dependency tests\n\n'; git diff --unified=0 pyproject.toml | grep '^[-+] ')"
-          gh workflow run dependencyTests.yml --ref "$GITHUB_REF_NAME"
+      - uses: hunterhogan/humpyActions/commitMinimums@2f7aa32b91750939634eabed4a4ef1d5f10c05292f2a9091e33aff8abeb53467
       - if: steps.raise.outcome == 'failure'
         run: exit 1
 
