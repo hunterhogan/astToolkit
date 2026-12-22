@@ -15,7 +15,10 @@ import ast
 
 if TYPE_CHECKING:
 	from collections.abc import Callable
-	from typing import Any, TypeGuard, TypeIs
+	from typing import Any, TypeGuard
+	#=SIN= `typing_extensions.TypeIs`: `typing.TypeIs` requires Python 3.13, and a project that type checks against Python 3.12 can use astToolkit.
+	# ruff: ignore[deprecated-import]
+	from typing_extensions import TypeIs
 
 class IfThis:
 	"""Composable predicate generators for AST node identification in antecedent-action workflows.

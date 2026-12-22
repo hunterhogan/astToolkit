@@ -38,7 +38,10 @@ import ast
 
 if TYPE_CHECKING:
 	from collections.abc import Callable
-	from typing import Final, TypeGuard, TypeIs
+	from typing import Final, TypeGuard
+	#=SIN= `typing_extensions.TypeIs`: `typing.TypeIs` requires Python 3.13, and a project that type checks against Python 3.12 can use astToolkit.
+	# ruff: ignore[deprecated-import]
+	from typing_extensions import TypeIs
 
 class NodeTourist[木: ast.AST, 归个](ast.NodeVisitor):
 	"""Read and collect information from AST nodes that match a predicate.
