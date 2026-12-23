@@ -46,7 +46,7 @@ classifiers = [
   "Topic :: Software Development :: Libraries :: Python Modules",
   "Typing :: Typed",
 ]
-dependencies = ["Z0Z_tools>=4.1.2", "hunterMakesPy>=0.12.1", "typing_extensions>=4.14.0"]
+dependencies = ["humpyToolz>=0.2.0", "hunterMakesPy>=0.12.1", "typing_extensions>=4.14.0"]
 
 [project.urls]
 Donate = "https://www.patreon.com/integrated"
