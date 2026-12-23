@@ -22,7 +22,7 @@ from __future__ import annotations
 
 from astToolkit import Be, DOT, IfThis, NodeChanger, NodeTourist, Then
 from copy import deepcopy
-from humpy_cytoolz.functoolz import complement
+from humpyToolz.functoolz import complement
 from hunterMakesPy import raiseIfNone
 from typing import TYPE_CHECKING
 import ast
