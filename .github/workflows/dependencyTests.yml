@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: sections
-        uses: hunterhogan/humpyActions/findSections@2f7aa32b91750939634eabed4a4ef1d5f10c05292f2a9091e33aff8abeb53467
+        uses: hunterhogan/humpyActions/findSections@660c6ccf50395301b0fc117ea563bc40505a71117905b272e660d88e6716a730
 
   # Each section has its own job, because a requirement of one section can hide a minimum of another that is too low.
   minimum-versions:
@@ -41,8 +41,8 @@ jobs:
       SECTION: ${{ matrix.section }}
     steps:
       - uses: actions/checkout@v7
-      # The action sets PROJECT, PYTHON_LOWEST, and TESTING, and writes build.in and overrides.txt in RUNNER_TEMP.
-      - uses: hunterhogan/humpyActions/writeRequirements@2f7aa32b91750939634eabed4a4ef1d5f10c05292f2a9091e33aff8abeb53467
+      # The action sets PROJECT, PYTHON_LOWEST, and TESTING, and writes build.in and constraints.txt in RUNNER_TEMP.
+      - uses: hunterhogan/humpyActions/writeRequirements@660c6ccf50395301b0fc117ea563bc40505a71117905b272e660d88e6716a730
         with:
           section: ${{ matrix.section }}
       - uses: actions/setup-python@v7
@@ -52,7 +52,7 @@ jobs:
       # Not `--resolution lowest-direct dist/*.whl`: uv treats only the wheel as direct, and chooses the newest dependencies.
       - run: >-
           pipx run uv pip compile pyproject.toml $SECTION --resolution lowest-direct --python-version "$PYTHON_LOWEST"
-          --overrides "$RUNNER_TEMP/overrides.txt" --no-emit-package "$PROJECT" --output-file "$RUNNER_TEMP/minimums.txt"
+          --constraints "$RUNNER_TEMP/constraints.txt" --no-emit-package "$PROJECT" --output-file "$RUNNER_TEMP/minimums.txt"
       - run: >-
           pipx run uv pip compile "$RUNNER_TEMP/build.in" --resolution lowest-direct --python-version "$PYTHON_LOWEST"
           --output-file "$RUNNER_TEMP/buildMinimums.txt"
@@ -80,17 +80,10 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
-      - id: python
-        uses: actions/setup-python@v7
-        with:
-          python-version: '>=3.13'
-      # pipx installs the requirements that the script lists in its first lines.
       - id: raise
         continue-on-error: true
-        env:
-          PIPX_DEFAULT_PYTHON: ${{ steps.python.outputs.python-path }}
-        run: pipx run .github/scripts/raiseMinimums.py
-      - uses: hunterhogan/humpyActions/commitMinimums@2f7aa32b91750939634eabed4a4ef1d5f10c05292f2a9091e33aff8abeb53467
+        uses: hunterhogan/humpyActions/versionMinimums@660c6ccf50395301b0fc117ea563bc40505a71117905b272e660d88e6716a730
+      - uses: hunterhogan/humpyActions/commitMinimums@660c6ccf50395301b0fc117ea563bc40505a71117905b272e660d88e6716a730
       - if: steps.raise.outcome == 'failure'
         run: exit 1
 

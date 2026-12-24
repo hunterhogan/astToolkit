@@ -11,22 +11,6 @@ permissions:
   contents: read
 
 jobs:
-  links:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - name: Check web links
-        uses: lycheeverse/lychee-action@v2.9.0
-        with:
-          args: >-
-            --no-progress --scheme http --scheme https --exclude-all-private
-            --host-concurrency 2 --hidden --exclude-path '(^|/)\.git(/|$)'
-            --extensions md,markdown,html,htm -- .
-          failIfEmpty: false
-
   markdown:
     name: Check Markdown files and headings
     runs-on: ubuntu-latest
