@@ -26,12 +26,13 @@ if TYPE_CHECKING:
 class Grab:
 	"""Modify specific attributes of AST nodes while preserving the node structure.
 
-	The Grab class provides static methods that create transformation functions to modify specific attributes of AST
-	nodes. Unlike DOT which provides read-only access, Grab allows for targeted modifications of node attributes without
-	replacing the entire node.
+	The `Grab` class provides static methods that create transformation functions to modify specific
+	attributes of AST nodes. Unlike `DOT`, which provides read-only access, `Grab` allows for targeted
+	modifications of node attributes without replacing the entire node.
 
-	Each method returns a function that takes a node, applies a transformation to a specific attribute of that node, and
-	returns the modified node. This enables fine-grained control when transforming AST structures.
+	Each method returns a function that takes a node, applies a transformation to a specific attribute
+	of that node, and returns the modified node. This enables fine-grained control when transforming
+	AST structures.
 	"""
 
 	@staticmethod
@@ -128,7 +129,8 @@ class Grab:
 
 		(AI generated docstring)
 
-		The field has type `ast.arguments` on `ast.AsyncFunctionDef`, `ast.FunctionDef`, `ast.Lambda`.
+		The field has type `ast.arguments` on `ast.AsyncFunctionDef`, `ast.FunctionDef`, and
+		`ast.Lambda`.
 
 		The field has type `list[ast.arg]` on `ast.arguments`.
 
@@ -264,11 +266,11 @@ class Grab:
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.Expression`, `ast.IfExp`, `ast.Lambda`.
+		The field has type `ast.expr` on `ast.Expression`, `ast.IfExp`, and `ast.Lambda`.
 
 		The field has type `list[ast.stmt]` on `ast.AsyncFor`, `ast.AsyncFunctionDef`,
 		`ast.AsyncWith`, `ast.ClassDef`, `ast.ExceptHandler`, `ast.For`, `ast.FunctionDef`, `ast.If`,
-		`ast.Interactive`, `ast.Module`, `ast.Try`, `ast.TryStar`, `ast.While`, `ast.With`,
+		`ast.Interactive`, `ast.Module`, `ast.Try`, `ast.TryStar`, `ast.While`, `ast.With`, and
 		`ast.match_case`.
 
 		Parameters
@@ -452,7 +454,7 @@ class Grab:
 
 		(AI generated docstring)
 
-		The field has type `int` on `ast.FormattedValue`, `ast.Interpolation`.
+		The field has type `int` on `ast.FormattedValue` and `ast.Interpolation`.
 
 		Parameters
 		----------
@@ -479,7 +481,7 @@ class Grab:
 		(AI generated docstring)
 
 		The field has type `ast.expr_context` on `ast.Attribute`, `ast.List`, `ast.Name`,
-		`ast.Starred`, `ast.Subscript`, `ast.Tuple`.
+		`ast.Starred`, `ast.Subscript`, and `ast.Tuple`.
 
 		Parameters
 		----------
@@ -507,7 +509,7 @@ class Grab:
 
 		(AI generated docstring)
 
-		The field has type `list[ast.expr]` on `ast.AsyncFunctionDef`, `ast.ClassDef`,
+		The field has type `list[ast.expr]` on `ast.AsyncFunctionDef`, `ast.ClassDef`, and
 		`ast.FunctionDef`.
 
 		Parameters
@@ -537,7 +539,8 @@ class Grab:
 
 		(AI generated docstring)
 
-		The field has type `ast.expr | None` on `ast.ParamSpec`, `ast.TypeVar`, `ast.TypeVarTuple`.
+		The field has type `ast.expr | None` on `ast.ParamSpec`, `ast.TypeVar`, and
+		`ast.TypeVarTuple`.
 
 		Parameters
 		----------
@@ -590,7 +593,7 @@ class Grab:
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.GeneratorExp`, `ast.ListComp`, `ast.SetComp`.
+		The field has type `ast.expr` on `ast.GeneratorExp`, `ast.ListComp`, and `ast.SetComp`.
 
 		Parameters
 		----------
@@ -616,7 +619,7 @@ class Grab:
 
 		(AI generated docstring)
 
-		The field has type `list[ast.expr]` on `ast.List`, `ast.Set`, `ast.Tuple`.
+		The field has type `list[ast.expr]` on `ast.List`, `ast.Set`, and `ast.Tuple`.
 
 		Parameters
 		----------
@@ -668,7 +671,7 @@ class Grab:
 
 		(AI generated docstring)
 
-		The field has type `list[ast.stmt]` on `ast.Try`, `ast.TryStar`.
+		The field has type `list[ast.stmt]` on `ast.Try` and `ast.TryStar`.
 
 		Parameters
 		----------
@@ -694,7 +697,7 @@ class Grab:
 
 		(AI generated docstring)
 
-		The field has type `ast.expr | None` on `ast.FormattedValue`, `ast.Interpolation`.
+		The field has type `ast.expr | None` on `ast.FormattedValue` and `ast.Interpolation`.
 
 		Parameters
 		----------
@@ -749,7 +752,7 @@ class Grab:
 		(AI generated docstring)
 
 		The field has type `list[ast.comprehension]` on `ast.DictComp`, `ast.GeneratorExp`,
-		`ast.ListComp`, `ast.SetComp`.
+		`ast.ListComp`, and `ast.SetComp`.
 
 		Parameters
 		----------
@@ -803,7 +806,7 @@ class Grab:
 
 		(AI generated docstring)
 
-		The field has type `list[ast.ExceptHandler]` on `ast.Try`, `ast.TryStar`.
+		The field has type `list[ast.ExceptHandler]` on `ast.Try` and `ast.TryStar`.
 
 		Parameters
 		----------
@@ -909,7 +912,7 @@ class Grab:
 
 			(AI generated docstring)
 
-			The field has type `bool | None` on `ast.Import`, `ast.ImportFrom`.
+			The field has type `bool | None` on `ast.Import` and `ast.ImportFrom`.
 
 			Parameters
 			----------
@@ -935,7 +938,7 @@ class Grab:
 
 		(AI generated docstring)
 
-		The field has type `list[ast.withitem]` on `ast.AsyncWith`, `ast.With`.
+		The field has type `list[ast.withitem]` on `ast.AsyncWith` and `ast.With`.
 
 		Parameters
 		----------
@@ -961,7 +964,7 @@ class Grab:
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.AsyncFor`, `ast.For`, `ast.comprehension`.
+		The field has type `ast.expr` on `ast.AsyncFor`, `ast.For`, and `ast.comprehension`.
 
 		Parameters
 		----------
@@ -1043,7 +1046,7 @@ class Grab:
 
 		(AI generated docstring)
 
-		The field has type `list[ast.keyword]` on `ast.Call`, `ast.ClassDef`.
+		The field has type `list[ast.keyword]` on `ast.Call` and `ast.ClassDef`.
 
 		Parameters
 		----------
@@ -1230,7 +1233,7 @@ class Grab:
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.BinOp`, `ast.Compare`.
+		The field has type `ast.expr` on `ast.BinOp` and `ast.Compare`.
 
 		Parameters
 		----------
@@ -1391,9 +1394,9 @@ class Grab:
 		The field has type `ast.Name` on `ast.TypeAlias`.
 
 		The field has type `str` on `ast.AsyncFunctionDef`, `ast.ClassDef`, `ast.FunctionDef`,
-		`ast.ParamSpec`, `ast.TypeVar`, `ast.TypeVarTuple`, `ast.alias`.
+		`ast.ParamSpec`, `ast.TypeVar`, `ast.TypeVarTuple`, and `ast.alias`.
 
-		The field has type `str | None` on `ast.ExceptHandler`, `ast.MatchAs`, `ast.MatchStar`.
+		The field has type `str | None` on `ast.ExceptHandler`, `ast.MatchAs`, and `ast.MatchStar`.
 
 		Parameters
 		----------
@@ -1421,9 +1424,9 @@ class Grab:
 
 		(AI generated docstring)
 
-		The field has type `list[ast.alias]` on `ast.Import`, `ast.ImportFrom`.
+		The field has type `list[ast.alias]` on `ast.Import` and `ast.ImportFrom`.
 
-		The field has type `list[str]` on `ast.Global`, `ast.Nonlocal`.
+		The field has type `list[str]` on `ast.Global` and `ast.Nonlocal`.
 
 		Parameters
 		----------
@@ -1453,7 +1456,7 @@ class Grab:
 
 		The field has type `ast.boolop` on `ast.BoolOp`.
 
-		The field has type `ast.operator` on `ast.AugAssign`, `ast.BinOp`.
+		The field has type `ast.operator` on `ast.AugAssign` and `ast.BinOp`.
 
 		The field has type `ast.unaryop` on `ast.UnaryOp`.
 
@@ -1567,7 +1570,7 @@ class Grab:
 		The field has type `ast.expr` on `ast.IfExp`.
 
 		The field has type `list[ast.stmt]` on `ast.AsyncFor`, `ast.For`, `ast.If`, `ast.Try`,
-		`ast.TryStar`, `ast.While`.
+		`ast.TryStar`, and `ast.While`.
 
 		Parameters
 		----------
@@ -1624,7 +1627,7 @@ class Grab:
 		(AI generated docstring)
 
 		The field has type `list[ast.pattern]` on `ast.MatchClass`, `ast.MatchMapping`, `ast.MatchOr`,
-		`ast.MatchSequence`.
+		and `ast.MatchSequence`.
 
 		Parameters
 		----------
@@ -1706,7 +1709,7 @@ class Grab:
 
 		The field has type `ast.expr` on `ast.FunctionType`.
 
-		The field has type `ast.expr | None` on `ast.AsyncFunctionDef`, `ast.FunctionDef`.
+		The field has type `ast.expr | None` on `ast.AsyncFunctionDef` and `ast.FunctionDef`.
 
 		Parameters
 		----------
@@ -1920,10 +1923,10 @@ class Grab:
 
 		The field has type `ast.Name` on `ast.NamedExpr`.
 
-		The field has type `ast.Name | ast.Attribute | ast.Subscript` on `ast.AnnAssign`,
+		The field has type `ast.Name | ast.Attribute | ast.Subscript` on `ast.AnnAssign` and
 		`ast.AugAssign`.
 
-		The field has type `ast.expr` on `ast.AsyncFor`, `ast.For`, `ast.comprehension`.
+		The field has type `ast.expr` on `ast.AsyncFor`, `ast.For`, and `ast.comprehension`.
 
 		Parameters
 		----------
@@ -1949,7 +1952,7 @@ class Grab:
 
 		(AI generated docstring)
 
-		The field has type `list[ast.expr]` on `ast.Assign`, `ast.Delete`.
+		The field has type `list[ast.expr]` on `ast.Assign` and `ast.Delete`.
 
 		Parameters
 		----------
@@ -1975,7 +1978,7 @@ class Grab:
 
 		(AI generated docstring)
 
-		The field has type `ast.expr` on `ast.Assert`, `ast.If`, `ast.IfExp`, `ast.While`.
+		The field has type `ast.expr` on `ast.Assert`, `ast.If`, `ast.IfExp`, and `ast.While`.
 
 		Parameters
 		----------
@@ -2028,7 +2031,7 @@ class Grab:
 		(AI generated docstring)
 
 		The field has type `str | None` on `ast.Assign`, `ast.AsyncFor`, `ast.AsyncFunctionDef`,
-		`ast.AsyncWith`, `ast.For`, `ast.FunctionDef`, `ast.With`, `ast.arg`.
+		`ast.AsyncWith`, `ast.For`, `ast.FunctionDef`, `ast.With`, and `ast.arg`.
 
 		Parameters
 		----------
@@ -2087,7 +2090,7 @@ class Grab:
 		(AI generated docstring)
 
 		The field has type `list[ast.type_param]` on `ast.AsyncFunctionDef`, `ast.ClassDef`,
-		`ast.FunctionDef`, `ast.TypeAlias`.
+		`ast.FunctionDef`, and `ast.TypeAlias`.
 
 		Parameters
 		----------
@@ -2146,10 +2149,10 @@ class Grab:
 
 		The field has type `ast.expr` on `ast.Assign`, `ast.Attribute`, `ast.AugAssign`, `ast.Await`,
 		`ast.DictComp`, `ast.Expr`, `ast.FormattedValue`, `ast.Interpolation`, `ast.MatchValue`,
-		`ast.NamedExpr`, `ast.Starred`, `ast.Subscript`, `ast.TypeAlias`, `ast.YieldFrom`,
+		`ast.NamedExpr`, `ast.Starred`, `ast.Subscript`, `ast.TypeAlias`, `ast.YieldFrom`, and
 		`ast.keyword`.
 
-		The field has type `ast.expr | None` on `ast.AnnAssign`, `ast.Return`, `ast.Yield`.
+		The field has type `ast.expr | None` on `ast.AnnAssign`, `ast.Return`, and `ast.Yield`.
 
 		The field has type `ast_ConstantValue` on `ast.Constant`.
 
@@ -2179,7 +2182,7 @@ class Grab:
 
 		(AI generated docstring)
 
-		The field has type `list[ast.expr]` on `ast.BoolOp`, `ast.Dict`, `ast.JoinedStr`,
+		The field has type `list[ast.expr]` on `ast.BoolOp`, `ast.Dict`, `ast.JoinedStr`, and
 		`ast.TemplateStr`.
 
 		Parameters

@@ -15,13 +15,12 @@ class Be:
 	"""A comprehensive suite of functions for AST class identification and type narrowing.
 
 	`class` `Be` has a method for each `ast.AST` subclass, also called "node type", to perform type
-	checking while enabling compile-time type narrowing through `TypeIs` annotations. This tool
-	forms the foundation of type-safe AST analysis and transformation throughout astToolkit.
+	checking while enabling compile-time type narrowing through `TypeIs` annotations. This tool forms
+	the foundation of type-safe AST analysis and transformation throughout astToolkit.
 
-	Each method takes an `ast.AST` node and returns a `TypeIs` that confirms both runtime type
-	safety and enables static type checkers to narrow the node type in conditional contexts. This
-	eliminates the need for unsafe casting while providing comprehensive coverage of Python's AST
-	node hierarchy.
+	Each method takes an `ast.AST` node and returns a `TypeIs` that confirms both runtime type safety
+	and enables static type checkers to narrow the node type in conditional contexts. This eliminates
+	the need for unsafe casting while providing comprehensive coverage of Python's AST node hierarchy.
 
 	Methods correspond directly to Python AST node types, following the naming convention of the AST
 	classes themselves. Coverage includes expression nodes (`Add`, `Call`, `Name`), statement nodes
@@ -29,42 +28,42 @@ class Be:
 	(`Module`, `arguments`, `keyword`).
 
 	The `class` is the primary type-checker in the antecedent-action pattern, where predicates
-	identify target nodes and actions, uh... act on nodes and their attributes. Type guards from
-	this class are commonly used as building blocks in `IfThis` predicates and directly as
-	`findThis` parameters in visitor classes.
+	identify target nodes and actions, uh... act on nodes and their attributes. Type guards from this
+	class are commonly used as building blocks in `IfThis` predicates and directly as `findThis`
+	parameters in visitor classes.
 
 	Parameters
 	----------
-	node: ast.AST
+	node : ast.AST
 		AST node to test for specific type membership
 
 	Returns
 	-------
-	typeIs: TypeIs
+	typeIs : TypeIs
 		`TypeIs` enabling both runtime validation and static type narrowing
 
 	Examples
 	--------
 	Type-safe node processing with automatic type narrowing:
 
-	```python
+		```python
 		if Be.FunctionDef(node):
-			functionName = node.name  # Type-safe access to name attribute parameterCount =
-			len(node.args.args)
-	```
+			functionName = node.name  # Type-safe access to name attribute
+			parameterCount = len(node.args.args)
+		```
 
 	Using type guards in visitor patterns:
 
-	```python
+		```python
 		NodeTourist(Be.Return, Then.extractIt(DOT.value)).visit(functionNode)
-	```
+		```
 
 	Type-safe access to attributes of specific node types:
 
-	```python
+		```python
 		if Be.Call(node) and Be.Name(node.func):
 			callableName = node.func.id  # Type-safe access to function name
-	```
+		```
 	"""
 
 	@staticmethod
@@ -79,8 +78,8 @@ class Be:
 	def Add(node: ast.AST) -> TypeIs[ast.Add]:
 		"""`Be.Add` matches `class` `ast.Add`.
 
-		This `class` is associated with Python delimiters '+=' and Python operators '+'.
-		It is a subclass of `ast.operator`.
+		This `class` is associated with Python delimiters '+=' and Python operators '+'. It is a
+		subclass of `ast.operator`.
 
 		It has no AST fields.
 		"""
@@ -90,8 +89,7 @@ class Be:
 	class alias:
 		"""`Be.alias` matches `class` `ast.alias`.
 
-		This `class` is associated with Python keywords `as`.
-		It is a subclass of `ast.AST`.
+		This `class` is associated with Python keywords `as`. It is a subclass of `ast.AST`.
 
 		Its AST fields are
 		- `name : str`
@@ -121,8 +119,7 @@ class Be:
 	def And(node: ast.AST) -> TypeIs[ast.And]:
 		"""`Be.And` matches `class` `ast.And`.
 
-		This `class` is associated with Python keywords `and`.
-		It is a subclass of `ast.boolop`.
+		This `class` is associated with Python keywords `and`. It is a subclass of `ast.boolop`.
 
 		It has no AST fields.
 		"""
@@ -132,8 +129,7 @@ class Be:
 	class AnnAssign:
 		"""`Be.AnnAssign`, ***Ann***otated ***Assign***ment, matches `class` `ast.AnnAssign`.
 
-		This `class` is associated with Python delimiters ':, ='.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python delimiters ':, ='. It is a subclass of `ast.stmt`.
 
 		Its AST fields are
 		- `target : ast.Name | ast.Attribute | ast.Subscript`
@@ -220,8 +216,7 @@ class Be:
 	class arguments:
 		"""`Be.arguments` matches `class` `ast.arguments`.
 
-		This `class` is associated with Python delimiters ','.
-		It is a subclass of `ast.AST`.
+		This `class` is associated with Python delimiters ','. It is a subclass of `ast.AST`.
 
 		Its AST fields are
 		- `posonlyargs : list[ast.arg]`
@@ -296,8 +291,7 @@ class Be:
 	class Assert:
 		"""`Be.Assert` matches `class` `ast.Assert`.
 
-		This `class` is associated with Python keywords `assert`.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `assert`. It is a subclass of `ast.stmt`.
 
 		Its AST fields are
 		- `test : ast.expr`
@@ -327,8 +321,7 @@ class Be:
 	class Assign:
 		"""`Be.Assign` matches `class` `ast.Assign`.
 
-		This `class` is associated with Python delimiters '='.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python delimiters '='. It is a subclass of `ast.stmt`.
 
 		Its AST fields are
 		- `targets : Sequence[ast.expr]`
@@ -365,9 +358,13 @@ class Be:
 
 	@staticmethod
 	def AST(node: ast.AST) -> TypeIs[ast.AST]:
-		"""`Be.AST`, Abstract Syntax Tree, matches any of `class` `ast.AST` | `ast.alias` | `ast.arg` | `ast.arguments` | `ast.boolop` | `ast.cmpop` | `ast.comprehension` | `ast.excepthandler` | `ast.expr` | `ast.expr_context` | `ast.keyword` | `ast.match_case` | `ast.mod` | `ast.operator` | `ast.pattern` | `ast.slice` | `ast.stmt` | `ast.type_ignore` | `ast.type_param` | `ast.unaryop` | `ast.withitem`.
+		"""`Be.AST`, Abstract Syntax Tree, matches `class` `ast.AST` and its subclasses.
 
-		It is a subclass of `ast.object`.
+		`ast.AST` includes `ast.alias`, `ast.arg`, `ast.arguments`, `ast.boolop`, `ast.cmpop`,
+		`ast.comprehension`, `ast.excepthandler`, `ast.expr`, `ast.expr_context`, `ast.keyword`,
+		`ast.match_case`, `ast.mod`, `ast.operator`, `ast.pattern`, `ast.slice`, `ast.stmt`,
+		`ast.type_ignore`, `ast.type_param`, `ast.unaryop`, and `ast.withitem`. It is a subclass of
+		`ast.object`.
 
 		It has no AST fields.
 		"""
@@ -377,8 +374,8 @@ class Be:
 	class AsyncFor:
 		"""`Be.AsyncFor`, ***Async***hronous For loop, matches `class` `ast.AsyncFor`.
 
-		This `class` is associated with Python keywords `async for` and Python delimiters ':'.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `async for` and Python delimiters ':'. It is a
+		subclass of `ast.stmt`.
 
 		Its AST fields are
 		- `target : ast.expr`
@@ -435,8 +432,8 @@ class Be:
 	class AsyncFunctionDef:
 		"""`Be.AsyncFunctionDef`, ***Async***hronous Function ***Def***inition, matches `class` `ast.AsyncFunctionDef`.
 
-		This `class` is associated with Python keywords `async def` and Python delimiters ':'.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `async def` and Python delimiters ':'. It is a
+		subclass of `ast.stmt`.
 
 		Its AST fields are
 		- `name : str`
@@ -511,8 +508,8 @@ class Be:
 	class AsyncWith:
 		"""`Be.AsyncWith`, ***Async***hronous With statement, matches `class` `ast.AsyncWith`.
 
-		This `class` is associated with Python keywords `async with` and Python delimiters ':'.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `async with` and Python delimiters ':'. It is
+		a subclass of `ast.stmt`.
 
 		Its AST fields are
 		- `items : list[ast.withitem]`
@@ -551,8 +548,7 @@ class Be:
 	class Attribute:
 		"""`Be.Attribute` matches `class` `ast.Attribute`.
 
-		This `class` is associated with Python delimiters '.'.
-		It is a subclass of `ast.expr`.
+		This `class` is associated with Python delimiters '.'. It is a subclass of `ast.expr`.
 
 		Its AST fields are
 		- `value : ast.expr`
@@ -591,8 +587,8 @@ class Be:
 	class AugAssign:
 		"""`Be.AugAssign`, ***Aug***mented ***Assign***ment, matches `class` `ast.AugAssign`.
 
-		This `class` is associated with Python delimiters '+=, -=, *=, @=, /=, //=, %=, **=, |=, &=, ^=, <<=, >>='.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python delimiters '+=, -=, *=, @=, /=, //=, %=, **=, |=, &=,
+		^=, <<=, >>='. It is a subclass of `ast.stmt`.
 
 		Its AST fields are
 		- `target : ast.Name | ast.Attribute | ast.Subscript`
@@ -631,8 +627,7 @@ class Be:
 	class Await:
 		"""`Be.Await`, ***Await*** the asynchronous operation, matches `class` `ast.Await`.
 
-		This `class` is associated with Python keywords `await`.
-		It is a subclass of `ast.expr`.
+		This `class` is associated with Python keywords `await`. It is a subclass of `ast.expr`.
 
 		Its AST field is `value : ast.expr`.
 		"""
@@ -691,8 +686,7 @@ class Be:
 	def BitAnd(node: ast.AST) -> TypeIs[ast.BitAnd]:
 		"""`Be.BitAnd`, ***Bit***wise And, matches `class` `ast.BitAnd`.
 
-		This `class` is associated with Python operators '&'.
-		It is a subclass of `ast.operator`.
+		This `class` is associated with Python operators '&'. It is a subclass of `ast.operator`.
 
 		It has no AST fields.
 		"""
@@ -702,8 +696,7 @@ class Be:
 	def BitOr(node: ast.AST) -> TypeIs[ast.BitOr]:
 		"""`Be.BitOr`, ***Bit***wise Or, matches `class` `ast.BitOr`.
 
-		This `class` is associated with Python operators '|'.
-		It is a subclass of `ast.operator`.
+		This `class` is associated with Python operators '|'. It is a subclass of `ast.operator`.
 
 		It has no AST fields.
 		"""
@@ -713,8 +706,7 @@ class Be:
 	def BitXor(node: ast.AST) -> TypeIs[ast.BitXor]:
 		"""`Be.BitXor`, ***Bit***wise e***X***clusive Or, matches `class` `ast.BitXor`.
 
-		This `class` is associated with Python operators '^'.
-		It is a subclass of `ast.operator`.
+		This `class` is associated with Python operators '^'. It is a subclass of `ast.operator`.
 
 		It has no AST fields.
 		"""
@@ -752,9 +744,9 @@ class Be:
 
 	@staticmethod
 	def boolop(node: ast.AST) -> TypeIs[ast.boolop]:
-		"""`Be.boolop`, ***bool***ean ***op***erator, matches any of `class` `ast.boolop` | `ast.And` | `ast.Or`.
+		"""`Be.boolop`, ***bool***ean ***op***erator, matches `class` `ast.boolop` and its subclasses.
 
-		It is a subclass of `ast.AST`.
+		`ast.boolop` includes `ast.And` and `ast.Or`. It is a subclass of `ast.AST`.
 
 		It has no AST fields.
 		"""
@@ -764,8 +756,7 @@ class Be:
 	def Break(node: ast.AST) -> TypeIs[ast.Break]:
 		"""`Be.Break` matches `class` `ast.Break`.
 
-		This `class` is associated with Python keywords `break`.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `break`. It is a subclass of `ast.stmt`.
 
 		It has no AST fields.
 		"""
@@ -775,8 +766,7 @@ class Be:
 	class Call:
 		"""`Be.Call` matches `class` `ast.Call`.
 
-		This `class` is associated with Python delimiters '()'.
-		It is a subclass of `ast.expr`.
+		This `class` is associated with Python delimiters '()'. It is a subclass of `ast.expr`.
 
 		Its AST fields are
 		- `func : ast.expr`
@@ -815,8 +805,8 @@ class Be:
 	class ClassDef:
 		"""`Be.ClassDef`, ***Class*** ***Def***inition, matches `class` `ast.ClassDef`.
 
-		This `class` is associated with Python keywords `class` and Python delimiters ':'.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `class` and Python delimiters ':'. It is a
+		subclass of `ast.stmt`.
 
 		Its AST fields are
 		- `name : str`
@@ -880,9 +870,10 @@ class Be:
 
 	@staticmethod
 	def cmpop(node: ast.AST) -> TypeIs[ast.cmpop]:
-		"""`Be.cmpop`, ***c***o***mp***arison ***op***erator, matches any of `class` `ast.cmpop` | `ast.Eq` | `ast.Gt` | `ast.GtE` | `ast.In` | `ast.Is` | `ast.IsNot` | `ast.Lt` | `ast.LtE` | `ast.NotEq` | `ast.NotIn`.
+		"""`Be.cmpop`, ***c***o***mp***arison ***op***erator, matches `class` `ast.cmpop` and its subclasses.
 
-		It is a subclass of `ast.AST`.
+		`ast.cmpop` includes `ast.Eq`, `ast.Gt`, `ast.GtE`, `ast.In`, `ast.Is`, `ast.IsNot`, `ast.Lt`,
+		`ast.LtE`, `ast.NotEq`, and `ast.NotIn`. It is a subclass of `ast.AST`.
 
 		It has no AST fields.
 		"""
@@ -1009,8 +1000,7 @@ class Be:
 	def Continue(node: ast.AST) -> TypeIs[ast.Continue]:
 		"""`Be.Continue` matches `class` `ast.Continue`.
 
-		This `class` is associated with Python keywords `continue`.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `continue`. It is a subclass of `ast.stmt`.
 
 		It has no AST fields.
 		"""
@@ -1030,8 +1020,7 @@ class Be:
 	class Delete:
 		"""`Be.Delete` matches `class` `ast.Delete`.
 
-		This `class` is associated with Python keywords `del`.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `del`. It is a subclass of `ast.stmt`.
 
 		Its AST field is `targets : Sequence[ast.expr]`.
 		"""
@@ -1051,8 +1040,7 @@ class Be:
 	class Dict:
 		"""`Be.Dict`, ***Dict***ionary, matches `class` `ast.Dict`.
 
-		This `class` is associated with Python delimiters '{}'.
-		It is a subclass of `ast.expr`.
+		This `class` is associated with Python delimiters '{}'. It is a subclass of `ast.expr`.
 
 		Its AST fields are
 		- `keys : Sequence[ast.expr | None]`
@@ -1082,8 +1070,7 @@ class Be:
 	class DictComp:
 		"""`Be.DictComp`, ***Dict***ionary ***c***o***mp***rehension, matches `class` `ast.DictComp`.
 
-		This `class` is associated with Python delimiters '{}'.
-		It is a subclass of `ast.expr`.
+		This `class` is associated with Python delimiters '{}'. It is a subclass of `ast.expr`.
 
 		Its AST fields are
 		- `key : ast.expr`
@@ -1122,8 +1109,8 @@ class Be:
 	def Div(node: ast.AST) -> TypeIs[ast.Div]:
 		"""`Be.Div`, ***Div***ision, matches `class` `ast.Div`.
 
-		This `class` is associated with Python delimiters '/=' and Python operators '/'.
-		It is a subclass of `ast.operator`.
+		This `class` is associated with Python delimiters '/=' and Python operators '/'. It is a
+		subclass of `ast.operator`.
 
 		It has no AST fields.
 		"""
@@ -1133,8 +1120,7 @@ class Be:
 	def Eq(node: ast.AST) -> TypeIs[ast.Eq]:
 		"""`Be.Eq`, is ***Eq***ual to, matches `class` `ast.Eq`.
 
-		This `class` is associated with Python operators '=='.
-		It is a subclass of `ast.cmpop`.
+		This `class` is associated with Python operators '=='. It is a subclass of `ast.cmpop`.
 
 		It has no AST fields.
 		"""
@@ -1144,8 +1130,8 @@ class Be:
 	class ExceptHandler:
 		"""`Be.ExceptHandler`, ***Except***ion ***Handler***, matches `class` `ast.ExceptHandler`.
 
-		This `class` is associated with Python keywords `except`.
-		It is a subclass of `ast.excepthandler`.
+		This `class` is associated with Python keywords `except`. It is a subclass of
+		`ast.excepthandler`.
 
 		Its AST fields are
 		- `type : ast.expr | None`
@@ -1182,9 +1168,9 @@ class Be:
 
 	@staticmethod
 	def excepthandler(node: ast.AST) -> TypeIs[ast.excepthandler]:
-		"""`Be.excepthandler`, ***except***ion ***handler***, matches any of `class` `ast.excepthandler` | `ast.ExceptHandler`.
+		"""`Be.excepthandler`, ***except***ion ***handler***, matches `class` `ast.excepthandler` and its subclasses.
 
-		It is a subclass of `ast.AST`.
+		`ast.excepthandler` includes `ast.ExceptHandler`. It is a subclass of `ast.AST`.
 
 		It has no AST fields.
 		"""
@@ -1212,9 +1198,14 @@ class Be:
 
 	@staticmethod
 	def expr(node: ast.AST) -> TypeIs[ast.expr]:
-		"""`Be.expr`, ***expr***ession, matches any of `class` `ast.expr` | `ast.Attribute` | `ast.Await` | `ast.BinOp` | `ast.BoolOp` | `ast.Call` | `ast.Compare` | `ast.Constant` | `ast.Dict` | `ast.DictComp` | `ast.FormattedValue` | `ast.GeneratorExp` | `ast.IfExp` | `ast.Interpolation` | `ast.JoinedStr` | `ast.Lambda` | `ast.List` | `ast.ListComp` | `ast.Name` | `ast.NamedExpr` | `ast.Set` | `ast.SetComp` | `ast.Slice` | `ast.Starred` | `ast.Subscript` | `ast.TemplateStr` | `ast.Tuple` | `ast.UnaryOp` | `ast.Yield` | `ast.YieldFrom`.
+		"""`Be.expr`, ***expr***ession, matches `class` `ast.expr` and its subclasses.
 
-		It is a subclass of `ast.AST`.
+		`ast.expr` includes `ast.Attribute`, `ast.Await`, `ast.BinOp`, `ast.BoolOp`, `ast.Call`,
+		`ast.Compare`, `ast.Constant`, `ast.Dict`, `ast.DictComp`, `ast.FormattedValue`,
+		`ast.GeneratorExp`, `ast.IfExp`, `ast.Interpolation`, `ast.JoinedStr`, `ast.Lambda`,
+		`ast.List`, `ast.ListComp`, `ast.Name`, `ast.NamedExpr`, `ast.Set`, `ast.SetComp`,
+		`ast.Slice`, `ast.Starred`, `ast.Subscript`, `ast.TemplateStr`, `ast.Tuple`, `ast.UnaryOp`,
+		`ast.Yield`, and `ast.YieldFrom`. It is a subclass of `ast.AST`.
 
 		It has no AST fields.
 		"""
@@ -1222,9 +1213,10 @@ class Be:
 
 	@staticmethod
 	def expr_context(node: ast.AST) -> TypeIs[ast.expr_context]:
-		"""`Be.expr_context`, ***expr***ession ***context***, matches any of `class` `ast.expr_context` | `ast.AugLoad` | `ast.AugStore` | `ast.Del` | `ast.Load` | `ast.Param` | `ast.Store`.
+		"""`Be.expr_context`, ***expr***ession ***context***, matches `class` `ast.expr_context` and its subclasses.
 
-		It is a subclass of `ast.AST`.
+		`ast.expr_context` includes `ast.AugLoad`, `ast.AugStore`, `ast.Del`, `ast.Load`, `ast.Param`,
+		and `ast.Store`. It is a subclass of `ast.AST`.
 
 		It has no AST fields.
 		"""
@@ -1254,8 +1246,8 @@ class Be:
 	def FloorDiv(node: ast.AST) -> TypeIs[ast.FloorDiv]:
 		"""`Be.FloorDiv`, Floor ***Div***ision, matches `class` `ast.FloorDiv`.
 
-		This `class` is associated with Python delimiters '//=' and Python operators '//'.
-		It is a subclass of `ast.operator`.
+		This `class` is associated with Python delimiters '//=' and Python operators '//'. It is a
+		subclass of `ast.operator`.
 
 		It has no AST fields.
 		"""
@@ -1265,8 +1257,8 @@ class Be:
 	class For:
 		"""`Be.For` matches `class` `ast.For`.
 
-		This `class` is associated with Python keywords `for` and Python delimiters ':'.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `for` and Python delimiters ':'. It is a
+		subclass of `ast.stmt`.
 
 		Its AST fields are
 		- `target : ast.expr`
@@ -1323,8 +1315,7 @@ class Be:
 	class FormattedValue:
 		"""`Be.FormattedValue` matches `class` `ast.FormattedValue`.
 
-		This `class` is associated with Python delimiters '{}'.
-		It is a subclass of `ast.expr`.
+		This `class` is associated with Python delimiters '{}'. It is a subclass of `ast.expr`.
 
 		Its AST fields are
 		- `value : ast.expr`
@@ -1363,8 +1354,8 @@ class Be:
 	class FunctionDef:
 		"""`Be.FunctionDef`, Function ***Def***inition, matches `class` `ast.FunctionDef`.
 
-		This `class` is associated with Python keywords `def` and Python delimiters '()'.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `def` and Python delimiters '()'. It is a
+		subclass of `ast.stmt`.
 
 		Its AST fields are
 		- `name : str`
@@ -1499,8 +1490,7 @@ class Be:
 	class Global:
 		"""`Be.Global` matches `class` `ast.Global`.
 
-		This `class` is associated with Python keywords `global`.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `global`. It is a subclass of `ast.stmt`.
 
 		Its AST field is `names : list[str]`.
 		"""
@@ -1520,8 +1510,7 @@ class Be:
 	def Gt(node: ast.AST) -> TypeIs[ast.Gt]:
 		"""`Be.Gt`, is ***G***reater ***t***han, matches `class` `ast.Gt`.
 
-		This `class` is associated with Python operators '>'.
-		It is a subclass of `ast.cmpop`.
+		This `class` is associated with Python operators '>'. It is a subclass of `ast.cmpop`.
 
 		It has no AST fields.
 		"""
@@ -1531,8 +1520,7 @@ class Be:
 	def GtE(node: ast.AST) -> TypeIs[ast.GtE]:
 		"""`Be.GtE`, is ***G***reater ***t***han or ***E***qual to, matches `class` `ast.GtE`.
 
-		This `class` is associated with Python operators '>='.
-		It is a subclass of `ast.cmpop`.
+		This `class` is associated with Python operators '>='. It is a subclass of `ast.cmpop`.
 
 		It has no AST fields.
 		"""
@@ -1542,8 +1530,8 @@ class Be:
 	class If:
 		"""`Be.If` matches `class` `ast.If`.
 
-		This `class` is associated with Python keywords `if` and Python delimiters ':'.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `if` and Python delimiters ':'. It is a
+		subclass of `ast.stmt`.
 
 		Its AST fields are
 		- `test : ast.expr`
@@ -1582,8 +1570,7 @@ class Be:
 	class IfExp:
 		"""`Be.IfExp`, If ***Exp***ression, matches `class` `ast.IfExp`.
 
-		This `class` is associated with Python keywords `if`.
-		It is a subclass of `ast.expr`.
+		This `class` is associated with Python keywords `if`. It is a subclass of `ast.expr`.
 
 		Its AST fields are
 		- `test : ast.expr`
@@ -1622,8 +1609,7 @@ class Be:
 	class Import:
 		"""`Be.Import` matches `class` `ast.Import`.
 
-		This `class` is associated with Python keywords `import`.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `import`. It is a subclass of `ast.stmt`.
 
 		Its AST fields are
 		- `names : list[ast.alias]`
@@ -1655,8 +1641,7 @@ class Be:
 	class ImportFrom:
 		"""`Be.ImportFrom` matches `class` `ast.ImportFrom`.
 
-		This `class` is associated with Python keywords `import`.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `import`. It is a subclass of `ast.stmt`.
 
 		Its AST fields are
 		- `module : str | None`
@@ -1706,8 +1691,7 @@ class Be:
 	def In(node: ast.AST) -> TypeIs[ast.In]:
 		"""`Be.In` matches `class` `ast.In`.
 
-		This `class` is associated with Python keywords `in`.
-		It is a subclass of `ast.cmpop`.
+		This `class` is associated with Python keywords `in`. It is a subclass of `ast.cmpop`.
 
 		It has no AST fields.
 		"""
@@ -1741,7 +1725,7 @@ class Be:
 
 		Its AST fields are
 		- `value : ast.expr`
-		- `str : builtins.str`
+		- `str : str`
 		- `conversion : int`
 		- `format_spec : ast.expr | None`
 		"""
@@ -1785,8 +1769,7 @@ class Be:
 	def Invert(node: ast.AST) -> TypeIs[ast.Invert]:
 		"""`Be.Invert` matches `class` `ast.Invert`.
 
-		This `class` is associated with Python operators '~'.
-		It is a subclass of `ast.unaryop`.
+		This `class` is associated with Python operators '~'. It is a subclass of `ast.unaryop`.
 
 		It has no AST fields.
 		"""
@@ -1796,8 +1779,7 @@ class Be:
 	def Is(node: ast.AST) -> TypeIs[ast.Is]:
 		"""`Be.Is` matches `class` `ast.Is`.
 
-		This `class` is associated with Python keywords `is`.
-		It is a subclass of `ast.cmpop`.
+		This `class` is associated with Python keywords `is`. It is a subclass of `ast.cmpop`.
 
 		It has no AST fields.
 		"""
@@ -1807,8 +1789,7 @@ class Be:
 	def IsNot(node: ast.AST) -> TypeIs[ast.IsNot]:
 		"""`Be.IsNot` matches `class` `ast.IsNot`.
 
-		This `class` is associated with Python keywords `is not`.
-		It is a subclass of `ast.cmpop`.
+		This `class` is associated with Python keywords `is not`. It is a subclass of `ast.cmpop`.
 
 		It has no AST fields.
 		"""
@@ -1838,8 +1819,7 @@ class Be:
 	class keyword:
 		"""`Be.keyword` matches `class` `ast.keyword`.
 
-		This `class` is associated with Python delimiters '='.
-		It is a subclass of `ast.AST`.
+		This `class` is associated with Python delimiters '='. It is a subclass of `ast.AST`.
 
 		Its AST fields are
 		- `arg : str | None`
@@ -1869,8 +1849,8 @@ class Be:
 	class Lambda:
 		"""`Be.Lambda`, Lambda function, matches `class` `ast.Lambda`.
 
-		This `class` is associated with Python keywords `lambda` and Python delimiters ':'.
-		It is a subclass of `ast.expr`.
+		This `class` is associated with Python keywords `lambda` and Python delimiters ':'. It is a
+		subclass of `ast.expr`.
 
 		Its AST fields are
 		- `args : ast.arguments`
@@ -1900,8 +1880,7 @@ class Be:
 	class List:
 		"""`Be.List` matches `class` `ast.List`.
 
-		This `class` is associated with Python delimiters '[]'.
-		It is a subclass of `ast.expr`.
+		This `class` is associated with Python delimiters '[]'. It is a subclass of `ast.expr`.
 
 		Its AST fields are
 		- `elts : Sequence[ast.expr]`
@@ -1931,8 +1910,7 @@ class Be:
 	class ListComp:
 		"""`Be.ListComp`, List ***c***o***mp***rehension, matches `class` `ast.ListComp`.
 
-		This `class` is associated with Python delimiters '[]'.
-		It is a subclass of `ast.expr`.
+		This `class` is associated with Python delimiters '[]'. It is a subclass of `ast.expr`.
 
 		Its AST fields are
 		- `elt : ast.expr`
@@ -1972,8 +1950,8 @@ class Be:
 	def LShift(node: ast.AST) -> TypeIs[ast.LShift]:
 		"""`Be.LShift`, ***L***eft Shift, matches `class` `ast.LShift`.
 
-		This `class` is associated with Python delimiters '<<=' and Python operators '<<'.
-		It is a subclass of `ast.operator`.
+		This `class` is associated with Python delimiters '<<=' and Python operators '<<'. It is a
+		subclass of `ast.operator`.
 
 		It has no AST fields.
 		"""
@@ -1983,8 +1961,7 @@ class Be:
 	def Lt(node: ast.AST) -> TypeIs[ast.Lt]:
 		"""`Be.Lt`, is ***L***ess ***t***han, matches `class` `ast.Lt`.
 
-		This `class` is associated with Python operators '<'.
-		It is a subclass of `ast.cmpop`.
+		This `class` is associated with Python operators '<'. It is a subclass of `ast.cmpop`.
 
 		It has no AST fields.
 		"""
@@ -1994,8 +1971,7 @@ class Be:
 	def LtE(node: ast.AST) -> TypeIs[ast.LtE]:
 		"""`Be.LtE`, is ***L***ess ***t***han or ***E***qual to, matches `class` `ast.LtE`.
 
-		This `class` is associated with Python operators '<='.
-		It is a subclass of `ast.cmpop`.
+		This `class` is associated with Python operators '<='. It is a subclass of `ast.cmpop`.
 
 		It has no AST fields.
 		"""
@@ -2005,8 +1981,7 @@ class Be:
 	class Match:
 		"""`Be.Match`, Match this, matches `class` `ast.Match`.
 
-		This `class` is associated with Python delimiters ':'.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python delimiters ':'. It is a subclass of `ast.stmt`.
 
 		Its AST fields are
 		- `subject : ast.expr`
@@ -2036,8 +2011,7 @@ class Be:
 	class match_case:
 		"""`Be.match_case`, match case, matches `class` `ast.match_case`.
 
-		This `class` is associated with Python delimiters ':'.
-		It is a subclass of `ast.AST`.
+		This `class` is associated with Python delimiters ':'. It is a subclass of `ast.AST`.
 
 		Its AST fields are
 		- `pattern : ast.pattern`
@@ -2076,8 +2050,7 @@ class Be:
 	class MatchAs:
 		"""`Be.MatchAs`, Match As, matches `class` `ast.MatchAs`.
 
-		This `class` is associated with Python delimiters ':'.
-		It is a subclass of `ast.pattern`.
+		This `class` is associated with Python delimiters ':'. It is a subclass of `ast.pattern`.
 
 		Its AST fields are
 		- `pattern : ast.pattern | None`
@@ -2107,8 +2080,7 @@ class Be:
 	class MatchClass:
 		"""`Be.MatchClass`, Match Class, matches `class` `ast.MatchClass`.
 
-		This `class` is associated with Python delimiters ':'.
-		It is a subclass of `ast.pattern`.
+		This `class` is associated with Python delimiters ':'. It is a subclass of `ast.pattern`.
 
 		Its AST fields are
 		- `cls : ast.expr`
@@ -2156,8 +2128,7 @@ class Be:
 	class MatchMapping:
 		"""`Be.MatchMapping`, Match Mapping, matches `class` `ast.MatchMapping`.
 
-		This `class` is associated with Python delimiters ':'.
-		It is a subclass of `ast.pattern`.
+		This `class` is associated with Python delimiters ':'. It is a subclass of `ast.pattern`.
 
 		Its AST fields are
 		- `keys : Sequence[ast.expr]`
@@ -2196,8 +2167,8 @@ class Be:
 	class MatchOr:
 		"""`Be.MatchOr`, Match this Or that, matches `class` `ast.MatchOr`.
 
-		This `class` is associated with Python delimiters ':' and Python operators '|'.
-		It is a subclass of `ast.pattern`.
+		This `class` is associated with Python delimiters ':' and Python operators '|'. It is a
+		subclass of `ast.pattern`.
 
 		Its AST field is `patterns : Sequence[ast.pattern]`.
 		"""
@@ -2217,8 +2188,7 @@ class Be:
 	class MatchSequence:
 		"""`Be.MatchSequence`, Match this Sequence, matches `class` `ast.MatchSequence`.
 
-		This `class` is associated with Python delimiters ':'.
-		It is a subclass of `ast.pattern`.
+		This `class` is associated with Python delimiters ':'. It is a subclass of `ast.pattern`.
 
 		Its AST field is `patterns : Sequence[ast.pattern]`.
 		"""
@@ -2238,8 +2208,7 @@ class Be:
 	class MatchSingleton:
 		"""`Be.MatchSingleton`, Match Singleton, matches `class` `ast.MatchSingleton`.
 
-		This `class` is associated with Python delimiters ':'.
-		It is a subclass of `ast.pattern`.
+		This `class` is associated with Python delimiters ':'. It is a subclass of `ast.pattern`.
 
 		Its AST field is `value : bool | None`.
 		"""
@@ -2259,8 +2228,8 @@ class Be:
 	class MatchStar:
 		"""`Be.MatchStar`, Match Star, matches `class` `ast.MatchStar`.
 
-		This `class` is associated with Python delimiters ':' and Python operators '*'.
-		It is a subclass of `ast.pattern`.
+		This `class` is associated with Python delimiters ':' and Python operators '*'. It is a
+		subclass of `ast.pattern`.
 
 		Its AST field is `name : str | None`.
 		"""
@@ -2280,8 +2249,7 @@ class Be:
 	class MatchValue:
 		"""`Be.MatchValue`, Match Value, matches `class` `ast.MatchValue`.
 
-		This `class` is associated with Python delimiters ':'.
-		It is a subclass of `ast.pattern`.
+		This `class` is associated with Python delimiters ':'. It is a subclass of `ast.pattern`.
 
 		Its AST field is `value : ast.expr`.
 		"""
@@ -2301,8 +2269,8 @@ class Be:
 	def MatMult(node: ast.AST) -> TypeIs[ast.MatMult]:
 		"""`Be.MatMult`, ***Mat***rix ***Mult***iplication, matches `class` `ast.MatMult`.
 
-		This `class` is associated with Python delimiters '@=' and Python operators '@'.
-		It is a subclass of `ast.operator`.
+		This `class` is associated with Python delimiters '@=' and Python operators '@'. It is a
+		subclass of `ast.operator`.
 
 		It has no AST fields.
 		"""
@@ -2312,8 +2280,8 @@ class Be:
 	def Mod(node: ast.AST) -> TypeIs[ast.Mod]:
 		"""`Be.Mod`, ***Mod***ulo, matches `class` `ast.Mod`.
 
-		This `class` is associated with Python delimiters '%=' and Python operators '%'.
-		It is a subclass of `ast.operator`.
+		This `class` is associated with Python delimiters '%=' and Python operators '%'. It is a
+		subclass of `ast.operator`.
 
 		It has no AST fields.
 		"""
@@ -2321,9 +2289,10 @@ class Be:
 
 	@staticmethod
 	def mod(node: ast.AST) -> TypeIs[ast.mod]:
-		"""`Be.mod`, ***mod***ule, matches any of `class` `ast.mod` | `ast.Expression` | `ast.FunctionType` | `ast.Interactive` | `ast.Module` | `ast.Suite`.
+		"""`Be.mod`, ***mod***ule, matches `class` `ast.mod` and its subclasses.
 
-		It is a subclass of `ast.AST`.
+		`ast.mod` includes `ast.Expression`, `ast.FunctionType`, `ast.Interactive`, `ast.Module`, and
+		`ast.Suite`. It is a subclass of `ast.AST`.
 
 		It has no AST fields.
 		"""
@@ -2363,8 +2332,8 @@ class Be:
 	def Mult(node: ast.AST) -> TypeIs[ast.Mult]:
 		"""`Be.Mult`, ***Mult***iplication, matches `class` `ast.Mult`.
 
-		This `class` is associated with Python delimiters '*=' and Python operators '*'.
-		It is a subclass of `ast.operator`.
+		This `class` is associated with Python delimiters '*=' and Python operators '*'. It is a
+		subclass of `ast.operator`.
 
 		It has no AST fields.
 		"""
@@ -2404,8 +2373,7 @@ class Be:
 	class NamedExpr:
 		"""`Be.NamedExpr`, Named ***Expr***ession, matches `class` `ast.NamedExpr`.
 
-		This `class` is associated with Python operators ':='.
-		It is a subclass of `ast.expr`.
+		This `class` is associated with Python operators ':='. It is a subclass of `ast.expr`.
 
 		Its AST fields are
 		- `target : ast.Name`
@@ -2435,8 +2403,7 @@ class Be:
 	class Nonlocal:
 		"""`Be.Nonlocal` matches `class` `ast.Nonlocal`.
 
-		This `class` is associated with Python keywords `nonlocal`.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `nonlocal`. It is a subclass of `ast.stmt`.
 
 		Its AST field is `names : list[str]`.
 		"""
@@ -2456,8 +2423,7 @@ class Be:
 	def Not(node: ast.AST) -> TypeIs[ast.Not]:
 		"""`Be.Not` matches `class` `ast.Not`.
 
-		This `class` is associated with Python keywords `not`.
-		It is a subclass of `ast.unaryop`.
+		This `class` is associated with Python keywords `not`. It is a subclass of `ast.unaryop`.
 
 		It has no AST fields.
 		"""
@@ -2467,8 +2433,7 @@ class Be:
 	def NotEq(node: ast.AST) -> TypeIs[ast.NotEq]:
 		"""`Be.NotEq`, is Not ***Eq***ual to, matches `class` `ast.NotEq`.
 
-		This `class` is associated with Python operators '!='.
-		It is a subclass of `ast.cmpop`.
+		This `class` is associated with Python operators '!='. It is a subclass of `ast.cmpop`.
 
 		It has no AST fields.
 		"""
@@ -2478,8 +2443,7 @@ class Be:
 	def NotIn(node: ast.AST) -> TypeIs[ast.NotIn]:
 		"""`Be.NotIn`, is Not ***In***cluded in or does Not have membership In, matches `class` `ast.NotIn`.
 
-		This `class` is associated with Python keywords `not in`.
-		It is a subclass of `ast.cmpop`.
+		This `class` is associated with Python keywords `not in`. It is a subclass of `ast.cmpop`.
 
 		It has no AST fields.
 		"""
@@ -2487,9 +2451,11 @@ class Be:
 
 	@staticmethod
 	def operator(node: ast.AST) -> TypeIs[ast.operator]:
-		"""`Be.operator` matches any of `class` `ast.operator` | `ast.Add` | `ast.BitAnd` | `ast.BitOr` | `ast.BitXor` | `ast.Div` | `ast.FloorDiv` | `ast.LShift` | `ast.MatMult` | `ast.Mod` | `ast.Mult` | `ast.Pow` | `ast.RShift` | `ast.Sub`.
+		"""`Be.operator` matches `class` `ast.operator` and its subclasses.
 
-		It is a subclass of `ast.AST`.
+		`ast.operator` includes `ast.Add`, `ast.BitAnd`, `ast.BitOr`, `ast.BitXor`, `ast.Div`,
+		`ast.FloorDiv`, `ast.LShift`, `ast.MatMult`, `ast.Mod`, `ast.Mult`, `ast.Pow`, `ast.RShift`,
+		and `ast.Sub`. It is a subclass of `ast.AST`.
 
 		It has no AST fields.
 		"""
@@ -2499,8 +2465,7 @@ class Be:
 	def Or(node: ast.AST) -> TypeIs[ast.Or]:
 		"""`Be.Or` matches `class` `ast.Or`.
 
-		This `class` is associated with Python keywords `or`.
-		It is a subclass of `ast.boolop`.
+		This `class` is associated with Python keywords `or`. It is a subclass of `ast.boolop`.
 
 		It has no AST fields.
 		"""
@@ -2510,8 +2475,7 @@ class Be:
 	class ParamSpec:
 		"""`Be.ParamSpec`, ***Param***eter ***Spec***ification, matches `class` `ast.ParamSpec`.
 
-		This `class` is associated with Python delimiters '[]'.
-		It is a subclass of `ast.type_param`.
+		This `class` is associated with Python delimiters '[]'. It is a subclass of `ast.type_param`.
 
 		Its AST fields are
 		- `name : str`
@@ -2541,8 +2505,7 @@ class Be:
 	def Pass(node: ast.AST) -> TypeIs[ast.Pass]:
 		"""`Be.Pass` matches `class` `ast.Pass`.
 
-		This `class` is associated with Python keywords `pass`.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `pass`. It is a subclass of `ast.stmt`.
 
 		It has no AST fields.
 		"""
@@ -2550,9 +2513,11 @@ class Be:
 
 	@staticmethod
 	def pattern(node: ast.AST) -> TypeIs[ast.pattern]:
-		"""`Be.pattern` matches any of `class` `ast.pattern` | `ast.MatchAs` | `ast.MatchClass` | `ast.MatchMapping` | `ast.MatchOr` | `ast.MatchSequence` | `ast.MatchSingleton` | `ast.MatchStar` | `ast.MatchValue`.
+		"""`Be.pattern` matches `class` `ast.pattern` and its subclasses.
 
-		It is a subclass of `ast.AST`.
+		`ast.pattern` includes `ast.MatchAs`, `ast.MatchClass`, `ast.MatchMapping`, `ast.MatchOr`,
+		`ast.MatchSequence`, `ast.MatchSingleton`, `ast.MatchStar`, and `ast.MatchValue`. It is a
+		subclass of `ast.AST`.
 
 		It has no AST fields.
 		"""
@@ -2562,8 +2527,8 @@ class Be:
 	def Pow(node: ast.AST) -> TypeIs[ast.Pow]:
 		"""`Be.Pow`, ***Pow***er, matches `class` `ast.Pow`.
 
-		This `class` is associated with Python delimiters '**=' and Python operators '**'.
-		It is a subclass of `ast.operator`.
+		This `class` is associated with Python delimiters '**=' and Python operators '**'. It is a
+		subclass of `ast.operator`.
 
 		It has no AST fields.
 		"""
@@ -2573,8 +2538,7 @@ class Be:
 	class Raise:
 		"""`Be.Raise` matches `class` `ast.Raise`.
 
-		This `class` is associated with Python keywords `raise`.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `raise`. It is a subclass of `ast.stmt`.
 
 		Its AST fields are
 		- `exc : ast.expr | None`
@@ -2604,8 +2568,7 @@ class Be:
 	class Return:
 		"""`Be.Return` matches `class` `ast.Return`.
 
-		This `class` is associated with Python keywords `return`.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `return`. It is a subclass of `ast.stmt`.
 
 		Its AST field is `value : ast.expr | None`.
 		"""
@@ -2625,8 +2588,8 @@ class Be:
 	def RShift(node: ast.AST) -> TypeIs[ast.RShift]:
 		"""`Be.RShift`, ***R***ight Shift, matches `class` `ast.RShift`.
 
-		This `class` is associated with Python delimiters '>>=' and Python operators '>>'.
-		It is a subclass of `ast.operator`.
+		This `class` is associated with Python delimiters '>>=' and Python operators '>>'. It is a
+		subclass of `ast.operator`.
 
 		It has no AST fields.
 		"""
@@ -2636,8 +2599,7 @@ class Be:
 	class Set:
 		"""`Be.Set` matches `class` `ast.Set`.
 
-		This `class` is associated with Python delimiters '{}'.
-		It is a subclass of `ast.expr`.
+		This `class` is associated with Python delimiters '{}'. It is a subclass of `ast.expr`.
 
 		Its AST field is `elts : Sequence[ast.expr]`.
 		"""
@@ -2657,8 +2619,7 @@ class Be:
 	class SetComp:
 		"""`Be.SetComp`, Set ***c***o***mp***rehension, matches `class` `ast.SetComp`.
 
-		This `class` is associated with Python delimiters '{}'.
-		It is a subclass of `ast.expr`.
+		This `class` is associated with Python delimiters '{}'. It is a subclass of `ast.expr`.
 
 		Its AST fields are
 		- `elt : ast.expr`
@@ -2688,8 +2649,7 @@ class Be:
 	class Slice:
 		"""`Be.Slice` matches `class` `ast.Slice`.
 
-		This `class` is associated with Python delimiters '[], :'.
-		It is a subclass of `ast.expr`.
+		This `class` is associated with Python delimiters '[], :'. It is a subclass of `ast.expr`.
 
 		Its AST fields are
 		- `lower : ast.expr | None`
@@ -2728,8 +2688,7 @@ class Be:
 	class Starred:
 		"""`Be.Starred` matches `class` `ast.Starred`.
 
-		This `class` is associated with Python operators '*'.
-		It is a subclass of `ast.expr`.
+		This `class` is associated with Python operators '*'. It is a subclass of `ast.expr`.
 
 		Its AST fields are
 		- `value : ast.expr`
@@ -2757,9 +2716,14 @@ class Be:
 
 	@staticmethod
 	def stmt(node: ast.AST) -> TypeIs[ast.stmt]:
-		"""`Be.stmt`, ***st***ate***m***en***t***, matches any of `class` `ast.stmt` | `ast.AnnAssign` | `ast.Assert` | `ast.Assign` | `ast.AsyncFor` | `ast.AsyncFunctionDef` | `ast.AsyncWith` | `ast.AugAssign` | `ast.Break` | `ast.ClassDef` | `ast.Continue` | `ast.Delete` | `ast.Expr` | `ast.For` | `ast.FunctionDef` | `ast.Global` | `ast.If` | `ast.Import` | `ast.ImportFrom` | `ast.Match` | `ast.Nonlocal` | `ast.Pass` | `ast.Raise` | `ast.Return` | `ast.Try` | `ast.TryStar` | `ast.TypeAlias` | `ast.While` | `ast.With`.
+		"""`Be.stmt`, ***st***ate***m***en***t***, matches `class` `ast.stmt` and its subclasses.
 
-		It is a subclass of `ast.AST`.
+		`ast.stmt` includes `ast.AnnAssign`, `ast.Assert`, `ast.Assign`, `ast.AsyncFor`,
+		`ast.AsyncFunctionDef`, `ast.AsyncWith`, `ast.AugAssign`, `ast.Break`, `ast.ClassDef`,
+		`ast.Continue`, `ast.Delete`, `ast.Expr`, `ast.For`, `ast.FunctionDef`, `ast.Global`,
+		`ast.If`, `ast.Import`, `ast.ImportFrom`, `ast.Match`, `ast.Nonlocal`, `ast.Pass`,
+		`ast.Raise`, `ast.Return`, `ast.Try`, `ast.TryStar`, `ast.TypeAlias`, `ast.While`, and
+		`ast.With`. It is a subclass of `ast.AST`.
 
 		It has no AST fields.
 		"""
@@ -2779,8 +2743,8 @@ class Be:
 	def Sub(node: ast.AST) -> TypeIs[ast.Sub]:
 		"""`Be.Sub`, ***Sub***traction, matches `class` `ast.Sub`.
 
-		This `class` is associated with Python delimiters '-=' and Python operators '-'.
-		It is a subclass of `ast.operator`.
+		This `class` is associated with Python delimiters '-=' and Python operators '-'. It is a
+		subclass of `ast.operator`.
 
 		It has no AST fields.
 		"""
@@ -2790,8 +2754,7 @@ class Be:
 	class Subscript:
 		"""`Be.Subscript` matches `class` `ast.Subscript`.
 
-		This `class` is associated with Python delimiters '[]'.
-		It is a subclass of `ast.expr`.
+		This `class` is associated with Python delimiters '[]'. It is a subclass of `ast.expr`.
 
 		Its AST fields are
 		- `value : ast.expr`
@@ -2850,8 +2813,8 @@ class Be:
 	class Try:
 		"""`Be.Try` matches `class` `ast.Try`.
 
-		This `class` is associated with Python keywords `try`, `except` and Python delimiters ':'.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `try`, `except` and Python delimiters ':'. It
+		is a subclass of `ast.stmt`.
 
 		Its AST fields are
 		- `body : Sequence[ast.stmt]`
@@ -2899,8 +2862,8 @@ class Be:
 	class TryStar:
 		"""`Be.TryStar`, Try executing this, protected by `except*` ("except star"), matches `class` `ast.TryStar`.
 
-		This `class` is associated with Python keywords `try`, `except*` and Python delimiters ':'.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `try`, `except*` and Python delimiters ':'. It
+		is a subclass of `ast.stmt`.
 
 		Its AST fields are
 		- `body : Sequence[ast.stmt]`
@@ -2948,8 +2911,7 @@ class Be:
 	class Tuple:
 		"""`Be.Tuple` matches `class` `ast.Tuple`.
 
-		This `class` is associated with Python delimiters '()'.
-		It is a subclass of `ast.expr`.
+		This `class` is associated with Python delimiters '()'. It is a subclass of `ast.expr`.
 
 		Its AST fields are
 		- `elts : Sequence[ast.expr]`
@@ -2977,9 +2939,9 @@ class Be:
 
 	@staticmethod
 	def type_ignore(node: ast.AST) -> TypeIs[ast.type_ignore]:
-		"""`Be.type_ignore`, this `type` error, you ignore it, matches any of `class` `ast.type_ignore` | `ast.TypeIgnore`.
+		"""`Be.type_ignore`, this `type` error, you ignore it, matches `class` `ast.type_ignore` and its subclasses.
 
-		It is a subclass of `ast.AST`.
+		`ast.type_ignore` includes `ast.TypeIgnore`. It is a subclass of `ast.AST`.
 
 		It has no AST fields.
 		"""
@@ -2987,9 +2949,10 @@ class Be:
 
 	@staticmethod
 	def type_param(node: ast.AST) -> TypeIs[ast.type_param]:
-		"""`Be.type_param`, type ***param***eter, matches any of `class` `ast.type_param` | `ast.ParamSpec` | `ast.TypeVar` | `ast.TypeVarTuple`.
+		"""`Be.type_param`, type ***param***eter, matches `class` `ast.type_param` and its subclasses.
 
-		It is a subclass of `ast.AST`.
+		`ast.type_param` includes `ast.ParamSpec`, `ast.TypeVar`, and `ast.TypeVarTuple`. It is a
+		subclass of `ast.AST`.
 
 		It has no AST fields.
 		"""
@@ -3038,8 +3001,7 @@ class Be:
 	class TypeIgnore:
 		"""`Be.TypeIgnore`, this Type (`type`) error, Ignore it, matches `class` `ast.TypeIgnore`.
 
-		This `class` is associated with Python delimiters ':'.
-		It is a subclass of `ast.type_ignore`.
+		This `class` is associated with Python delimiters ':'. It is a subclass of `ast.type_ignore`.
 
 		Its AST fields are
 		- `lineno : int`
@@ -3108,8 +3070,7 @@ class Be:
 	class TypeVarTuple:
 		"""`Be.TypeVarTuple`, Type ***Var***iable ***Tuple***, matches `class` `ast.TypeVarTuple`.
 
-		This `class` is associated with Python operators '*'.
-		It is a subclass of `ast.type_param`.
+		This `class` is associated with Python operators '*'. It is a subclass of `ast.type_param`.
 
 		Its AST fields are
 		- `name : str`
@@ -3139,8 +3100,7 @@ class Be:
 	def UAdd(node: ast.AST) -> TypeIs[ast.UAdd]:
 		"""`Be.UAdd`, ***U***nary ***Add***ition, matches `class` `ast.UAdd`.
 
-		This `class` is associated with Python operators '+'.
-		It is a subclass of `ast.unaryop`.
+		This `class` is associated with Python operators '+'. It is a subclass of `ast.unaryop`.
 
 		It has no AST fields.
 		"""
@@ -3178,9 +3138,10 @@ class Be:
 
 	@staticmethod
 	def unaryop(node: ast.AST) -> TypeIs[ast.unaryop]:
-		"""`Be.unaryop`, ***un***ary ***op***erator, matches any of `class` `ast.unaryop` | `ast.Invert` | `ast.Not` | `ast.UAdd` | `ast.USub`.
+		"""`Be.unaryop`, ***un***ary ***op***erator, matches `class` `ast.unaryop` and its subclasses.
 
-		It is a subclass of `ast.AST`.
+		`ast.unaryop` includes `ast.Invert`, `ast.Not`, `ast.UAdd`, and `ast.USub`. It is a subclass
+		of `ast.AST`.
 
 		It has no AST fields.
 		"""
@@ -3190,8 +3151,7 @@ class Be:
 	def USub(node: ast.AST) -> TypeIs[ast.USub]:
 		"""`Be.USub`, ***U***nary ***Sub***traction, matches `class` `ast.USub`.
 
-		This `class` is associated with Python operators '-'.
-		It is a subclass of `ast.unaryop`.
+		This `class` is associated with Python operators '-'. It is a subclass of `ast.unaryop`.
 
 		It has no AST fields.
 		"""
@@ -3201,8 +3161,7 @@ class Be:
 	class While:
 		"""`Be.While` matches `class` `ast.While`.
 
-		This `class` is associated with Python keywords `while`.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `while`. It is a subclass of `ast.stmt`.
 
 		Its AST fields are
 		- `test : ast.expr`
@@ -3241,8 +3200,8 @@ class Be:
 	class With:
 		"""`Be.With` matches `class` `ast.With`.
 
-		This `class` is associated with Python keywords `with` and Python delimiters ':'.
-		It is a subclass of `ast.stmt`.
+		This `class` is associated with Python keywords `with` and Python delimiters ':'. It is a
+		subclass of `ast.stmt`.
 
 		Its AST fields are
 		- `items : list[ast.withitem]`
@@ -3281,8 +3240,7 @@ class Be:
 	class withitem:
 		"""`Be.withitem`, with item, matches `class` `ast.withitem`.
 
-		This `class` is associated with Python keywords `as`.
-		It is a subclass of `ast.AST`.
+		This `class` is associated with Python keywords `as`. It is a subclass of `ast.AST`.
 
 		Its AST fields are
 		- `context_expr : ast.expr`
@@ -3312,8 +3270,7 @@ class Be:
 	class Yield:
 		"""`Be.Yield`, Yield an element, matches `class` `ast.Yield`.
 
-		This `class` is associated with Python keywords `yield`.
-		It is a subclass of `ast.expr`.
+		This `class` is associated with Python keywords `yield`. It is a subclass of `ast.expr`.
 
 		Its AST field is `value : ast.expr | None`.
 		"""
@@ -3333,8 +3290,7 @@ class Be:
 	class YieldFrom:
 		"""`Be.YieldFrom`, Yield an element From, matches `class` `ast.YieldFrom`.
 
-		This `class` is associated with Python keywords `yield from`.
-		It is a subclass of `ast.expr`.
+		This `class` is associated with Python keywords `yield from`. It is a subclass of `ast.expr`.
 
 		Its AST field is `value : ast.expr`.
 		"""

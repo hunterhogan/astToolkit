@@ -15,7 +15,6 @@ if TYPE_CHECKING:
 	from collections.abc import Iterable, Sequence
 	from hunterMakesPy import identifierDotAttribute
 	from typing import Unpack
-	import builtins
 warnings.filterwarnings('ignore', category=DeprecationWarning, message='Instantiating abstract AST node class*')
 
 class Make:
@@ -37,20 +36,20 @@ class Make:
 
 	Source Positions and Syntax Fields
 	----------------------------------
-	What is an attribute? In Python, an attribute is a named         property of an object. In the
-	`ast` (abstract syntax tree) universe, one word may have many different         meanings. Pay
-	close attention to capitalization, leading underscores, and context.
+	What is an attribute? In Python, an attribute is a named property of an object. In the `ast`
+	(abstract syntax tree) universe, one word may have many different meanings. Pay close attention to
+	capitalization, leading underscores, and context.
 
-			The syntax fields appear in `_fields`, and their types appear in `_field_types`. For
-	example, the `attr`         (***attr***ibute) field of `ast.Attribute` holds the name after the
-	dot. Other uses of the word         attribute include `getattr`, `setattr`, and
-	`ast.MatchClass.kwd_attrs` (***k***ey***w***or***d*** ***attr***ibute***s***).
+	The syntax fields appear in `_fields`, and their types appear in `_field_types`. For example, the
+	`attr` (***attr***ibute) field of `ast.Attribute` holds the name after the dot. Other uses of the
+	word attribute include `getattr`, `setattr`, and `ast.MatchClass.kwd_attrs`
+	(***k***ey***w***or***d*** ***attr***ibute***s***).
 
-			The source positions, when available, appear in `_attributes`. They refer to the original
-	source, including         when the text contains characters that use multiple UTF-8 bytes. For an
-	exception to the usual placement of         source positions in `**keywordArguments`, see
-	`Make.TypeIgnore` (this Type (`type`) error, Ignore it), which has         a named `lineno` (line
-	_**n**umer**o**_ (_Latin_ "number")) field.
+	The source positions, when available, appear in `_attributes`. They refer to the original source,
+	including when the text contains characters that use multiple UTF-8 bytes. For an exception to the
+	usual placement of source positions in `**keywordArguments`, see `Make.TypeIgnore` (this Type
+	(`type`) error, Ignore it), which has a named `lineno` (line _**n**umer**o**_ (_Latin_ "number"))
+	field.
 	"""
 
 	@staticmethod
@@ -303,8 +302,8 @@ class Make:
 		annotation : ast.expr | None = None
 			Annotation expression following `:` (`ast.expr`, ***expr***ession).
 		type_comment : str | None = None
-			(a `type` annotation in a comment) Type annotation text from a `# type: ...` comment on
-			this parameter.
+			(a `type` annotation in a comment) Text of the `# type: ...` comment: the type of a target
+			or a parameter, or the signature of a function, such as `'(int) -> str'`.
 		**keywordArguments : ast_attributes_type_comment
 			Optional source positions and `type_comment`. See `Make` for source positions.
 
@@ -423,8 +422,8 @@ class Make:
 		value : ast.expr
 			Expression evaluated once. Python assigns the result to each target in order.
 		type_comment : str | None = None
-			(a `type` annotation in a comment) Type annotation text from a `# type: ...` comment on
-			the assignment.
+			(a `type` annotation in a comment) Text of the `# type: ...` comment: the type of a target
+			or a parameter, or the signature of a function, such as `'(int) -> str'`.
 		**keywordArguments : ast_attributes_type_comment
 			Optional source positions and `type_comment`. See `Make` for source positions.
 
@@ -477,12 +476,11 @@ class Make:
 		body : Sequence[ast.stmt]
 			Statements executed once per item (`ast.stmt`, ***st***ate***m***en***t***).
 		orElse : Sequence[ast.stmt] = []
-			(or Else execute this) Statements executed on exhaustion. `break` skips them. This is
-			`ast.AsyncFor.orelse` (`AsyncFor` ***Async***hronous For loop, `orelse` or else execute
-			this).
+			(or Else execute this) Statements executed when the loop ends without `break`. This is the
+			`orelse` (or else execute this) field.
 		type_comment : str | None = None
-			(a `type` annotation in a comment) Type annotation text for the loop target, from a `#
-			type: ...` comment.
+			(a `type` annotation in a comment) Text of the `# type: ...` comment: the type of a target
+			or a parameter, or the signature of a function, such as `'(int) -> str'`.
 		**keywordArguments : ast_attributes_type_comment
 			Optional source positions and `type_comment`. See `Make` for source positions.
 
@@ -524,22 +522,21 @@ class Make:
 			Function name as a string identifier.
 		argumentSpecification : ast.arguments = Make.arguments()
 			Complete parameter specification from `Make.arguments`. Omit it for a function with no
-			parameters. This is `ast.AsyncFunctionDef.args` (`AsyncFunctionDef` ***Async***hronous
-			Function ***Def***inition, `args` ***arg***ument***s***).
+			parameters. This is the `args` (***arg***ument***s***) field.
 		body : Sequence[ast.stmt] = []
 			Statements in the function body. Supply `Make.Pass()` for a body with no other statements
 			(`ast.stmt`, ***st***ate***m***en***t***).
 		decorator_list : Sequence[ast.expr] = []
 			Decorator expressions in source order. Python applies them from the last decorator to the
-			first. (`ast.expr`, ***expr***ession)
+			first (`ast.expr`, ***expr***ession).
 		returns : ast.expr | None = None
 			(this returns) Return annotation following `->`.
 		type_params : Sequence[ast.type_param] = []
-			(type ***param***eter***s***) Type parameters declared in brackets after the function name
+			(type ***param***eter***s***) Type parameters declared in brackets after the name
 			(`ast.type_param`, type ***param***eter).
 		type_comment : str | None = None
-			(a `type` annotation in a comment) Function signature text from a `# type: ...` comment,
-			such as `'(int) -> str'`.
+			(a `type` annotation in a comment) Text of the `# type: ...` comment: the type of a target
+			or a parameter, or the signature of a function, such as `'(int) -> str'`.
 		**keywordArguments : ast_attributes_type_comment
 			Optional source positions and `type_comment`. See `Make` for source positions.
 
@@ -574,13 +571,13 @@ class Make:
 		Parameters
 		----------
 		items : list[ast.withitem]
-			Context manager specifications in entry order (`ast.withitem`, with item).
+			Context manager specifications from `Make.withitem` (with item), in entry order.
 		body : Sequence[ast.stmt]
 			Statements executed after entering all the context managers (`ast.stmt`,
 			***st***ate***m***en***t***).
 		type_comment : str | None = None
-			(a `type` annotation in a comment) Type annotation text for the `as` targets, from a `#
-			type: ...` comment.
+			(a `type` annotation in a comment) Text of the `# type: ...` comment: the type of a target
+			or a parameter, or the signature of a function, such as `'(int) -> str'`.
 		**keywordArguments : ast_attributes_type_comment
 			Optional source positions and `type_comment`. See `Make` for source positions.
 
@@ -616,9 +613,10 @@ class Make:
 		attribute : str
 			Name following `.`. This is `ast.Attribute.attr` (***attr***ibute).
 		context : ast.expr_context = Make.Load()
-			Use `Make.Load()` to read, `Make.Store()` to assign, or `Make.Del()` (***Del***ete) to
-			delete. This is `ast.Attribute.ctx` (***c***on***t***e***x***t) (`ast.expr_context`,
-			***expr***ession ***context***).
+			Use `Make.Load()` when the expression produces a value, `Make.Store()` when it is an
+			assignment target, or `Make.Del()` (***Del***ete) when it is a deletion target. This is
+			the `ctx` (***c***on***t***e***x***t) field (`ast.expr_context`, ***expr***ession
+			***context***).
 		**keywordArguments : ast_attributes
 			Optional source positions. See `Make` for line numbers and byte offsets.
 
@@ -1007,10 +1005,10 @@ class Make:
 			statements (`ast.stmt`, ***st***ate***m***en***t***).
 		decorator_list : Sequence[ast.expr] = []
 			Decorator expressions in source order. Python applies them from the last decorator to the
-			first.
+			first (`ast.expr`, ***expr***ession).
 		type_params : Sequence[ast.type_param] = []
-			(type ***param***eter***s***) Type parameters declared in brackets after the class name.
-			(`ast.type_param`, type ***param***eter)
+			(type ***param***eter***s***) Type parameters declared in brackets after the name
+			(`ast.type_param`, type ***param***eter).
 		**keywordArguments : ast_attributes
 			Optional source positions. See `Make` for line numbers and byte offsets.
 
@@ -1596,11 +1594,11 @@ class Make:
 		body : Sequence[ast.stmt]
 			Statements executed once per item (`ast.stmt`, ***st***ate***m***en***t***).
 		orElse : Sequence[ast.stmt] = []
-			(or Else execute this) Statements executed on exhaustion. `break` skips them. This is
-			`ast.For.orelse` (or else execute this).
+			(or Else execute this) Statements executed when the loop ends without `break`. This is the
+			`orelse` (or else execute this) field.
 		type_comment : str | None = None
-			(a `type` annotation in a comment) Type annotation text for the loop target, from a `#
-			type: ...` comment.
+			(a `type` annotation in a comment) Text of the `# type: ...` comment: the type of a target
+			or a parameter, or the signature of a function, such as `'(int) -> str'`.
 		**keywordArguments : ast_attributes_type_comment
 			Optional source positions and `type_comment`. See `Make` for source positions.
 
@@ -1663,25 +1661,24 @@ class Make:
 		Parameters
 		----------
 		name : str
-			Function name as string identifier.
+			Function name as a string identifier.
 		argumentSpecification : ast.arguments = Make.arguments()
 			Complete parameter specification from `Make.arguments`. Omit it for a function with no
-			parameters. This is `ast.FunctionDef.args` (`FunctionDef` Function ***Def***inition,
-			`args` ***arg***ument***s***).
+			parameters. This is the `args` (***arg***ument***s***) field.
 		body : Sequence[ast.stmt] = []
 			Statements in the function body. Supply `Make.Pass()` for a body with no other statements
 			(`ast.stmt`, ***st***ate***m***en***t***).
 		decorator_list : Sequence[ast.expr] = []
 			Decorator expressions in source order. Python applies them from the last decorator to the
-			first. (`ast.expr`, ***expr***ession)
+			first (`ast.expr`, ***expr***ession).
 		returns : ast.expr | None = None
 			(this returns) Return annotation following `->`.
 		type_params : Sequence[ast.type_param] = []
-			(type ***param***eter***s***) Type parameters declared in brackets after the function name
+			(type ***param***eter***s***) Type parameters declared in brackets after the name
 			(`ast.type_param`, type ***param***eter).
 		type_comment : str | None = None
-			(a `type` annotation in a comment) Function signature text from a `# type: ...` comment,
-			such as `'(int) -> str'`.
+			(a `type` annotation in a comment) Text of the `# type: ...` comment: the type of a target
+			or a parameter, or the signature of a function, such as `'(int) -> str'`.
 		**keywordArguments : ast_attributes_type_comment
 			Optional source positions and `type_comment`. See `Make` for source positions.
 
@@ -1761,9 +1758,9 @@ class Make:
 		Parameters
 		----------
 		element : ast.expr
-			Expression that produces a value. For `(*items for items in groups)`, use `Make.Starred`
-			to yield each unpacked item. This is `ast.GeneratorExp.elt` (`GeneratorExp` Generator
-			***Exp***ression, `elt` ***e***lemen***t***) (`ast.expr`, ***expr***ession).
+			Expression that supplies each element. Use `Make.Starred` to unpack each item, as in
+			`*items for items in groups`. This is the `elt` (***e***lemen***t***) field (`ast.expr`,
+			***expr***ession).
 		generators : list[ast.comprehension]
 			`for` clauses and filters in source order.
 		**keywordArguments : ast_attributes
@@ -1957,9 +1954,9 @@ class Make:
 
 			(AI generated docstring)
 
-			`Make.Import` supplies the single `ast.alias` stored in `ast.Import.names`. A plain `import`
-			accepts an absolute module path such as `collections.abc`. Use `Make.ImportFrom` for relative
-			imports.
+			`Make.Import` supplies the single `ast.alias` stored in `ast.Import.names`. A plain
+			`import` accepts an absolute module path such as `collections.abc`. Use `Make.ImportFrom`
+			for relative imports.
 
 			Parameters
 			----------
@@ -1967,11 +1964,12 @@ class Make:
 				(package.Module notation) Absolute module name, optionally dotted. This is
 				`ast.Import.names[0].name`.
 			asName : str | None = None
-				(as Name) Local identifier after `as`. When omitted, the import binds the first component
-				of `dotModule`. This is `ast.Import.names[0].asname` (as name).
+				(as Name) Local identifier after `as`. When omitted, the import binds the first
+				component of `dotModule`. This is `ast.Import.names[0].asname` (as name).
 			is_lazy : bool | None = None
-				Use `True` to represent the `lazy` prefix. Omit it or use `False` for a regular `import`
-				statement. Explicit lazy imports require module scope and exclude `try` blocks [1].
+				Use `True` to represent the `lazy` prefix. Omit it or use `False` for a regular
+				`import` statement. Explicit lazy imports require module scope and exclude `try`
+				blocks [1].
 			**keywordArguments : ast_attributes
 				Optional source positions. See `Make` for line numbers and byte offsets.
 
@@ -2018,9 +2016,9 @@ class Make:
 
 			(AI generated docstring)
 
-			`Make.Import` supplies the single `ast.alias` stored in `ast.Import.names`. A plain `import`
-			accepts an absolute module path such as `collections.abc`. Use `Make.ImportFrom` for relative
-			imports.
+			`Make.Import` supplies the single `ast.alias` stored in `ast.Import.names`. A plain
+			`import` accepts an absolute module path such as `collections.abc`. Use `Make.ImportFrom`
+			for relative imports.
 
 			Parameters
 			----------
@@ -2028,11 +2026,12 @@ class Make:
 				(package.Module notation) Absolute module name, optionally dotted. This is
 				`ast.Import.names[0].name`.
 			asName : str | None = None
-				(as Name) Local identifier after `as`. When omitted, the import binds the first component
-				of `dotModule`. This is `ast.Import.names[0].asname` (as name).
+				(as Name) Local identifier after `as`. When omitted, the import binds the first
+				component of `dotModule`. This is `ast.Import.names[0].asname` (as name).
 			is_lazy : bool | None = None
-				Use `True` to represent the `lazy` prefix. Omit it or use `False` for a regular `import`
-				statement. Explicit lazy imports require module scope and exclude `try` blocks [1].
+				Use `True` to represent the `lazy` prefix. Omit it or use `False` for a regular
+				`import` statement. Explicit lazy imports require module scope and exclude `try`
+				blocks [1].
 			**keywordArguments : ast_attributes
 				Optional source positions. See `Make` for line numbers and byte offsets.
 
@@ -2086,8 +2085,8 @@ class Make:
 
 			(AI generated docstring)
 
-			An `ast.ImportFrom` represents one source module and one or more names from it. For a relative
-			import, supply the leading dots as `level` (relative import level).
+			An `ast.ImportFrom` represents one source module and one or more names from it. For a
+			relative import, supply the leading dots as `level` (relative import level).
 
 			Parameters
 			----------
@@ -2098,12 +2097,12 @@ class Make:
 				Imported names and any local aliases from `Make.alias`. Use `[Make.alias('*')]` for a
 				wildcard import. This is `ast.ImportFrom.names`.
 			level : int = 0
-				(relative import level) Number of leading dots. `0` means an absolute import, `1` means
-				the current package, and `2` means the parent package.
+				(relative import level) Number of leading dots. `0` means an absolute import, `1`
+				means the current package, and `2` means the parent package.
 			is_lazy : bool | None = None
-				Use `True` to represent the `lazy` prefix. Omit it or use `False` for a regular `from ...
-				import` statement. Explicit lazy imports require module scope and exclude `try` blocks,
-				wildcard imports, and future imports [1].
+				Use `True` to represent the `lazy` prefix. Omit it or use `False` for a regular `from
+				... import` statement. Explicit lazy imports require module scope and exclude `try`
+				blocks, wildcard imports, and future imports [1].
 			**keywordArguments : ast_attributes
 				Optional source positions. See `Make` for line numbers and byte offsets.
 
@@ -2133,8 +2132,8 @@ class Make:
 
 			(AI generated docstring)
 
-			An `ast.ImportFrom` represents one source module and one or more names from it. For a relative
-			import, supply the leading dots as `level` (relative import level).
+			An `ast.ImportFrom` represents one source module and one or more names from it. For a
+			relative import, supply the leading dots as `level` (relative import level).
 
 			Parameters
 			----------
@@ -2145,12 +2144,12 @@ class Make:
 				Imported names and any local aliases from `Make.alias`. Use `[Make.alias('*')]` for a
 				wildcard import. This is `ast.ImportFrom.names`.
 			level : int = 0
-				(relative import level) Number of leading dots. `0` means an absolute import, `1` means
-				the current package, and `2` means the parent package.
+				(relative import level) Number of leading dots. `0` means an absolute import, `1`
+				means the current package, and `2` means the parent package.
 			is_lazy : bool | None = None
-				Use `True` to represent the `lazy` prefix. Omit it or use `False` for a regular `from ...
-				import` statement. Explicit lazy imports require module scope and exclude `try` blocks,
-				wildcard imports, and future imports [1].
+				Use `True` to represent the `lazy` prefix. Omit it or use `False` for a regular `from
+				... import` statement. Explicit lazy imports require module scope and exclude `try`
+				blocks, wildcard imports, and future imports [1].
 			**keywordArguments : ast_attributes
 				Optional source positions. See `Make` for line numbers and byte offsets.
 
@@ -2211,11 +2210,7 @@ class Make:
 
 	@staticmethod
 	def Interpolation(
-		value: ast.expr,
-		string: builtins.str,
-		conversion: int,
-		format_spec: ast.expr | None = None,
-		**keywordArguments: Unpack[ast_attributes],
+		value: ast.expr, string: str, conversion: int, format_spec: ast.expr | None = None, **keywordArguments: Unpack[ast_attributes]
 	) -> ast.Interpolation:
 		"""Make an `ast.Interpolation` for a replacement field in a t-string.
 
@@ -2461,12 +2456,13 @@ class Make:
 		Parameters
 		----------
 		listElements : Sequence[ast.expr] = []
-			Element expressions in order. This is `ast.List.elts` (***e***lemen***t***s) (`ast.expr`,
-			***expr***ession).
+			Element expressions in source order. This is the `elts` (***e***lemen***t***s) field
+			(`ast.expr`, ***expr***ession).
 		context : ast.expr_context = Make.Load()
-			Use `Make.Load()` to build a list, `Make.Store()` for an assignment target, or
-			`Make.Del()` (***Del***ete) for a deletion target. This is `ast.List.ctx`
-			(***c***on***t***e***x***t) (`ast.expr_context`, ***expr***ession ***context***).
+			Use `Make.Load()` when the expression produces a value, `Make.Store()` when it is an
+			assignment target, or `Make.Del()` (***Del***ete) when it is a deletion target. This is
+			the `ctx` (***c***on***t***e***x***t) field (`ast.expr_context`, ***expr***ession
+			***context***).
 		**keywordArguments : ast_attributes
 			Optional source positions. See `Make` for line numbers and byte offsets.
 
@@ -2489,9 +2485,9 @@ class Make:
 		Parameters
 		----------
 		element : ast.expr
-			Expression that supplies each element. Use `Make.Starred` for unpacking, as in `[*items
-			for items in groups]`. This is `ast.ListComp.elt` (`ListComp` List
-			***c***o***mp***rehension, `elt` ***e***lemen***t***) (`ast.expr`, ***expr***ession).
+			Expression that supplies each element. Use `Make.Starred` to unpack each item, as in
+			`*items for items in groups`. This is the `elt` (***e***lemen***t***) field (`ast.expr`,
+			***expr***ession).
 		generators : list[ast.comprehension]
 			`for` clauses and filters in source order.
 		**keywordArguments : ast_attributes
@@ -3093,9 +3089,10 @@ class Make:
 			(***id***entifier) Identifier string, such as `inventory`. Use `Make.Attribute` for a
 			dotted reference.
 		context : ast.expr_context = Make.Load()
-			Use `Make.Load()` to read, `Make.Store()` to assign, or `Make.Del()` (***Del***ete) to
-			delete. This is `ast.Name.ctx` (***c***on***t***e***x***t) (`ast.expr_context`,
-			***expr***ession ***context***).
+			Use `Make.Load()` when the expression produces a value, `Make.Store()` when it is an
+			assignment target, or `Make.Del()` (***Del***ete) when it is a deletion target. This is
+			the `ctx` (***c***on***t***e***x***t) field (`ast.expr_context`, ***expr***ession
+			***context***).
 		**keywordArguments : ast_attributes
 			Optional source positions. See `Make` for line numbers and byte offsets.
 
@@ -3507,7 +3504,7 @@ class Make:
 		Parameters
 		----------
 		listElements : Sequence[ast.expr] = []
-			Element expressions in source order. This is `ast.Set.elts` (***e***lemen***t***s)
+			Element expressions in source order. This is the `elts` (***e***lemen***t***s) field
 			(`ast.expr`, ***expr***ession).
 		**keywordArguments : ast_attributes
 			Optional source positions. See `Make` for line numbers and byte offsets.
@@ -3532,9 +3529,9 @@ class Make:
 		Parameters
 		----------
 		element : ast.expr
-			Expression that supplies each element. Use `Make.Starred` for unpacking, as in `{*items
-			for items in groups}`. This is `ast.SetComp.elt` (`SetComp` Set ***c***o***mp***rehension,
-			`elt` ***e***lemen***t***) (`ast.expr`, ***expr***ession).
+			Expression that supplies each element. Use `Make.Starred` to unpack each item, as in
+			`*items for items in groups`. This is the `elt` (***e***lemen***t***) field (`ast.expr`,
+			***expr***ession).
 		generators : list[ast.comprehension]
 			`for` clauses and filters in source order.
 		**keywordArguments : ast_attributes
@@ -3598,9 +3595,10 @@ class Make:
 			Iterable expression to unpack, or target that receives the remaining items (`ast.expr`,
 			***expr***ession).
 		context : ast.expr_context = Make.Load()
-			Use `Make.Load()` for unpacking an iterable or `Make.Store()` for an assignment target.
-			This is `ast.Starred.ctx` (***c***on***t***e***x***t) (`ast.expr_context`,
-			***expr***ession ***context***).
+			Use `Make.Load()` when the expression produces a value, `Make.Store()` when it is an
+			assignment target, or `Make.Del()` (***Del***ete) when it is a deletion target. This is
+			the `ctx` (***c***on***t***e***x***t) field (`ast.expr_context`, ***expr***ession
+			***context***).
 		**keywordArguments : ast_attributes
 			Optional source positions. See `Make` for line numbers and byte offsets.
 
@@ -3733,9 +3731,10 @@ class Make:
 			Expression inside brackets. Use `Make.Slice` for colon-separated bounds or `Make.Tuple`
 			for comma-separated arguments.
 		context : ast.expr_context = Make.Load()
-			Use `Make.Load()` to read, `Make.Store()` to assign, or `Make.Del()` (***Del***ete) to
-			delete. This is `ast.Subscript.ctx` (***c***on***t***e***x***t) (`ast.expr_context`,
-			***expr***ession ***context***).
+			Use `Make.Load()` when the expression produces a value, `Make.Store()` when it is an
+			assignment target, or `Make.Del()` (***Del***ete) when it is a deletion target. This is
+			the `ctx` (***c***on***t***e***x***t) field (`ast.expr_context`, ***expr***ession
+			***context***).
 		**keywordArguments : ast_attributes
 			Optional source positions. See `Make` for line numbers and byte offsets.
 
@@ -3793,8 +3792,9 @@ class Make:
 			`except` clauses in matching order. Use an empty list for `try ... finally` without
 			handlers (`ast.ExceptHandler`, ***Except***ion ***Handler***).
 		orElse : Sequence[ast.stmt] = []
-			(or Else execute this) Statements executed if the `try` block reaches its end normally.
-			Requires at least one handler. This is `ast.Try.orelse` (or else execute this).
+			(or Else execute this) Statements executed when the `try` block ends without an exception,
+			`return`, `break`, or `continue`. Python accepts an `else` clause only after at least one
+			handler. This is the `orelse` (or else execute this) field.
 		finalbody : Sequence[ast.stmt] = []
 			(final body) `finally` statements executed when control leaves the `try` statement.
 		**keywordArguments : ast_attributes
@@ -3838,9 +3838,9 @@ class Make:
 			One or more `except*` clauses in matching order, supplied as `ast.ExceptHandler`
 			(***Except***ion ***Handler***) objects with an exception type.
 		orElse : Sequence[ast.stmt] = []
-			(or Else execute this) Statements executed if the `try` block reaches its end normally.
-			This is `ast.TryStar.orelse` (`TryStar` Try executing this, protected by `except*`
-			("except star"), `orelse` or else execute this).
+			(or Else execute this) Statements executed when the `try` block ends without an exception,
+			`return`, `break`, or `continue`. Python accepts an `else` clause only after at least one
+			handler. This is the `orelse` (or else execute this) field.
 		finalbody : Sequence[ast.stmt] = []
 			(final body) `finally` statements executed when control leaves the `try` statement.
 		**keywordArguments : ast_attributes
@@ -3874,12 +3874,13 @@ class Make:
 		Parameters
 		----------
 		listElements : Sequence[ast.expr] = []
-			Element expressions in order. This is `ast.Tuple.elts` (***e***lemen***t***s) (`ast.expr`,
-			***expr***ession).
+			Element expressions in source order. This is the `elts` (***e***lemen***t***s) field
+			(`ast.expr`, ***expr***ession).
 		context : ast.expr_context = Make.Load()
-			Use `Make.Load()` to build a tuple, `Make.Store()` for an assignment target, or
-			`Make.Del()` (***Del***ete) for a deletion target. This is `ast.Tuple.ctx`
-			(***c***on***t***e***x***t) (`ast.expr_context`, ***expr***ession ***context***).
+			Use `Make.Load()` when the expression produces a value, `Make.Store()` when it is an
+			assignment target, or `Make.Del()` (***Del***ete) when it is a deletion target. This is
+			the `ctx` (***c***on***t***e***x***t) field (`ast.expr_context`, ***expr***ession
+			***context***).
 		**keywordArguments : ast_attributes
 			Optional source positions. See `Make` for line numbers and byte offsets.
 
@@ -4152,8 +4153,8 @@ class Make:
 		body : Sequence[ast.stmt]
 			Statements executed while `test` is truthy (`ast.stmt`, ***st***ate***m***en***t***).
 		orElse : Sequence[ast.stmt] = []
-			(or Else execute this) Statements executed when the test is falsy. `break` skips them.
-			This is `ast.While.orelse` (or else execute this).
+			(or Else execute this) Statements executed when the loop ends without `break`. This is the
+			`orelse` (or else execute this) field.
 		**keywordArguments : ast_attributes
 			Optional source positions. See `Make` for line numbers and byte offsets.
 
@@ -4181,8 +4182,8 @@ class Make:
 			Statements executed after entering all the context managers (`ast.stmt`,
 			***st***ate***m***en***t***).
 		type_comment : str | None = None
-			(a `type` annotation in a comment) Type annotation text for the `as` targets, from a `#
-			type: ...` comment.
+			(a `type` annotation in a comment) Text of the `# type: ...` comment: the type of a target
+			or a parameter, or the signature of a function, such as `'(int) -> str'`.
 		**keywordArguments : ast_attributes_type_comment
 			Optional source positions and `type_comment`. See `Make` for source positions.
 
