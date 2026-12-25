@@ -23,10 +23,13 @@ Classes
 
 from __future__ import annotations
 
+#=SIN= `_ast_unparse` is private: `ast.unparse` has no setting for the quotes of a string.
+# ruff: ignore[import-private-name]
+from _ast_unparse import Unparser  # pyrefly: ignore[missing-import]  # ty: ignore[import-not-found]
 from hunterMakesPy.kitFilesystem import writePython
 from inspect import getsource as inspect_getsource
 from pathlib import Path
-from typing import overload, TYPE_CHECKING
+from typing import overload, override, TYPE_CHECKING
 from typing_extensions import TypedDict
 import ast
 import importlib
@@ -148,6 +151,14 @@ def parseLogicalPath2astModule(logicalPath: identifierDotAttribute, package: str
 	sourcePython: str = inspect_getsource(moduleImported)
 	return ast.parse(sourcePython, **keywordArguments)
 
+class _UnparserDocstring(Unparser):
+	@override
+	def visit_Expr(self, node: ast.Expr) -> None:  # pyrefly: ignore[bad-override]
+		if isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
+			self._write_docstring(node.value)
+		else:
+			super().visit_Expr(node)
+
 @overload
 def write_astModule(astModule: ast.Module, pathFilename: PathLike[Any] | PurePath, *, keepImportsUnused: bool = False) -> Path: ...
 @overload
@@ -190,5 +201,5 @@ def write_astModule(astModule: ast.Module, pathFilename: PathLike[Any] | PurePat
 	file is overwritten; text streams receive text at their current position.
 	"""
 	ast.fix_missing_locations(astModule)
-	pythonSource: str = ast.unparse(astModule)
+	pythonSource: str = _UnparserDocstring().visit(astModule)
 	return writePython(pythonSource, pathFilename, keepImportsUnused=keepImportsUnused)
