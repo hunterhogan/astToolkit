@@ -1,6 +1,13 @@
 <!-- path-sync copy -n hunterhogan -->
 # astToolkit
 
+<!-- === DO_NOT_EDIT: path-sync badges === -->
+[![PyPI version](https://img.shields.io/pypi/v/astToolkit)](https://pypi.org/project/astToolkit/)
+[![Python requirement](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fhunterhogan%2FastToolkit%2Fmain%2Fpyproject.toml&logo=python)](https://github.com/hunterhogan/astToolkit/blob/main/pyproject.toml)
+[![PyPI development status](https://img.shields.io/pypi/status/astToolkit)](https://pypi.org/project/astToolkit/)
+[![PyPI typing classification](https://img.shields.io/pypi/types/astToolkit)](https://pypi.org/project/astToolkit/)
+<!-- === OK_EDIT: path-sync badges === -->
+
 ## Easily and Confidently Transform Python Code Using Unadulterated AST Classes
 
 astToolkit provides composable, typed tools for analyzing, transforming, and generating Python code. Select the nodes you care about, describe an action, and apply it through a visitor.
