@@ -42,6 +42,12 @@ markParametrizeWrite_astModule: pytest.MarkDecorator = pytest.mark.parametrize('
 		, 'def south():\n\treturn 610\n', id='importsUnused-False')
 	, pytest.param(ast.parse('import os\nimport north\n\ndef south():\n    return 610'), True
 		, 'from __future__ import annotations\n\nimport north\nimport os\n\ndef south():\n\treturn 610\n', id='importsUnused-True')
+	, pytest.param(ast.parse('north = 610\n"Meters above the sea.\\n\\nMeasured in 1987.\\n"'), False
+		, 'north = 610\n"""Meters above the sea.\n\nMeasured in 1987.\n"""\n', id='stringAfterAssignment-False')
+	, pytest.param(ast.parse('class Tide:\n    south: int\n    "Meters below the sea.\\n\\n\\tMeasured in 1597.\\n\\t"'), False
+		, 'class Tide:\n\tsouth: int\n\t"""Meters below the sea.\n\n\tMeasured in 1597.\n\t"""\n', id='stringAfterField-False')
+	, pytest.param(ast.parse('north = "Meters above the sea.\\n\\nMeasured in 1987.\\n"'), False
+		, "north = 'Meters above the sea.\\n\\nMeasured in 1987.\\n'\n", id='stringAssigned-False')
 ], indirect=['astModule'])
 
 @markParametrizeWrite_astModule
