@@ -166,14 +166,15 @@ def write_astModule(astModule: ast.Module, pathFilename: PathLike[Any] | PurePat
 @overload
 def write_astModule(astModule: ast.Module, pathFilename: io.TextIOBase, *, keepImportsUnused: bool = False, settings: DocstringSettings = settingsDocstring) -> io.TextIOBase: ...
 def write_astModule(astModule: ast.Module, pathFilename: PathLike[Any] | PurePath | io.TextIOBase, *, keepImportsUnused: bool = False, settings: DocstringSettings = settingsDocstring) -> Path | io.TextIOBase:
-	"""Write an `ast.Module` (Module) as formatted Python source to a file or text stream.
+	r"""Write an `ast.Module` (Module) as formatted Python source to a file or text stream.
 
 	(AI generated docstring)
 
 	You can write generated or transformed source in a consistent format.
 	`hunterMakesPy.kitFilesystem.writePython` removes unused imports, formats the source with `ruff`,
-	and sorts imports with `isort`. If any import remains, `isort` also adds
-	`from __future__ import annotations` (see `hunterMakesPy.kitFilesystem.settings_isortDEFAULT`).
+	sorts imports with `isort`, and wraps and indents the docstrings. If any import remains, `isort`
+	also adds `from __future__ import annotations` (see
+	`hunterMakesPy.kitFilesystem.settings_isortDEFAULT`).
 
 	Parameters
 	----------
@@ -184,6 +185,9 @@ def write_astModule(astModule: ast.Module, pathFilename: PathLike[Any] | PurePat
 	keepImportsUnused : bool = False
 		Whether to keep every import. Use `True` for a module that imports an object only so that
 		something else can find the object, such as a pytest fixture.
+	settings : DocstringSettings = settingsDocstring
+		The `Z0Z_tools.DocstringSettings` with the width and the indentation of the docstrings.
+		`writePython` receives `settings` as `settings_docstring`.
 
 	Returns
 	-------
@@ -196,6 +200,21 @@ def write_astModule(astModule: ast.Module, pathFilename: PathLike[Any] | PurePat
 		Read a Python source file into an AST module.
 	`hunterMakesPy.kitFilesystem.writePython`
 		Learn which unused imports remain.
+
+	Strings in the Written Source
+	-----------------------------
+	A string that is a statement, such as a docstring or the description after an attribute of a
+	class, is in triple quotes, and each new line in the string is a new line in the source. A string
+	that is a value, such as in an assignment, stays on one line, and each new line is a `\n` escape.
+
+	Usually, the triple quotes are three double quotation marks (`"`). If the string contains three
+	double quotation marks in a row, or ends with a double quotation mark, the triple quotes are three
+	single quotation marks (`'`) where possible. If the string contains both kinds of triple quotes,
+	each new line is a `\n` escape, although the string is in triple quotes.
+
+	`writePython` then wraps and indents each docstring, including the description after an attribute.
+	It joins the lines of a paragraph, so a single new line in the string can become a space. A string
+	that is a statement at another place in a function is not wrapped or indented.
 
 	Source and Destination Changes
 	------------------------------
