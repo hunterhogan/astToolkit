@@ -46,6 +46,14 @@ markParametrizeWrite_astModule: pytest.MarkDecorator = pytest.mark.parametrize('
 		, 'north = 610\n"""Meters above the sea.\n\nMeasured in 1987.\n"""\n', id='stringAfterAssignment-False')
 	, pytest.param(ast.parse('class Tide:\n    south: int\n    "Meters below the sea.\\n\\n\\tMeasured in 1597.\\n\\t"'), False
 		, 'class Tide:\n\tsouth: int\n\t"""Meters below the sea.\n\n\tMeasured in 1597.\n\t"""\n', id='stringAfterField-False')
+	, pytest.param(ast.parse('def south():\n    north()\n    "Meters below the sea."\n    return 610'), False
+		, 'def south():\n\tnorth()\n\t"""Meters below the sea."""\n\treturn 610\n', id='stringInFunction-False')
+	, pytest.param(ast.parse('north = 610\n"Meters above the sea.\\n\\nSaved in C:\\\\north.\\n"'), False
+		, 'north = 610\n"""Meters above the sea.\n\nSaved in C:\\\\north.\n"""\n', id='stringContainsBackslash-False')
+	, pytest.param(ast.parse('north = 610\n\'Meters above the sea, named "north"\''), False
+		, 'north = 610\n\'\'\'Meters above the sea, named "north"\'\'\'\n', id='stringEndsWithQuote-False')
+	, pytest.param(ast.parse('north = 610\n\'Named """north""", in meters above the sea.\''), False
+		, 'north = 610\n\'\'\'Named """north""", in meters above the sea.\'\'\'\n', id='stringContainsQuotesTriple-False')
 	, pytest.param(ast.parse('north = "Meters above the sea.\\n\\nMeasured in 1987.\\n"'), False
 		, "north = 'Meters above the sea.\\n\\nMeasured in 1987.\\n'\n", id='stringAssigned-False')
 ], indirect=['astModule'])
