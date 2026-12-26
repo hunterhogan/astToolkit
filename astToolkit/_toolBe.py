@@ -430,7 +430,8 @@ class Be:
 
 	@call
 	class AsyncFunctionDef:
-		"""`Be.AsyncFunctionDef`, ***Async***hronous Function ***Def***inition, matches `class` `ast.AsyncFunctionDef`.
+		"""`Be.AsyncFunctionDef`, ***Async***hronous Function ***Def***inition, matches `class`
+		`ast.AsyncFunctionDef`.
 
 		This `class` is associated with Python keywords `async def` and Python delimiters ':'. It is a
 		subclass of `ast.stmt`.
@@ -870,7 +871,8 @@ class Be:
 
 	@staticmethod
 	def cmpop(node: ast.AST) -> TypeIs[ast.cmpop]:
-		"""`Be.cmpop`, ***c***o***mp***arison ***op***erator, matches `class` `ast.cmpop` and its subclasses.
+		"""`Be.cmpop`, ***c***o***mp***arison ***op***erator, matches `class` `ast.cmpop` and its
+		subclasses.
 
 		`ast.cmpop` includes `ast.Eq`, `ast.Gt`, `ast.GtE`, `ast.In`, `ast.Is`, `ast.IsNot`, `ast.Lt`,
 		`ast.LtE`, `ast.NotEq`, and `ast.NotIn`. It is a subclass of `ast.AST`.
@@ -1168,7 +1170,8 @@ class Be:
 
 	@staticmethod
 	def excepthandler(node: ast.AST) -> TypeIs[ast.excepthandler]:
-		"""`Be.excepthandler`, ***except***ion ***handler***, matches `class` `ast.excepthandler` and its subclasses.
+		"""`Be.excepthandler`, ***except***ion ***handler***, matches `class` `ast.excepthandler` and
+		its subclasses.
 
 		`ast.excepthandler` includes `ast.ExceptHandler`. It is a subclass of `ast.AST`.
 
@@ -1213,7 +1216,8 @@ class Be:
 
 	@staticmethod
 	def expr_context(node: ast.AST) -> TypeIs[ast.expr_context]:
-		"""`Be.expr_context`, ***expr***ession ***context***, matches `class` `ast.expr_context` and its subclasses.
+		"""`Be.expr_context`, ***expr***ession ***context***, matches `class` `ast.expr_context` and
+		its subclasses.
 
 		`ast.expr_context` includes `ast.AugLoad`, `ast.AugStore`, `ast.Del`, `ast.Load`, `ast.Param`,
 		and `ast.Store`. It is a subclass of `ast.AST`.
@@ -2441,7 +2445,8 @@ class Be:
 
 	@staticmethod
 	def NotIn(node: ast.AST) -> TypeIs[ast.NotIn]:
-		"""`Be.NotIn`, is Not ***In***cluded in or does Not have membership In, matches `class` `ast.NotIn`.
+		"""`Be.NotIn`, is Not ***In***cluded in or does Not have membership In, matches `class`
+		`ast.NotIn`.
 
 		This `class` is associated with Python keywords `not in`. It is a subclass of `ast.cmpop`.
 
@@ -2860,7 +2865,8 @@ class Be:
 
 	@call
 	class TryStar:
-		"""`Be.TryStar`, Try executing this, protected by `except*` ("except star"), matches `class` `ast.TryStar`.
+		"""`Be.TryStar`, Try executing this, protected by `except*` ("except star"), matches `class`
+		`ast.TryStar`.
 
 		This `class` is associated with Python keywords `try`, `except*` and Python delimiters ':'. It
 		is a subclass of `ast.stmt`.
@@ -2939,7 +2945,8 @@ class Be:
 
 	@staticmethod
 	def type_ignore(node: ast.AST) -> TypeIs[ast.type_ignore]:
-		"""`Be.type_ignore`, this `type` error, you ignore it, matches `class` `ast.type_ignore` and its subclasses.
+		"""`Be.type_ignore`, this `type` error, you ignore it, matches `class` `ast.type_ignore` and
+		its subclasses.
 
 		`ast.type_ignore` includes `ast.TypeIgnore`. It is a subclass of `ast.AST`.
 

@@ -335,8 +335,8 @@ class DOT:
 	def default_value(node: hasDOTdefault_value) -> ast.expr | None:
 		"""Read the `default_value` field of an AST `class`.
 
-		For `ast.ParamSpec`, `ast.TypeVar`, and `ast.TypeVarTuple`, the method returns `ast.expr |
-		None`.
+		For `ast.ParamSpec`, `ast.TypeVar`, and `ast.TypeVarTuple`, the method returns
+		`ast.expr | None`.
 		"""
 		return node.default_value
 
@@ -652,8 +652,8 @@ class DOT:
 	def name(node: hasDOTname_strOrNone) -> builtins.str | None:
 		"""Read the `name` field of an AST `class`.
 
-		For `ast.ExceptHandler`, `ast.MatchAs`, and `ast.MatchStar`, the method returns `builtins.str
-		| None`.
+		For `ast.ExceptHandler`, `ast.MatchAs`, and `ast.MatchStar`, the method returns
+		`builtins.str | None`.
 		"""
 
 	@staticmethod
@@ -665,8 +665,8 @@ class DOT:
 		For `ast.alias`, `ast.AsyncFunctionDef`, `ast.ClassDef`, `ast.FunctionDef`, `ast.ParamSpec`,
 		`ast.TypeVar`, and `ast.TypeVarTuple`, the method returns `builtins.str`.
 
-		For `ast.ExceptHandler`, `ast.MatchAs`, and `ast.MatchStar`, the method returns `builtins.str
-		| None`.
+		For `ast.ExceptHandler`, `ast.MatchAs`, and `ast.MatchStar`, the method returns
+		`builtins.str | None`.
 		"""
 		return node.name
 
@@ -1022,8 +1022,8 @@ class DOT:
 	def target(node: hasDOTtarget_NameOrAttributeOrSubscript) -> ast.Name | ast.Attribute | ast.Subscript:
 		"""Read the `target` field of an AST `class`.
 
-		For `ast.AnnAssign` and `ast.AugAssign`, the method returns `ast.Name | ast.Attribute |
-		ast.Subscript`.
+		For `ast.AnnAssign` and `ast.AugAssign`, the method returns
+		`ast.Name | ast.Attribute | ast.Subscript`.
 		"""
 
 	@staticmethod
@@ -1034,8 +1034,8 @@ class DOT:
 
 		For `ast.NamedExpr`, the method returns `ast.Name`.
 
-		For `ast.AnnAssign` and `ast.AugAssign`, the method returns `ast.Name | ast.Attribute |
-		ast.Subscript`.
+		For `ast.AnnAssign` and `ast.AugAssign`, the method returns
+		`ast.Name | ast.Attribute | ast.Subscript`.
 
 		The subclasses of `ast.expr` are `ast.Attribute`, `ast.Await`, `ast.BinOp`, `ast.BoolOp`,
 		`ast.Call`, `ast.Compare`, `ast.Constant`, `ast.Dict`, `ast.DictComp`, `ast.FormattedValue`,

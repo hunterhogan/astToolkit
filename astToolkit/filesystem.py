@@ -31,6 +31,7 @@ from inspect import getsource as inspect_getsource
 from pathlib import Path
 from typing import overload, override, TYPE_CHECKING
 from typing_extensions import TypedDict
+from Z0Z_tools import settingsDocstring
 import ast
 import importlib
 
@@ -40,6 +41,7 @@ if TYPE_CHECKING:
 	from pathlib import PurePath
 	from types import ModuleType
 	from typing import Any, Literal, Unpack
+	from Z0Z_tools import DocstringSettings
 	import io
 
 class Parameters_astParse(TypedDict, total=False, closed=True):
@@ -160,10 +162,10 @@ class _UnparserDocstring(Unparser):
 			super().visit_Expr(node)
 
 @overload
-def write_astModule(astModule: ast.Module, pathFilename: PathLike[Any] | PurePath, *, keepImportsUnused: bool = False) -> Path: ...
+def write_astModule(astModule: ast.Module, pathFilename: PathLike[Any] | PurePath, *, keepImportsUnused: bool = False, settings: DocstringSettings = settingsDocstring) -> Path: ...
 @overload
-def write_astModule(astModule: ast.Module, pathFilename: io.TextIOBase, *, keepImportsUnused: bool = False) -> io.TextIOBase: ...
-def write_astModule(astModule: ast.Module, pathFilename: PathLike[Any] | PurePath | io.TextIOBase, *, keepImportsUnused: bool = False) -> Path | io.TextIOBase:
+def write_astModule(astModule: ast.Module, pathFilename: io.TextIOBase, *, keepImportsUnused: bool = False, settings: DocstringSettings = settingsDocstring) -> io.TextIOBase: ...
+def write_astModule(astModule: ast.Module, pathFilename: PathLike[Any] | PurePath | io.TextIOBase, *, keepImportsUnused: bool = False, settings: DocstringSettings = settingsDocstring) -> Path | io.TextIOBase:
 	"""Write an `ast.Module` (Module) as formatted Python source to a file or text stream.
 
 	(AI generated docstring)
@@ -202,4 +204,4 @@ def write_astModule(astModule: ast.Module, pathFilename: PathLike[Any] | PurePat
 	"""
 	ast.fix_missing_locations(astModule)
 	pythonSource: str = _UnparserDocstring().visit(astModule)
-	return writePython(pythonSource, pathFilename, keepImportsUnused=keepImportsUnused)
+	return writePython(pythonSource, pathFilename, keepImportsUnused=keepImportsUnused, settings_docstring=settings)

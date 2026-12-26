@@ -13,26 +13,23 @@ def dump(
 	color: bool = False,
 ) -> str:
 	"""
-	Return a formatted dump of the tree in node.  This is mainly useful for
-	debugging purposes.
+	Return a formatted dump of the tree in node. This is mainly useful for debugging purposes.
 
-	If annotate_fields is true (by default), the returned string will show the
-	names and the values for fields. If annotate_fields is false, the result
-	string will be more compact by omitting unambiguous field names.
+	If annotate_fields is true (by default), the returned string will show the names and the values
+	for fields. If annotate_fields is false, the result string will be more compact by omitting
+	unambiguous field names.
 
-	Attributes such as line numbers and column offsets are not dumped by default.
-	If this is wanted, include_attributes can be set to true.
+	Attributes such as line numbers and column offsets are not dumped by default. If this is wanted,
+	include_attributes can be set to true.
 
-	If color is true, the returned string is syntax highlighted using ANSI
-	escape sequences. If color is false (the default), colored output is always
-	disabled.
+	If color is true, the returned string is syntax highlighted using ANSI escape sequences. If color
+	is false (the default), colored output is always disabled.
 
-	If indent is a non-negative integer or string, then the tree will be
-	pretty-printed with that indent level. If indent is None (the default),
-	the tree is dumped on a single line.
+	If indent is a non-negative integer or string, then the tree will be pretty-printed with that
+	indent level. If indent is None (the default), the tree is dumped on a single line.
 
-	If show_empty is False, then empty lists and fields that are None
-	will be omitted from the output for better readability.
+	If show_empty is False, then empty lists and fields that are None will be omitted from the output
+	for better readability.
 	"""
 	from _colorize import get_theme
 

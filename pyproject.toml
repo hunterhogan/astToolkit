@@ -1,7 +1,7 @@
 # path-sync copy -n hunterhogan
 [project]
 name = "astToolkit"
-version = "0.17.3"
+version = "0.18.0"
 description = "A powerfully composable, type-safe toolkit for Python abstract syntax tree (AST) manipulation, analysis, transformation, and code generation with a layered architecture designed for building sophisticated code processing assembly-lines."
 readme = "README.md"
 requires-python = ">=3.14"
@@ -46,7 +46,7 @@ classifiers = [
   "Topic :: Software Development :: Libraries :: Python Modules",
   "Typing :: Typed",
 ]
-dependencies = ["humpyToolz>=0.2.0", "hunterMakesPy>=0.12.1", "typing_extensions>=4.14.0"]
+dependencies = ["Z0Z_tools>=6.0.0", "humpyToolz>=0.2.0", "hunterMakesPy>=0.14.0", "typing_extensions>=4.14.0"]
 
 [project.urls]
 Donate = "https://www.patreon.com/integrated"
@@ -94,7 +94,6 @@ use_parentheses = true
 # === DO_NOT_EDIT: path-sync hunterhogan ===
 [tool.pyrefly]
 enabled-ignores = ["pyrefly"]
-# ignore-errors-in-generated-code = true
 infer-with-first-use = false
 preset = "strict"
 python-platform = "all"
@@ -298,9 +297,9 @@ python-platform = "all"
 blanket-ignore-comment = "error"
 missing-override-decorator = "error"
 missing-type-argument = "error"
-possibly-missing-attribute = "warn"  # Might annoy you: ty's docs say this rule produces many false positives.
-possibly-unresolved-reference = "warn"  # Might annoy you: ty's docs say this rule produces many false positives.
-truthiness-test-of-none-union = "warn"  # Might annoy you: flags `if value:` on `int | None` or `str | None` even when treating 0 or '' like None is deliberate.
+possibly-missing-attribute = "warn"
+possibly-unresolved-reference = "warn"
+truthiness-test-of-none-union = "warn"
 # === OK_EDIT: path-sync hunterhogan ===
 
 [tool.updateCitation]

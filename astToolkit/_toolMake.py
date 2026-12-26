@@ -1,5 +1,3 @@
-#ruff: file-ignore[bad-staticmethod-parameter, boolean-annotated-positional-parameter, builtin-parameter-shadowing]
-#=SIN= `cast` in `Make.keyword`: Python forbids a required `value` after the optional first parameter, and both overloads require `value`.
 """Automatically generated file, so changes may be overwritten."""
 
 from __future__ import annotations
@@ -135,7 +133,8 @@ class Make:
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
-			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration)
+			operations.
 
 			Like `str.join()` (***str***ing) but for `AST` (Abstract Syntax Tree) expressions. Joining
 			`a`, `b`, and `c` with `Make.Sub.join()` represents `(a - b) - c`.
@@ -509,7 +508,8 @@ class Make:
 		type_params: Sequence[ast.type_param] | None = None,
 		**keywordArguments: Unpack[ast_attributes_type_comment],
 	) -> ast.AsyncFunctionDef:
-		"""Make an `ast.AsyncFunctionDef` (***Async***hronous Function ***Def***inition) for `async def`.
+		"""Make an `ast.AsyncFunctionDef` (***Async***hronous Function ***Def***inition) for
+		`async def`.
 
 		(AI generated docstring)
 
@@ -635,9 +635,9 @@ class Make:
 
 		(AI generated docstring)
 
-		An `ast.AugAssign` (***Aug***mented ***Assign***ment) represents an operation such as `total
-		+= item`. Python evaluates the target once and assigns the operation's result back to it.
-		Augmented assignment delimiters include `+=`, `-=`, `*=`, `@=`, `/=`, `//=`, `%=`, `**=`,
+		An `ast.AugAssign` (***Aug***mented ***Assign***ment) represents an operation such as
+		`total += item`. Python evaluates the target once and assigns the operation's result back to
+		it. Augmented assignment delimiters include `+=`, `-=`, `*=`, `@=`, `/=`, `//=`, `%=`, `**=`,
 		`|=`, `&=`, `^=`, `<<=`, `>>=`.
 
 		Parameters
@@ -737,7 +737,8 @@ class Make:
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
-			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration)
+			operations.
 
 			Like `str.join()` (***str***ing) but for `AST` (Abstract Syntax Tree) expressions. Joining
 			`a`, `b`, and `c` with `Make.Sub.join()` represents `(a - b) - c`.
@@ -786,7 +787,8 @@ class Make:
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
-			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration)
+			operations.
 
 			Like `str.join()` (***str***ing) but for `AST` (Abstract Syntax Tree) expressions. Joining
 			`a`, `b`, and `c` with `Make.Sub.join()` represents `(a - b) - c`.
@@ -835,7 +837,8 @@ class Make:
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
-			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration)
+			operations.
 
 			Like `str.join()` (***str***ing) but for `AST` (Abstract Syntax Tree) expressions. Joining
 			`a`, `b`, and `c` with `Make.Sub.join()` represents `(a - b) - c`.
@@ -959,8 +962,8 @@ class Make:
 			Positional argument expressions in call order. Use `Make.Starred` for each `*iterable`
 			argument. This is `ast.Call.args` (***arg***ument***s***).
 		list_keyword : list[ast.keyword] = []
-			(list of ast.***keyword***) Keyword arguments in call order. Use `Make.keyword(None,
-			value)` for `**mapping`. This is `ast.Call.keywords`.
+			(list of ast.***keyword***) Keyword arguments in call order. Use
+			`Make.keyword(None, value)` for `**mapping`. This is `ast.Call.keywords`.
 		**keywordArguments : ast_attributes
 			Optional source positions. See `Make` for line numbers and byte offsets.
 
@@ -1325,7 +1328,8 @@ class Make:
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
-			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration)
+			operations.
 
 			Like `str.join()` (***str***ing) but for `AST` (Abstract Syntax Tree) expressions. Joining
 			`a`, `b`, and `c` with `Make.Sub.join()` represents `(a - b) - c`.
@@ -1532,7 +1536,8 @@ class Make:
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
-			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration)
+			operations.
 
 			Like `str.join()` (***str***ing) but for `AST` (Abstract Syntax Tree) expressions. Joining
 			`a`, `b`, and `c` with `Make.Sub.join()` represents `(a - b) - c`.
@@ -2100,9 +2105,9 @@ class Make:
 				(relative import level) Number of leading dots. `0` means an absolute import, `1`
 				means the current package, and `2` means the parent package.
 			is_lazy : bool | None = None
-				Use `True` to represent the `lazy` prefix. Omit it or use `False` for a regular `from
-				... import` statement. Explicit lazy imports require module scope and exclude `try`
-				blocks, wildcard imports, and future imports [1].
+				Use `True` to represent the `lazy` prefix. Omit it or use `False` for a regular
+				`from ... import` statement. Explicit lazy imports require module scope and exclude
+				`try` blocks, wildcard imports, and future imports [1].
 			**keywordArguments : ast_attributes
 				Optional source positions. See `Make` for line numbers and byte offsets.
 
@@ -2147,9 +2152,9 @@ class Make:
 				(relative import level) Number of leading dots. `0` means an absolute import, `1`
 				means the current package, and `2` means the parent package.
 			is_lazy : bool | None = None
-				Use `True` to represent the `lazy` prefix. Omit it or use `False` for a regular `from
-				... import` statement. Explicit lazy imports require module scope and exclude `try`
-				blocks, wildcard imports, and future imports [1].
+				Use `True` to represent the `lazy` prefix. Omit it or use `False` for a regular
+				`from ... import` statement. Explicit lazy imports require module scope and exclude
+				`try` blocks, wildcard imports, and future imports [1].
 			**keywordArguments : ast_attributes
 				Optional source positions. See `Make` for line numbers and byte offsets.
 
@@ -2192,9 +2197,9 @@ class Make:
 
 		(AI generated docstring)
 
-		An `ast.Interactive` (Interactive mode) is the outermost object returned by `ast.parse(...,
-		mode='single')`. Interactive execution displays the result of an expression statement when the
-		result is other than `None`.
+		An `ast.Interactive` (Interactive mode) is the outermost object returned by
+		`ast.parse(..., mode='single')`. Interactive execution displays the result of an expression
+		statement when the result is other than `None`.
 
 		Parameters
 		----------
@@ -2529,7 +2534,8 @@ class Make:
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
-			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration)
+			operations.
 
 			Like `str.join()` (***str***ing) but for `AST` (Abstract Syntax Tree) expressions. Joining
 			`a`, `b`, and `c` with `Make.Sub.join()` represents `(a - b) - c`.
@@ -2889,7 +2895,8 @@ class Make:
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
-			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration)
+			operations.
 
 			Like `str.join()` (***str***ing) but for `AST` (Abstract Syntax Tree) expressions. Joining
 			`a`, `b`, and `c` with `Make.Sub.join()` represents `(a - b) - c`.
@@ -2938,7 +2945,8 @@ class Make:
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
-			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration)
+			operations.
 
 			Like `str.join()` (***str***ing) but for `AST` (Abstract Syntax Tree) expressions. Joining
 			`a`, `b`, and `c` with `Make.Sub.join()` represents `(a - b) - c`.
@@ -2986,10 +2994,10 @@ class Make:
 
 		(AI generated docstring)
 
-		An `ast.Module` represents source compiled in `exec` mode. You can store the module's `# type:
-		ignore` directives in `type_ignores`. Pass the full module to `ast.unparse` to include those
-		directives in the generated source. See `Make.TypeIgnore` for supported statements and line
-		matching.
+		An `ast.Module` represents source compiled in `exec` mode. You can store the module's
+		`# type: ignore` directives in `type_ignores`. Pass the full module to `ast.unparse` to
+		include those directives in the generated source. See `Make.TypeIgnore` for supported
+		statements and line matching.
 
 		Parameters
 		----------
@@ -3037,7 +3045,8 @@ class Make:
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
-			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration)
+			operations.
 
 			Like `str.join()` (***str***ing) but for `AST` (Abstract Syntax Tree) expressions. Joining
 			`a`, `b`, and `c` with `Make.Sub.join()` represents `(a - b) - c`.
@@ -3357,7 +3366,8 @@ class Make:
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
-			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration)
+			operations.
 
 			Like `str.join()` (***str***ing) but for `AST` (Abstract Syntax Tree) expressions. Joining
 			`a`, `b`, and `c` with `Make.Sub.join()` represents `(a - b) - c`.
@@ -3455,7 +3465,8 @@ class Make:
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
-			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration)
+			operations.
 
 			Like `str.join()` (***str***ing) but for `AST` (Abstract Syntax Tree) expressions. Joining
 			`a`, `b`, and `c` with `Make.Sub.join()` represents `(a - b) - c`.
@@ -3619,7 +3630,7 @@ class Make:
 			# Assign first, *remaining = groceries.
 			targets = Make.Tuple(
 				[Make.Name('first', Make.Store()),
-				Make.Starred(Make.Name('remaining', Make.Store()), Make.Store())],
+				 Make.Starred(Make.Name('remaining', Make.Store()), Make.Store())],
 				Make.Store(),
 			)
 			unpackGroceries = Make.Assign([targets], Make.Name('groceries'))
@@ -3676,7 +3687,8 @@ class Make:
 
 		@classmethod
 		def join(cls, expressions: Iterable[ast.expr], **keywordArguments: Unpack[ast_attributes]) -> ast.expr:
-			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration) operations.
+			"""Join expressions in left-associated `ast.BinOp` (***Bin***ary ***Op***eration)
+			operations.
 
 			Like `str.join()` (***str***ing) but for `AST` (Abstract Syntax Tree) expressions. Joining
 			`a`, `b`, and `c` with `Make.Sub.join()` represents `(a - b) - c`.
@@ -3822,7 +3834,8 @@ class Make:
 		finalbody: Sequence[ast.stmt] | None = None,
 		**keywordArguments: Unpack[ast_attributes],
 	) -> ast.TryStar:
-		"""Make an `ast.TryStar` (Try executing this, protected by `except*` ("except star")) statement.
+		"""Make an `ast.TryStar` (Try executing this, protected by `except*` ("except star"))
+		statement.
 
 		(AI generated docstring)
 
