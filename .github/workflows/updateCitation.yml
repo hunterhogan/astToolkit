@@ -55,7 +55,8 @@ jobs:
       - name: Load the signing key
         id: secrets
         if: ${{ steps.stage.outputs.changed }}
-        uses: protonpass/load-secret-action@be14c10cac6d490da3b975dd33fc5ff55a5c5e7b # v1.1.0
+        # The v1.1.0 tag lacks dist/index.js. This commit bundles the action.
+        uses: protonpass/load-secret-action@e51765b8ef320ff9304a1f6523737714b67c5ddf
         env:
           PROTON_PASS_AGENT_REASON: Sign the commit of CITATION.cff
           PROTON_PASS_PERSONAL_ACCESS_TOKEN: ${{ secrets.PROTON_PASS_PERSONAL_ACCESS_TOKEN }}
