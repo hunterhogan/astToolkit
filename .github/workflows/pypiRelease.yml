@@ -67,4 +67,6 @@ jobs:
         with:
           attestations: false
           packages-dir: dist/
+          # Old data from PyPI can make the job `check-version` find that PyPI lacks a version that it has.
+          skip-existing: true
 # === OK_EDIT: path-sync hunterhogan ===

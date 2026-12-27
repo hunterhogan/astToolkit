@@ -3,37 +3,37 @@ abstract: astToolkit provides a comprehensive set of utilities for manipulating,
   operations, code generation tools, and traversal utilities for working with 
   Python AST nodes.
 authors:
-- given-names: Hunter
-  family-names: Hogan
-  email: HunterHogan@pm.me
+  - given-names: Hunter
+    family-names: Hogan
+    email: HunterHogan@pm.me
 cff-version: 1.2.0
 commit: 3578b72a585d00c40f82e1316abc4dcc09b91e7d
 date-released: '2026-12-26'
 identifiers:
-- type: url
-  value: https://github.com/hunterhogan/astToolkit/releases/tag/0.18.0
-  description: The URL for astToolkit 0.18.0.
+  - type: url
+    value: https://github.com/hunterhogan/astToolkit/releases/tag/0.18.0
+    description: The URL for astToolkit 0.18.0.
 keywords:
-- abstract syntax tree
-- ast
-- ast-analysis
-- ast-manipulation
-- ast-predicate
-- ast-traversal
-- ast-visitor
-- code-analysis
-- code-refactoring
-- code generation
-- code transformation
-- composable-apis
-- function-inlining
-- metaprogramming
-- python-ast
-- source-code-generation
-- static-analysis
-- type-safe
-- typed-ast
-- visitor-pattern
+  - abstract syntax tree
+  - ast
+  - ast-analysis
+  - ast-manipulation
+  - ast-predicate
+  - ast-traversal
+  - ast-visitor
+  - code-analysis
+  - code-refactoring
+  - code generation
+  - code transformation
+  - composable-apis
+  - function-inlining
+  - metaprogramming
+  - python-ast
+  - source-code-generation
+  - static-analysis
+  - type-safe
+  - typed-ast
+  - visitor-pattern
 license: CC-BY-NC-4.0
 message: Cite this software with the metadata in this file.
 repository: https://github.com/hunterhogan/astToolkit.git

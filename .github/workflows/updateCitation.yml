@@ -1,0 +1,77 @@
+# path-sync copy -n hunterhogan
+
+# === DO_NOT_EDIT: path-sync hunterhogan ===
+name: Update CITATION.cff
+
+on:
+  workflow_run:
+    workflows: ['Make PyPI Release']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-citation
+  cancel-in-progress: false
+
+jobs:
+  updateCitation:
+    if: ${{ github.event.workflow_run.conclusion == 'success' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      # For several minutes after an upload, PyPI can answer that the release does not exist.
+      - name: Wait for the release on PyPI
+        if: ${{ github.event_name == 'workflow_run' }}
+        run: |
+          read -r name version < <(pipx run uv version)
+          name=$(tr '[:upper:]_.' '[:lower:]--' <<< "$name")
+          curl --fail --silent --show-error --output /dev/null --retry 30 --retry-all-errors --retry-delay 30 --retry-max-time 900 \
+            "https://pypi.org/pypi/$name/$version/json"
+
+      # Without GITHUB_ACTIONS, updateCitation changes the files but makes no commit, so the last step can sign the commit.
+      - name: Run updateCitation
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: env --unset=GITHUB_ACTIONS pipx run updateCitation
+
+      - name: Validate CITATION.cff
+        uses: citation-file-format/cffconvert-github-action@4cf11baa70a673bfdf9dad0acc7ee33b3f4b6084 # 2.0.0
+        with:
+          args: --validate
+
+      - name: Stage a changed citation
+        id: stage
+        run: |
+          git add -- '*.cff'
+          git diff --cached --quiet || echo 'changed=true' >> "$GITHUB_OUTPUT"
+
+      - name: Load the signing key
+        id: secrets
+        if: ${{ steps.stage.outputs.changed }}
+        uses: protonpass/load-secret-action@be14c10cac6d490da3b975dd33fc5ff55a5c5e7b # v1.1.0
+        env:
+          PROTON_PASS_AGENT_REASON: Sign the commit of CITATION.cff
+          PROTON_PASS_PERSONAL_ACCESS_TOKEN: ${{ secrets.PROTON_PASS_PERSONAL_ACCESS_TOKEN }}
+          signingKey: pass://ghActionSign/GitHub Actions signing key/private_key
+
+      - name: Sign and push the commit
+        if: ${{ steps.stage.outputs.changed }}
+        env:
+          signingKey: ${{ steps.secrets.outputs.signingKey }}
+        run: |
+          eval "$(ssh-agent -s)"
+          ssh-add - <<< "$signingKey"
+          git config gpg.format ssh
+          git config user.signingkey "key::$(ssh-add -L | head --lines=1)"
+          git config user.name updateCitation
+          git config user.email "$GITHUB_REPOSITORY_OWNER@users.noreply.github.com"
+          git commit --gpg-sign --message 'Update CITATION.cff'
+          git push
+# === OK_EDIT: path-sync hunterhogan ===

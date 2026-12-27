@@ -115,7 +115,7 @@ astModule: ast.Module = Make.Module([Make.Expr(ast_expr)])
 compile(ast.fix_missing_locations(astModule), '<generated>', 'exec')
 ```
 
-Some `Make` operator classes, including `Make.Add`, subclass their stdlib counterparts to provide `join`. They work with stdlib AST tools; `ast.compare` distinguishes those subclasses from the exact stdlib classes. I want to change this.
+`Make.Add` and the other operators that have `join` are factory objects, not subclasses of their stdlib classes. `Make.Add()` returns a plain `ast.Add`, so `ast.compare` treats a joined expression as equal to a parsed one. To test the class of a node, use `Be.Add`, because `isinstance(node, Make.Add)` raises `TypeError`.
 
 ### Match structure
 
