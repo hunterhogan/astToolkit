@@ -33,9 +33,8 @@ from __future__ import annotations
 from astToolkit import Be, DOT, IfThis, Make, NodeChanger, NodeTourist, Then
 from collections.abc import Mapping
 from copy import deepcopy
-from humpyToolz import compose, dissociatePile, flip, valfilter, valmap
+from humpyToolz import compose, dissociatePile, valfilter, valmap
 import ast
-import warnings
 
 def extractClassDef(astAST: ast.AST, identifier: str) -> ast.ClassDef | None:
 	"""Extract a named class definition from an `ast.AST` (Abstract Syntax Tree).
@@ -168,14 +167,6 @@ def inlineFunctionDef(identifierToInline: str, astModule: ast.Module) -> ast.Fun
 	lookupReturn: dict[str, ast.expr | None] = valfilter(bool, valmap(
 		NodeTourist(Be.Return, DOT.value).captureLastMatch, dissociatePile(dictionaryFunctionDef, *lookupStatements)))
 
-	lookupCalls: dict[str, set[str]] = (
-		valmap(compose(_getCalls, Make.Module), lookupStatements)
-		| valmap(compose(_getCalls, Make.Return), lookupReturn)
-	)
-	boxOfRecursive: list[str] = list(filter(flip(_isRecursive, lookupCalls), lookupCalls))
-	lookupStatements = dissociatePile(lookupStatements, *boxOfRecursive)
-	lookupReturn = dissociatePile(lookupReturn, *boxOfRecursive)
-
 	inlineStatements: NodeChanger[ast.Assign, list[ast.stmt]] = NodeChanger(
 		findThis=Be.Assign.valueIs(Be.Call.funcIs(Be.Name.idIs(lookupStatements.__contains__)))
 		, doThat=compose(lookupStatements.__getitem__, DOT.id, DOT.func, DOT.value)
@@ -189,29 +180,11 @@ def inlineFunctionDef(identifierToInline: str, astModule: ast.Module) -> ast.Fun
 		inlineStatements.visit(FunctionDefToInline)
 		inlineReturn.visit(FunctionDefToInline)
 
-	boxOfRecursive = list(filter(_getCalls(FunctionDefToInline).__contains__, boxOfRecursive))
-	if boxOfRecursive:
-		message: str = f"I left the calls to {boxOfRecursive} in the function with name `{identifierToInline = }` because I do not inline a function that calls itself, directly or through other functions."
-		warnings.warn(message, category=UserWarning, stacklevel=2)
-
 	ast.fix_missing_locations(FunctionDefToInline)
 	return FunctionDefToInline
 
-def _getCalls(astAST: ast.AST) -> set[str]:
-	boxOfCalls: set[str] = set()
-	NodeTourist(IfThis.isCallToName, compose(boxOfCalls.add, DOT.id, DOT.func)).visit(astAST)
-	return boxOfCalls
-
 def _getStatementsToInline(astFunctionDef: ast.FunctionDef) -> list[ast.stmt]:
 	return astFunctionDef.body[ast.get_docstring(astFunctionDef, clean=False) is not None:-1]
-
-def _isRecursive(identifier: str, lookupCalls: Mapping[str, set[str]]) -> bool:
-	boxOfCalls: set[str] = set()
-	boxOfCallers: set[str] = {identifier}
-	while boxOfCallers:
-		boxOfCallers = lookupCalls.keys() & (set[str]().union(*map(lookupCalls.__getitem__, boxOfCallers)) - boxOfCalls)
-		boxOfCalls |= boxOfCallers
-	return identifier in boxOfCalls
 
 def makeDictionaryAsyncFunctionDef(astAST: ast.AST) -> dict[str, ast.AsyncFunctionDef]:
 	"""Index asynchronous function definitions by name.
