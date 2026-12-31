@@ -125,6 +125,10 @@ def inlineFunctionDef(identifierToInline: str, astModule: ast.Module) -> ast.Fun
 
 	Raises
 	------
+	RecursionError
+		If the substituted logic of a function calls the same function again, and each
+		substitution puts the logic inside itself. `Supported Substitutions` explains which
+		recursive calls are unsupported, and when they prevent termination instead.
 	ValueError
 		If no `ast.FunctionDef.name` in `astModule` matches `identifierToInline`.
 
@@ -148,13 +152,24 @@ def inlineFunctionDef(identifierToInline: str, astModule: ast.Module) -> ast.Fun
 
 	Call arguments are not bound to parameters, and local names are not renamed to avoid
 	collisions. The supplied functions must already use compatible names and statement
-	structures. Name matching does not resolve Python scopes. Recursive call graphs are
-	unsupported; the dependency search does not guarantee termination.
+	structures. Name matching does not resolve Python scopes.
+
+	Substitution continues until the selected function has no call that can be replaced.
+	Therefore, a recursive call is unsupported if its replacement leads to another replaceable
+	call of the same function, directly or through other functions. `inlineFunctionDef` then raises
+	`RecursionError` or does not terminate. For example, the expression `1 + count()` from
+	`count` raises `RecursionError`, but the expression `count()` from `count` does not terminate.
+
+	Other recursive calls do not prevent substitution. For example, the selected function can
+	call a function with a longer body whose only recursive call is in its final statement,
+	because the final statement is not substituted. A recursive function that the selected
+	function does not call, directly or through other functions, also has no effect.
 
 	Input Mutation
 	--------------
 	The selected function and other function definitions in `astModule` can be changed.
-	Inserted expressions and statements are shared with their source definitions.
+	Inserted expressions and statements are shared with their source definitions. If
+	`inlineFunctionDef` raises `RecursionError`, some substitutions are already in `astModule`.
 	"""
 	dictionaryFunctionDef: dict[str, ast.FunctionDef] = makeDictionaryFunctionDef(astModule)
 	try:
