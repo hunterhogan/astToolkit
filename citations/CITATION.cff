@@ -41,3 +41,5 @@ title: astToolkit
 type: software
 url: https://github.com/hunterhogan/astToolkit
 version: 0.18.1
+commit: c5ad9e155992ea9e36b3068f541bc1b2141bed53
+repository-artifact: https://pypi.org/project/asttoolkit/0.18.1/
