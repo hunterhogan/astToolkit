@@ -33,7 +33,14 @@ from __future__ import annotations
 from astToolkit import Be, DOT, Grab, IfThis, Make, NodeChanger, NodeTourist, Then
 from collections.abc import Mapping
 from copy import deepcopy
+from graphlib import TopologicalSorter
+from humpyToolz import compose
+from typing import TYPE_CHECKING
 import ast
+
+if TYPE_CHECKING:
+	from collections.abc import Callable
+	from typing import TypeIs
 
 def extractClassDef(astAST: ast.AST, identifier: str) -> ast.ClassDef | None:
 	"""Extract a named class definition from an `ast.AST` (Abstract Syntax Tree).
@@ -162,47 +169,34 @@ def inlineFunctionDef(identifierToInline: str, astModule: ast.Module) -> ast.Fun
 		message: str = f"I was unable to find an `ast.FunctionDef` with name {identifierToInline = } in {astModule = }."
 		raise ValueError(message) from 拦message
 
-	listIdentifiersCalledFunctions: list[str] = []
-	findIdentifiersToInline = NodeTourist[ast.Call, ast.Call](IfThis.isCallToName
-		, Grab.funcAttribute(Grab.idAttribute(Then.appendTo(listIdentifiersCalledFunctions))))
-	findIdentifiersToInline.visit(FunctionDefToInline)
+	lookupIdentifiers: dict[str, set[str]] = {}
+	boxOfIdentifiersToInline: set[str] = {identifierToInline}
+	while boxOfIdentifiersToInline:
+		identifier: str = boxOfIdentifiersToInline.pop()
+		lookupIdentifiers[identifier] = set()
+		addIdentifier: NodeTourist[ast.Name, None] = NodeTourist(
+			findThis=Be.Name.idIs(dictionaryFunctionDef.__contains__)
+			, doThat=compose(lookupIdentifiers[identifier].add, DOT.id)
+		)
+		NodeTourist(
+			findThis=IfThis.isCallToName
+			, doThat=compose(addIdentifier.visit, DOT.func)
+		).visit(dictionaryFunctionDef[identifier])
+		boxOfIdentifiersToInline.update(lookupIdentifiers[identifier].difference(lookupIdentifiers))
 
-	dictionary4Inlining: dict[str, ast.FunctionDef] = {}
-	for identifier in sorted(set(listIdentifiersCalledFunctions).intersection(dictionaryFunctionDef.keys())):
-		if NodeTourist(IfThis.matchesMeButNotAnyDescendant(IfThis.isCallIdentifier(identifier)), Then.extractIt).captureLastMatch(astModule) is not None:
-			dictionary4Inlining[identifier] = dictionaryFunctionDef[identifier]
-
-	keepGoing = True
-	while keepGoing:
-		keepGoing = False
-		listIdentifiersCalledFunctions.clear()
-		findIdentifiersToInline.visit(Make.Module(list(dictionary4Inlining.values())))
-
-		listIdentifiersCalledFunctions = sorted((set(listIdentifiersCalledFunctions).difference(dictionary4Inlining.keys())).intersection(dictionaryFunctionDef.keys()))
-		if len(listIdentifiersCalledFunctions) > 0:
-			keepGoing = True
-			for identifier in listIdentifiersCalledFunctions:
-				if NodeTourist(IfThis.matchesMeButNotAnyDescendant(IfThis.isCallIdentifier(identifier)), Then.extractIt).captureLastMatch(astModule) is not None:
-					FunctionDefTarget: ast.FunctionDef = dictionaryFunctionDef[identifier]
-					if len(_getBodySansDocstring(FunctionDefTarget)) == 1:
-						replacement = NodeTourist[ast.Return, ast.expr | None](Be.Return, DOT.value).captureLastMatch(FunctionDefTarget)
-						inliner = NodeChanger(
-							findThis=IfThis.isCallIdentifier(identifier), doThat=Then.replaceWith(replacement))
-						for astFunctionDef in dictionary4Inlining.values():
-							inliner.visit(astFunctionDef)
-					else:
-						inliner: NodeChanger[ast.Assign, list[ast.stmt]] = NodeChanger(Be.Assign.valueIs(IfThis.isCallIdentifier(identifier)), Then.replaceWith(_getBodySansDocstring(FunctionDefTarget)[0:-1]))
-						for astFunctionDef in dictionary4Inlining.values():
-							inliner.visit(astFunctionDef)
-
-	for identifier, FunctionDefTarget in dictionary4Inlining.items():
-		if len(_getBodySansDocstring(FunctionDefTarget)) == 1:
-			replacement = NodeTourist[ast.Return, ast.expr | None](Be.Return, DOT.value).captureLastMatch(FunctionDefTarget)
-			inliner = NodeChanger(IfThis.isCallIdentifier(identifier), Then.replaceWith(replacement))
-			inliner.visit(FunctionDefToInline)
-		else:
-			inliner = NodeChanger(Be.Assign.valueIs(IfThis.isCallIdentifier(identifier)), Then.replaceWith(_getBodySansDocstring(FunctionDefTarget)[0:-1]))
-			inliner.visit(FunctionDefToInline)
+	boxOfDependencies: list[str] = list(TopologicalSorter(lookupIdentifiers).static_order())
+	boxOfDependencies.remove(identifierToInline)
+	while boxOfDependencies:
+		identifier = boxOfDependencies.pop()
+		findThis: Callable[[ast.AST], TypeIs[ast.Call]] = IfThis.isCallIdentifier(identifier)
+		astFunctionDef: ast.FunctionDef = dictionaryFunctionDef[identifier]
+		body: list[ast.stmt] = _getBodySansDocstring(astFunctionDef)
+		if len(body) == 1:
+			ast_expr: ast.expr | None = NodeTourist(Be.Return, DOT.value).captureLastMatch(astFunctionDef)
+			if ast_expr is not None:
+				NodeChanger(findThis, Then.replaceWith(ast_expr)).visit(FunctionDefToInline)
+		elif len(body) > 1:
+			NodeChanger(Be.Assign.valueIs(findThis), Then.replaceWith(body[:-1])).visit(FunctionDefToInline)
 	ast.fix_missing_locations(FunctionDefToInline)
 	return FunctionDefToInline
 
