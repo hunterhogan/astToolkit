@@ -82,6 +82,67 @@ def test_makeDictionary(makeDictionary: CallableFunction[[ast.AST], dict[str, as
 		, Make.FunctionDef(name='target', body=[Make.Return(Make.Constant(377))])
 		, id='callsNone')
 	, pytest.param('target', Make.Module([
+		Make.FunctionDef(name='east', body=[Make.Return(Make.Constant(233))])
+		, Make.FunctionDef(name='middle', body=[
+			Make.Assign([Make.Name('value', context=Make.Store())], Make.Call(Make.Name('east'))), Make.Return(Make.Name('value'))])
+		, Make.FunctionDef(name='target', body=[
+			Make.Assign([Make.Name('total', context=Make.Store())], Make.Call(Make.Name('east')))
+			, Make.Assign([Make.Name('value', context=Make.Store())], Make.Call(Make.Name('middle')))
+			, Make.Return(Make.Name('value'))])])
+		, (expectedSharedReturn := Make.FunctionDef(name='target', body=[
+			Make.Assign([Make.Name('total', context=Make.Store())], Make.Constant(233))
+			, Make.Assign([Make.Name('value', context=Make.Store())], Make.Constant(233))
+			, Make.Return(Make.Name('value'))]))
+		, id='functionSharedReturn-east')
+	, pytest.param('target', Make.Module([
+		Make.FunctionDef(name='west', body=[Make.Return(Make.Constant(233))])
+		, Make.FunctionDef(name='middle', body=[
+			Make.Assign([Make.Name('value', context=Make.Store())], Make.Call(Make.Name('west'))), Make.Return(Make.Name('value'))])
+		, Make.FunctionDef(name='target', body=[
+			Make.Assign([Make.Name('total', context=Make.Store())], Make.Call(Make.Name('west')))
+			, Make.Assign([Make.Name('value', context=Make.Store())], Make.Call(Make.Name('middle')))
+			, Make.Return(Make.Name('value'))])])
+		, expectedSharedReturn
+		, id='functionSharedReturn-west')
+	, pytest.param('target', Make.Module([
+		Make.FunctionDef(name='east', body=[
+			Make.Assign([Make.Name('total', context=Make.Store())], Make.Constant(89)), Make.Return(Make.Name('total'))])
+		, Make.FunctionDef(name='middle', body=[
+			Make.Assign([Make.Name('total', context=Make.Store())], Make.Call(Make.Name('east')))
+			, Make.Assign([Make.Name('value', context=Make.Store())], Make.Constant(233))
+			, Make.Return(Make.Name('value'))])
+		, Make.FunctionDef(name='target', body=[
+			Make.Assign([Make.Name('total', context=Make.Store())], Make.Call(Make.Name('east')))
+			, Make.Assign([Make.Name('value', context=Make.Store())], Make.Call(Make.Name('middle')))
+			, Make.Return(Make.Name('value'))])])
+		, (expectedSharedStatements := Make.FunctionDef(name='target', body=[
+			Make.Assign([Make.Name('total', context=Make.Store())], Make.Constant(89))
+			, Make.Assign([Make.Name('total', context=Make.Store())], Make.Constant(89))
+			, Make.Assign([Make.Name('value', context=Make.Store())], Make.Constant(233))
+			, Make.Return(Make.Name('value'))]))
+		, id='functionSharedStatements-east')
+	, pytest.param('target', Make.Module([
+		Make.FunctionDef(name='west', body=[
+			Make.Assign([Make.Name('total', context=Make.Store())], Make.Constant(89)), Make.Return(Make.Name('total'))])
+		, Make.FunctionDef(name='middle', body=[
+			Make.Assign([Make.Name('total', context=Make.Store())], Make.Call(Make.Name('west')))
+			, Make.Assign([Make.Name('value', context=Make.Store())], Make.Constant(233))
+			, Make.Return(Make.Name('value'))])
+		, Make.FunctionDef(name='target', body=[
+			Make.Assign([Make.Name('total', context=Make.Store())], Make.Call(Make.Name('west')))
+			, Make.Assign([Make.Name('value', context=Make.Store())], Make.Call(Make.Name('middle')))
+			, Make.Return(Make.Name('value'))])])
+		, expectedSharedStatements
+		, id='functionSharedStatements-west')
+	, pytest.param('target', Make.Module([
+		Make.FunctionDef(name='helper', body=[
+			Make.Assign([Make.Name('total', context=Make.Store())], Make.Constant(89)), Make.Return(Make.Call(Make.Name('helper')))])
+		, Make.FunctionDef(name='target', body=[
+			Make.Assign([Make.Name('total', context=Make.Store())], Make.Call(Make.Name('helper'))), Make.Return(Make.Name('total'))])])
+		, Make.FunctionDef(name='target', body=[
+			Make.Assign([Make.Name('total', context=Make.Store())], Make.Constant(89)), Make.Return(Make.Name('total'))])
+		, id='recursiveStatementFinal')
+	, pytest.param('target', Make.Module([
 		Make.FunctionDef(name='target', body=[Make.Return(Make.Constant(2))])
 		, Make.FunctionDef(name='target', body=[Make.Return(Make.Constant(3))])])
 		, Make.FunctionDef(name='target', body=[Make.Return(Make.Constant(3))])
