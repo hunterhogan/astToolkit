@@ -7,12 +7,11 @@ authors:
     family-names: Hogan
     email: HunterHogan@pm.me
 cff-version: 1.2.0
-commit: 3578b72a585d00c40f82e1316abc4dcc09b91e7d
-date-released: '2026-12-26'
+date-released: '2026-12-31'
 identifiers:
   - type: url
-    value: https://github.com/hunterhogan/astToolkit/releases/tag/0.18.0
-    description: The URL for astToolkit 0.18.0.
+    value: https://github.com/hunterhogan/astToolkit/releases/tag/0.18.1
+    description: The URL for astToolkit 0.18.1.
 keywords:
   - abstract syntax tree
   - ast
@@ -37,9 +36,8 @@ keywords:
 license: CC-BY-NC-4.0
 message: Cite this software with the metadata in this file.
 repository: https://github.com/hunterhogan/astToolkit.git
-repository-artifact: https://pypi.org/project/asttoolkit/0.18.0/
-repository-code: https://github.com/hunterhogan/astToolkit/releases/tag/0.18.0
+repository-code: https://github.com/hunterhogan/astToolkit/releases/tag/0.18.1
 title: astToolkit
 type: software
 url: https://github.com/hunterhogan/astToolkit
-version: 0.18.0
+version: 0.18.1

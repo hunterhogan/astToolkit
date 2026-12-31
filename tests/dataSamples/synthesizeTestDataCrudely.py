@@ -1,5 +1,5 @@
 # ruff: file-ignore[print]
-# ruff: file-ignore[suspicious-eval-usage]
+# ruff: file-ignore[eval]
 from __future__ import annotations
 
 from astToolkit import dump
