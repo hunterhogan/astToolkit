@@ -25,10 +25,23 @@ jobs:
   check-version:
     if: ${{ github.event.workflow_run.conclusion == 'success' || github.event_name == 'workflow_dispatch' || github.event_name == 'release' }}
     runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
     outputs:
       should_publish: ${{ steps.check.outputs.should_publish }}
       url: ${{ steps.check.outputs.url }}
     steps:
+      # A manual start or a published release does not show that the tests passed, as `workflow_run` does.
+      - if: github.event_name != 'workflow_run'
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh run list --workflow pythonTests.yml --branch main --commit "$GITHUB_SHA" --status success --limit 1
+          --json url --jq '.[0].url // error("Python Tests has not passed on main for this commit.")'
+# === OK_EDIT: path-sync hunterhogan ===
+# === DO_NOT_EDIT: path-sync publish ===
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
@@ -69,4 +82,4 @@ jobs:
           packages-dir: dist/
           # Old data from PyPI can make the job `check-version` find that PyPI lacks a version that it has.
           skip-existing: true
-# === OK_EDIT: path-sync hunterhogan ===
+# === OK_EDIT: path-sync publish ===

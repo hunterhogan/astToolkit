@@ -4,7 +4,7 @@ name: Link Checks
 
 on:
   schedule:
-    - cron: '41 14 * * 3'
+    - cron: '41 14 28 * *'
   workflow_dispatch:
 
 permissions:

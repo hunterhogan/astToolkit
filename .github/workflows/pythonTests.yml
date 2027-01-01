@@ -10,7 +10,7 @@ permissions:
 jobs:
 
   find-testbeds:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     outputs:
       newest: ${{ steps.testbeds.outputs.newest }}
       testbeds: ${{ steps.testbeds.outputs.testbeds }}

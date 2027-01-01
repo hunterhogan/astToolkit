@@ -18,6 +18,14 @@ jobs:
     if: ${{ github.event.workflow_run.conclusion == 'success' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     steps:
+      # A manual start or a published release does not show that the tests passed, as `workflow_run` does.
+      - if: github.event_name != 'workflow_run'
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh run list --workflow pythonTests.yml --branch main --commit "$GITHUB_SHA" --status success --limit 1
+          --json url --jq '.[0].url // error("Python Tests has not passed on main for this commit.")'
       - uses: actions/checkout@v7
       - uses: hunterhogan/humpyActions/makeRelease@a747309897bc963ab865ef768b662db3d32bebcf765def88ed4d389ec98a00f9
 # === OK_EDIT: path-sync hunterhogan ===
